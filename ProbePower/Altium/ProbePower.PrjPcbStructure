@@ -1,0 +1,7 @@
+Record=TopLevelDocument|FileName=3V3.SchDoc|SheetNumber=6
+Record=NoMainPathDocument|SourceDocument=3V3.SchDoc|FileName=Battery.SchDoc|SheetNumber=1
+Record=NoMainPathDocument|SourceDocument=3V3.SchDoc|FileName=Connectors.SchDoc|SheetNumber=7
+Record=NoMainPathDocument|SourceDocument=3V3.SchDoc|FileName=Latch and Lockout.SchDoc|SheetNumber=2
+Record=NoMainPathDocument|SourceDocument=3V3.SchDoc|FileName=Post-regulator.SchDoc|SheetNumber=4
+Record=NoMainPathDocument|SourceDocument=3V3.SchDoc|FileName=Pre-regulator.SchDoc|SheetNumber=3
+Record=NoMainPathDocument|SourceDocument=3V3.SchDoc|FileName=USB.SchDoc|SheetNumber=5
