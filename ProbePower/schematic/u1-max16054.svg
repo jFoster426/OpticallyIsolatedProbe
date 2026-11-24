@@ -1,0 +1,102 @@
+<svg class="sch" viewBox="3 37 836.8 291" width="836.8" height="291" role="img" aria-label="U1 MAX16054 power latch schematic" xmlns="http://www.w3.org/2000/svg"><style>.w,.g{stroke:#14328f;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.p{stroke:#7a1f1f;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke:#7a1f1f;stroke-width:2.4;stroke-linecap:round}.pl2{stroke:#7a1f1f;stroke-width:4.2;stroke-linecap:round}.pw{stroke:#b3261e;stroke-width:2.4;stroke-linecap:round}.pf{fill:#fdf6b8}.fb{fill:#7a1f1f;fill-opacity:.35}.dot{fill:#14328f}.nc{stroke:#b3261e;stroke-width:1.5;stroke-linecap:round}text{font-family:Consolas,'DejaVu Sans Mono',Menlo,monospace;font-size:12px;fill:#1b1f27}.tn{font-size:10.5px;fill:#5b6472}.ts{font-size:9px}.tr{fill:#14328f;font-weight:700}.icn{font-weight:700}.tl{fill:#8b1a1a}.tl.bus{fill:#0b6b5f}.note{fill:#5b6472;font-size:11px;font-style:italic}.fl{stroke:#8b1a1a;fill:#fbeeee;stroke-width:1.2}.ft{fill:#8b1a1a}.fl.pwr{stroke:#b3261e;fill:#fde4e1}.ft.pwr{fill:#b3261e;font-weight:700}.fl.bus{stroke:#0b6b5f;fill:#e0f3ef}.ft.bus{fill:#0b6b5f}.fl.mute{stroke:#9aa3b0;fill:#f2f4f7}.ft.mute{fill:#5b6472}.opt .w,.opt .p,.opt .g{stroke-dasharray:5 3}</style><rect x="3" y="37" width="836.8" height="291" fill="#ffffff"/>
+<rect class="p pf ic" x="320" y="140" width="160" height="120"/>
+<line class="p" x1="320" y1="180" x2="300" y2="180"/>
+<text class="tn" x="317" y="178" text-anchor="end">1</text>
+<text class="tp" x="325" y="184" text-anchor="start">IN</text>
+<line class="p" x1="320" y1="220" x2="300" y2="220"/>
+<text class="tn" x="317" y="218" text-anchor="end">3</text>
+<text class="tp" x="325" y="224" text-anchor="start">CLEAR</text>
+<line class="p" x1="480" y1="180" x2="500" y2="180"/>
+<text class="tn" x="483" y="178" text-anchor="start">5</text>
+<text class="tp" x="475" y="184" text-anchor="end">OUT</text>
+<line class="p" x1="480" y1="220" x2="500" y2="220"/>
+<text class="tn" x="483" y="218" text-anchor="start">4</text>
+<text class="tp" x="475" y="224" text-anchor="end">/OUT</text>
+<line class="p" x1="400" y1="140" x2="400" y2="120"/>
+<text class="tn" x="404" y="134" text-anchor="start">6</text>
+<text class="tp" x="400" y="154" text-anchor="middle">VCC</text>
+<line class="p" x1="400" y1="260" x2="400" y2="280"/>
+<text class="tn" x="404" y="274" text-anchor="start">2</text>
+<text class="tp" x="400" y="254" text-anchor="middle">GND</text>
+<text class="tr icn" x="400" y="197" text-anchor="middle">U1</text>
+<text class="tv icn" x="400" y="213" text-anchor="middle">MAX16054</text>
+<polyline class="w" points="400,120 400,60 340,60"/>
+<polygon class="fl pwr" points="340,60 333,51 290.2,51 290.2,69 333,69"/>
+<text class="ft pwr" x="326" y="64" text-anchor="end">VBAT</text>
+<circle class="dot" cx="400" cy="80" r="3.2"/>
+<polyline class="w" points="400,80 480,80"/>
+<line class="w" x1="480" y1="80" x2="480" y2="97"/>
+<line class="pl" x1="471" y1="97" x2="489" y2="97"/>
+<line class="pl" x1="471" y1="103" x2="489" y2="103"/>
+<line class="w" x1="480" y1="103" x2="480" y2="120"/>
+<text class="tr" x="494" y="98" text-anchor="start">C3</text>
+<text class="tv" x="494" y="112" text-anchor="start">100n</text>
+<line class="w" x1="480" y1="120" x2="480" y2="126"/>
+<line class="g" x1="472" y1="126" x2="488" y2="126"/>
+<line class="g" x1="475" y1="130" x2="485" y2="130"/>
+<line class="g" x1="478" y1="134" x2="482" y2="134"/>
+<line class="w" x1="400" y1="280" x2="400" y2="286"/>
+<line class="g" x1="392" y1="286" x2="408" y2="286"/>
+<line class="g" x1="395" y1="290" x2="405" y2="290"/>
+<line class="g" x1="398" y1="294" x2="402" y2="294"/>
+<polyline class="w" points="300,180 110,180"/>
+<polygon class="fl bus" points="110,180 103,171 17,171 17,189 103,189"/>
+<text class="ft bus" x="96" y="184" text-anchor="end">CMN.AMP_EN</text>
+<g class="opt">
+<circle class="dot" cx="190" cy="180" r="3.2"/>
+<line class="w" x1="190" y1="180" x2="190" y2="200"/>
+<line class="w" x1="190" y1="220" x2="190" y2="240"/>
+<circle class="p pf" cx="190" cy="202" r="2.5"/><circle class="p pf" cx="190" cy="218" r="2.5"/>
+<line class="p" x1="197" y1="199" x2="197" y2="221"/>
+<line class="p" x1="197" y1="210" x2="205" y2="210"/>
+<text class="tr" x="178" y="208" text-anchor="end">SW1</text>
+<text class="tv" x="178" y="222" text-anchor="end">opt.</text>
+<line class="w" x1="190" y1="240" x2="190" y2="246"/>
+<line class="g" x1="182" y1="246" x2="198" y2="246"/>
+<line class="g" x1="185" y1="250" x2="195" y2="250"/>
+<line class="g" x1="188" y1="254" x2="192" y2="254"/>
+</g>
+<polyline class="w" points="300,220 250,220"/>
+<polygon class="fl net" points="250,220 243,211 200.2,211 200.2,229 243,229"/>
+<text class="ft net" x="236" y="224" text-anchor="end">UVLO</text>
+<polyline class="w" points="500,180 740,180"/>
+<polygon class="fl net" points="740,180 747,171 804.2,171 804.2,189 747,189"/>
+<text class="ft net" x="754" y="184" text-anchor="start">PWR_ON</text>
+<circle class="dot" cx="540" cy="180" r="3.2"/>
+<polyline class="w" points="540,180 540,140"/>
+<line class="p" x1="540" y1="140" x2="560" y2="140"/>
+<circle class="p pf" cx="565" cy="140" r="5"/>
+<text class="tr" x="575" y="144" text-anchor="start">TP2</text>
+<circle class="dot" cx="610" cy="180" r="3.2"/>
+<line class="w" x1="610" y1="180" x2="610" y2="195"/>
+<rect class="p pf" x="604" y="195" width="12" height="30"/>
+<line class="w" x1="610" y1="225" x2="610" y2="240"/>
+<text class="tr" x="623" y="208" text-anchor="start">R2</text>
+<text class="tv" x="623" y="222" text-anchor="start">100k</text>
+<circle class="dot" cx="610" cy="240" r="3.2"/>
+<line class="w" x1="610" y1="240" x2="610" y2="255"/>
+<rect class="p pf" x="604" y="255" width="12" height="30"/>
+<line class="w" x1="610" y1="285" x2="610" y2="300"/>
+<text class="tr" x="623" y="268" text-anchor="start">R3</text>
+<text class="tv" x="623" y="282" text-anchor="start">100k</text>
+<line class="w" x1="610" y1="300" x2="610" y2="306"/>
+<line class="g" x1="602" y1="306" x2="618" y2="306"/>
+<line class="g" x1="605" y1="310" x2="615" y2="310"/>
+<line class="g" x1="608" y1="314" x2="612" y2="314"/>
+<polyline class="w" points="610,240 740,240"/>
+<polygon class="fl bus" points="740,240 747,231 825.8,231 825.8,249 747,249"/>
+<text class="ft bus" x="754" y="244" text-anchor="start">CMN.VBAT0</text>
+<circle class="dot" cx="670" cy="240" r="3.2"/>
+<line class="w" x1="670" y1="240" x2="670" y2="257"/>
+<line class="pl" x1="661" y1="257" x2="679" y2="257"/>
+<line class="pl" x1="661" y1="263" x2="679" y2="263"/>
+<line class="w" x1="670" y1="263" x2="670" y2="280"/>
+<text class="tr" x="684" y="258" text-anchor="start">C4</text>
+<text class="tv" x="684" y="272" text-anchor="start">100n</text>
+<line class="w" x1="670" y1="280" x2="670" y2="286"/>
+<line class="g" x1="662" y1="286" x2="678" y2="286"/>
+<line class="g" x1="665" y1="290" x2="675" y2="290"/>
+<line class="g" x1="668" y1="294" x2="672" y2="294"/>
+<line class="nc" x1="496" y1="216" x2="504" y2="224"/>
+<line class="nc" x1="496" y1="224" x2="504" y2="216"/>
+</svg>
