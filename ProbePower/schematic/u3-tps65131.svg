@@ -1,0 +1,342 @@
+<svg class="sch" viewBox="166.2 78 1066.4 760" width="1066.4" height="760" role="img" aria-label="U3 TPS65131 +/-5.9 V pre-regulator schematic" xmlns="http://www.w3.org/2000/svg"><style>.w,.g{stroke:#14328f;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.p{stroke:#7a1f1f;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke:#7a1f1f;stroke-width:2.4;stroke-linecap:round}.pl2{stroke:#7a1f1f;stroke-width:4.2;stroke-linecap:round}.pw{stroke:#b3261e;stroke-width:2.4;stroke-linecap:round}.pf{fill:#fdf6b8}.fb{fill:#7a1f1f;fill-opacity:.35}.dot{fill:#14328f}.nc{stroke:#b3261e;stroke-width:1.5;stroke-linecap:round}text{font-family:Consolas,'DejaVu Sans Mono',Menlo,monospace;font-size:12px;fill:#1b1f27}.tn{font-size:10.5px;fill:#5b6472}.ts{font-size:9px}.tr{fill:#14328f;font-weight:700}.icn{font-weight:700}.tl{fill:#8b1a1a}.tl.bus{fill:#0b6b5f}.note{fill:#5b6472;font-size:11px;font-style:italic}.fl{stroke:#8b1a1a;fill:#fbeeee;stroke-width:1.2}.ft{fill:#8b1a1a}.fl.pwr{stroke:#b3261e;fill:#fde4e1}.ft.pwr{fill:#b3261e;font-weight:700}.fl.bus{stroke:#0b6b5f;fill:#e0f3ef}.ft.bus{fill:#0b6b5f}.fl.mute{stroke:#9aa3b0;fill:#f2f4f7}.ft.mute{fill:#5b6472}.opt .w,.opt .p,.opt .g{stroke-dasharray:5 3}</style><rect x="166.2" y="78" width="1066.4" height="760" fill="#ffffff"/>
+<rect class="p pf ic" x="420" y="200" width="200" height="590"/>
+<line class="p" x1="420" y1="240" x2="400" y2="240"/>
+<text class="tn ts" x="417" y="238" text-anchor="end">4</text>
+<text class="tp ts" x="425" y="243" text-anchor="start">VIN</text>
+<line class="p" x1="420" y1="330" x2="400" y2="330"/>
+<text class="tn ts" x="417" y="328" text-anchor="end">5</text>
+<text class="tp ts" x="425" y="333" text-anchor="start">INN</text>
+<line class="p" x1="420" y1="350" x2="400" y2="350"/>
+<text class="tn ts" x="417" y="348" text-anchor="end">6</text>
+<text class="tp ts" x="425" y="353" text-anchor="start">INN</text>
+<line class="p" x1="420" y1="410" x2="400" y2="410"/>
+<text class="tn ts" x="417" y="408" text-anchor="end">8</text>
+<text class="tp ts" x="425" y="413" text-anchor="start">ENP</text>
+<line class="p" x1="420" y1="440" x2="400" y2="440"/>
+<text class="tn ts" x="417" y="438" text-anchor="end">10</text>
+<text class="tp ts" x="425" y="443" text-anchor="start">ENN</text>
+<line class="p" x1="420" y1="490" x2="400" y2="490"/>
+<text class="tn ts" x="417" y="488" text-anchor="end">9</text>
+<text class="tp ts" x="425" y="493" text-anchor="start">PSP</text>
+<line class="p" x1="420" y1="520" x2="400" y2="520"/>
+<text class="tn ts" x="417" y="518" text-anchor="end">11</text>
+<text class="tp ts" x="425" y="523" text-anchor="start">PSN</text>
+<line class="p" x1="420" y1="580" x2="400" y2="580"/>
+<text class="tn ts" x="417" y="578" text-anchor="end">7</text>
+<text class="tp ts" x="425" y="583" text-anchor="start">BSW</text>
+<line class="p" x1="420" y1="630" x2="400" y2="630"/>
+<text class="tn ts" x="417" y="628" text-anchor="end">21</text>
+<text class="tp ts" x="425" y="633" text-anchor="start">CP</text>
+<line class="p" x1="420" y1="680" x2="400" y2="680"/>
+<text class="tn ts" x="417" y="678" text-anchor="end">18</text>
+<text class="tp ts" x="425" y="683" text-anchor="start">CN</text>
+<line class="p" x1="420" y1="730" x2="400" y2="730"/>
+<text class="tn ts" x="417" y="728" text-anchor="end">12</text>
+<text class="tp ts" x="425" y="733" text-anchor="start">NC</text>
+<line class="p" x1="420" y1="750" x2="400" y2="750"/>
+<text class="tn ts" x="417" y="748" text-anchor="end">20</text>
+<text class="tp ts" x="425" y="753" text-anchor="start">NC</text>
+<line class="p" x1="620" y1="240" x2="640" y2="240"/>
+<text class="tn ts" x="623" y="238" text-anchor="start">1</text>
+<text class="tp ts" x="615" y="243" text-anchor="end">INP</text>
+<line class="p" x1="620" y1="260" x2="640" y2="260"/>
+<text class="tn ts" x="623" y="258" text-anchor="start">24</text>
+<text class="tp ts" x="615" y="263" text-anchor="end">INP</text>
+<line class="p" x1="620" y1="290" x2="640" y2="290"/>
+<text class="tn ts" x="623" y="288" text-anchor="start">23</text>
+<text class="tp ts" x="615" y="293" text-anchor="end">VPOS</text>
+<line class="p" x1="620" y1="380" x2="640" y2="380"/>
+<text class="tn ts" x="623" y="378" text-anchor="start">22</text>
+<text class="tp ts" x="615" y="383" text-anchor="end">FBP</text>
+<line class="p" x1="620" y1="500" x2="640" y2="500"/>
+<text class="tn ts" x="623" y="498" text-anchor="start">17</text>
+<text class="tp ts" x="615" y="503" text-anchor="end">VREF</text>
+<line class="p" x1="620" y1="580" x2="640" y2="580"/>
+<text class="tn ts" x="623" y="578" text-anchor="start">16</text>
+<text class="tp ts" x="615" y="583" text-anchor="end">FBN</text>
+<line class="p" x1="620" y1="660" x2="640" y2="660"/>
+<text class="tn ts" x="623" y="658" text-anchor="start">15</text>
+<text class="tp ts" x="615" y="663" text-anchor="end">VNEG</text>
+<line class="p" x1="620" y1="740" x2="640" y2="740"/>
+<text class="tn ts" x="623" y="738" text-anchor="start">13</text>
+<text class="tp ts" x="615" y="743" text-anchor="end">OUTN</text>
+<line class="p" x1="620" y1="760" x2="640" y2="760"/>
+<text class="tn ts" x="623" y="758" text-anchor="start">14</text>
+<text class="tp ts" x="615" y="763" text-anchor="end">OUTN</text>
+<line class="p" x1="460" y1="790" x2="460" y2="810"/>
+<text class="tn" x="464" y="804" text-anchor="start">19</text>
+<text class="tp" x="460" y="784" text-anchor="middle">AGND</text>
+<line class="p" x1="500" y1="790" x2="500" y2="810"/>
+<text class="tn" x="504" y="804" text-anchor="start">2</text>
+<text class="tp" x="500" y="784" text-anchor="middle">PGND</text>
+<line class="p" x1="540" y1="790" x2="540" y2="810"/>
+<text class="tn" x="544" y="804" text-anchor="start">3</text>
+<text class="tp" x="540" y="784" text-anchor="middle">PGND</text>
+<line class="p" x1="580" y1="790" x2="580" y2="810"/>
+<text class="tn" x="584" y="804" text-anchor="start">25</text>
+<text class="tp" x="580" y="784" text-anchor="middle">PAD</text>
+<text class="tr icn" x="520" y="492" text-anchor="middle">U3</text>
+<text class="tv icn" x="520" y="508" text-anchor="middle">TPS65131</text>
+<polyline class="w" points="400,240 320,240"/>
+<line class="w" x1="260" y1="240" x2="275" y2="240"/>
+<rect class="p pf" x="275" y="234" width="30" height="12"/>
+<line class="w" x1="305" y1="240" x2="320" y2="240"/>
+<text class="tr" x="290" y="228" text-anchor="middle">R7</text>
+<text class="tv" x="290" y="261" text-anchor="middle">100R</text>
+<polyline class="w" points="260,240 230,240"/>
+<polygon class="fl pwr" points="230,240 223,231 180.2,231 180.2,249 223,249"/>
+<text class="ft pwr" x="216" y="244" text-anchor="end">VBAT</text>
+<circle class="dot" cx="350" cy="240" r="3.2"/>
+<line class="w" x1="350" y1="240" x2="350" y2="257"/>
+<line class="pl" x1="341" y1="257" x2="359" y2="257"/>
+<line class="pl" x1="341" y1="263" x2="359" y2="263"/>
+<line class="w" x1="350" y1="263" x2="350" y2="280"/>
+<text class="tr" x="364" y="258" text-anchor="start">C6</text>
+<text class="tv" x="364" y="272" text-anchor="start">100n</text>
+<line class="w" x1="350" y1="280" x2="350" y2="286"/>
+<line class="g" x1="342" y1="286" x2="358" y2="286"/>
+<line class="g" x1="345" y1="290" x2="355" y2="290"/>
+<line class="g" x1="348" y1="294" x2="352" y2="294"/>
+<polyline class="w" points="400,330 230,330"/>
+<polyline class="w" points="400,330 400,350"/>
+<circle class="dot" cx="400" cy="330" r="3.2"/>
+<polygon class="fl pwr" points="230,330 223,321 180.2,321 180.2,339 223,339"/>
+<text class="ft pwr" x="216" y="334" text-anchor="end">VBAT</text>
+<circle class="dot" cx="300" cy="330" r="3.2"/>
+<line class="w" x1="300" y1="330" x2="300" y2="347"/>
+<line class="pl" x1="291" y1="347" x2="309" y2="347"/>
+<line class="pl" x1="291" y1="353" x2="309" y2="353"/>
+<line class="w" x1="300" y1="353" x2="300" y2="370"/>
+<text class="tr" x="314" y="348" text-anchor="start">C7</text>
+<text class="tv" x="314" y="362" text-anchor="start">10u</text>
+<line class="w" x1="300" y1="370" x2="300" y2="376"/>
+<line class="g" x1="292" y1="376" x2="308" y2="376"/>
+<line class="g" x1="295" y1="380" x2="305" y2="380"/>
+<line class="g" x1="298" y1="384" x2="302" y2="384"/>
+<polyline class="w" points="400,410 280,410"/>
+<polyline class="w" points="400,440 350,440 350,410"/>
+<circle class="dot" cx="350" cy="410" r="3.2"/>
+<polygon class="fl net" points="280,410 273,401 215.8,401 215.8,419 273,419"/>
+<text class="ft net" x="266" y="414" text-anchor="end">PWR_ON</text>
+<polyline class="w" points="400,490 350,490 350,540"/>
+<polyline class="w" points="400,520 350,520"/>
+<circle class="dot" cx="350" cy="520" r="3.2"/>
+<line class="w" x1="350" y1="540" x2="350" y2="546"/>
+<line class="g" x1="342" y1="546" x2="358" y2="546"/>
+<line class="g" x1="345" y1="550" x2="355" y2="550"/>
+<line class="g" x1="348" y1="554" x2="352" y2="554"/>
+<text class="note" x="338" y="510" text-anchor="end">power-save off</text>
+<line class="nc" x1="396" y1="576" x2="404" y2="584"/>
+<line class="nc" x1="396" y1="584" x2="404" y2="576"/>
+<text class="note" x="388" y="598" text-anchor="end">leave open</text>
+<polyline class="w" points="400,630 360,630"/>
+<line class="w" x1="320" y1="630" x2="337" y2="630"/>
+<line class="pl" x1="337" y1="621" x2="337" y2="639"/>
+<line class="pl" x1="343" y1="621" x2="343" y2="639"/>
+<line class="w" x1="343" y1="630" x2="360" y2="630"/>
+<text class="tr" x="340" y="615" text-anchor="middle">C16 10n</text>
+<polyline class="w" points="320,630 290,630"/>
+<line class="w" x1="290" y1="630" x2="290" y2="636"/>
+<line class="g" x1="282" y1="636" x2="298" y2="636"/>
+<line class="g" x1="285" y1="640" x2="295" y2="640"/>
+<line class="g" x1="288" y1="644" x2="292" y2="644"/>
+<polyline class="w" points="400,680 360,680"/>
+<line class="w" x1="320" y1="680" x2="337" y2="680"/>
+<line class="pl" x1="337" y1="671" x2="337" y2="689"/>
+<line class="pl" x1="343" y1="671" x2="343" y2="689"/>
+<line class="w" x1="343" y1="680" x2="360" y2="680"/>
+<text class="tr" x="340" y="665" text-anchor="middle">C17 4.7n</text>
+<polyline class="w" points="320,680 290,680"/>
+<line class="w" x1="290" y1="680" x2="290" y2="686"/>
+<line class="g" x1="282" y1="686" x2="298" y2="686"/>
+<line class="g" x1="285" y1="690" x2="295" y2="690"/>
+<line class="g" x1="288" y1="694" x2="292" y2="694"/>
+<line class="nc" x1="396" y1="726" x2="404" y2="734"/>
+<line class="nc" x1="396" y1="734" x2="404" y2="726"/>
+<line class="nc" x1="396" y1="746" x2="404" y2="754"/>
+<line class="nc" x1="396" y1="754" x2="404" y2="746"/>
+<polyline class="w" points="460,810 500,810 540,810 580,810"/>
+<circle class="dot" cx="500" cy="810" r="3.2"/>
+<circle class="dot" cx="540" cy="810" r="3.2"/>
+<line class="w" x1="500" y1="810" x2="500" y2="816"/>
+<line class="g" x1="492" y1="816" x2="508" y2="816"/>
+<line class="g" x1="495" y1="820" x2="505" y2="820"/>
+<line class="g" x1="498" y1="824" x2="502" y2="824"/>
+<polygon class="fl pwr" points="650,140 643,131 600.2,131 600.2,149 643,149"/>
+<text class="ft pwr" x="636" y="144" text-anchor="end">VBAT</text>
+<polyline class="w" points="650,140 720,140"/>
+<circle class="dot" cx="680" cy="140" r="3.2"/>
+<line class="w" x1="680" y1="140" x2="680" y2="157"/>
+<line class="pl" x1="671" y1="157" x2="689" y2="157"/>
+<line class="pl" x1="671" y1="163" x2="689" y2="163"/>
+<line class="w" x1="680" y1="163" x2="680" y2="180"/>
+<text class="tr" x="694" y="158" text-anchor="start">C8</text>
+<text class="tv" x="694" y="172" text-anchor="start">10u</text>
+<line class="w" x1="680" y1="180" x2="680" y2="186"/>
+<line class="g" x1="672" y1="186" x2="688" y2="186"/>
+<line class="g" x1="675" y1="190" x2="685" y2="190"/>
+<line class="g" x1="678" y1="194" x2="682" y2="194"/>
+<path class="p" d="M720,140 h10 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 a5,5 0 0 1 10,0 h10"/>
+<text class="tr" x="750" y="128" text-anchor="middle">L1</text>
+<text class="tv" x="750" y="161" text-anchor="middle">3.3uH</text>
+<polyline class="w" points="780,140 830,140"/>
+<circle class="dot" cx="810" cy="140" r="3.2"/>
+<polyline class="w" points="810,140 810,240 640,240"/>
+<polyline class="w" points="640,240 640,260"/>
+<circle class="dot" cx="640" cy="240" r="3.2"/>
+<text class="tl net" x="690" y="235" text-anchor="start">SW_P</text>
+<line class="w" x1="830" y1="140" x2="845" y2="140"/>
+<line class="w" x1="865" y1="140" x2="880" y2="140"/>
+<polygon class="p pf" points="845,132 845,148 865,140"/>
+<polyline class="p" points="861,135 861,132 865,132 865,148"/><polyline class="p" points="865,148 869,148 869,145"/>
+<text class="tr" x="855" y="126" text-anchor="middle">D1</text>
+<polyline class="w" points="880,140 1130,140"/>
+<polygon class="fl net" points="1130,140 1137,131 1208.6,131 1208.6,149 1137,149"/>
+<text class="ft net" x="1144" y="144" text-anchor="start">VPOS_PRE</text>
+<circle class="dot" cx="920" cy="140" r="3.2"/>
+<line class="w" x1="920" y1="140" x2="920" y2="157"/>
+<line class="pl" x1="911" y1="157" x2="929" y2="157"/>
+<line class="pl" x1="911" y1="163" x2="929" y2="163"/>
+<line class="w" x1="920" y1="163" x2="920" y2="180"/>
+<text class="tr" x="934" y="158" text-anchor="start">C9</text>
+<text class="tv" x="934" y="172" text-anchor="start">10u</text>
+<line class="w" x1="920" y1="180" x2="920" y2="186"/>
+<line class="g" x1="912" y1="186" x2="928" y2="186"/>
+<line class="g" x1="915" y1="190" x2="925" y2="190"/>
+<line class="g" x1="918" y1="194" x2="922" y2="194"/>
+<circle class="dot" cx="980" cy="140" r="3.2"/>
+<line class="w" x1="980" y1="140" x2="980" y2="157"/>
+<line class="pl" x1="971" y1="157" x2="989" y2="157"/>
+<line class="pl" x1="971" y1="163" x2="989" y2="163"/>
+<line class="w" x1="980" y1="163" x2="980" y2="180"/>
+<text class="tr" x="994" y="158" text-anchor="start">C10</text>
+<text class="tv" x="994" y="172" text-anchor="start">10u</text>
+<line class="w" x1="980" y1="180" x2="980" y2="186"/>
+<line class="g" x1="972" y1="186" x2="988" y2="186"/>
+<line class="g" x1="975" y1="190" x2="985" y2="190"/>
+<line class="g" x1="978" y1="194" x2="982" y2="194"/>
+<circle class="dot" cx="1020" cy="140" r="3.2"/>
+<polyline class="w" points="1020,140 1020,100"/>
+<line class="p" x1="1020" y1="100" x2="1040" y2="100"/>
+<circle class="p pf" cx="1045" cy="100" r="5"/>
+<text class="tr" x="1055" y="104" text-anchor="start">TP3</text>
+<circle class="dot" cx="1050" cy="140" r="3.2"/>
+<polyline class="w" points="1050,140 1050,290 640,290"/>
+<circle class="dot" cx="900" cy="290" r="3.2"/>
+<polyline class="w" points="900,290 900,300"/>
+<line class="w" x1="900" y1="300" x2="900" y2="315"/>
+<rect class="p pf" x="894" y="315" width="12" height="30"/>
+<line class="w" x1="900" y1="345" x2="900" y2="360"/>
+<text class="tr" x="913" y="328" text-anchor="start">R8</text>
+<text class="tv" x="913" y="342" text-anchor="start">383k</text>
+<polyline class="w" points="900,360 900,380"/>
+<circle class="dot" cx="900" cy="380" r="3.2"/>
+<polyline class="w" points="640,380 900,380"/>
+<text class="tl net" x="670" y="375" text-anchor="start">PRE_FBP</text>
+<line class="w" x1="900" y1="380" x2="900" y2="395"/>
+<rect class="p pf" x="894" y="395" width="12" height="30"/>
+<line class="w" x1="900" y1="425" x2="900" y2="440"/>
+<text class="tr" x="913" y="408" text-anchor="start">R9</text>
+<text class="tv" x="913" y="422" text-anchor="start">100k</text>
+<line class="w" x1="900" y1="440" x2="900" y2="446"/>
+<line class="g" x1="892" y1="446" x2="908" y2="446"/>
+<line class="g" x1="895" y1="450" x2="905" y2="450"/>
+<line class="g" x1="898" y1="454" x2="902" y2="454"/>
+<circle class="dot" cx="970" cy="290" r="3.2"/>
+<polyline class="w" points="970,290 970,310"/>
+<line class="w" x1="970" y1="310" x2="970" y2="327"/>
+<line class="pl" x1="961" y1="327" x2="979" y2="327"/>
+<line class="pl" x1="961" y1="333" x2="979" y2="333"/>
+<line class="w" x1="970" y1="333" x2="970" y2="350"/>
+<text class="tr" x="984" y="328" text-anchor="start">C11</text>
+<text class="tv" x="984" y="342" text-anchor="start">18p</text>
+<polyline class="w" points="970,350 970,380 900,380"/>
+<polyline class="w" points="640,500 790,500"/>
+<text class="tl net" x="670" y="495" text-anchor="start">VREF</text>
+<circle class="dot" cx="720" cy="500" r="3.2"/>
+<line class="w" x1="790" y1="500" x2="790" y2="517"/>
+<line class="pl" x1="781" y1="517" x2="799" y2="517"/>
+<line class="pl" x1="781" y1="523" x2="799" y2="523"/>
+<line class="w" x1="790" y1="523" x2="790" y2="540"/>
+<text class="tr" x="804" y="518" text-anchor="start">C12</text>
+<text class="tv" x="804" y="532" text-anchor="start">220n</text>
+<line class="w" x1="790" y1="540" x2="790" y2="546"/>
+<line class="g" x1="782" y1="546" x2="798" y2="546"/>
+<line class="g" x1="785" y1="550" x2="795" y2="550"/>
+<line class="g" x1="788" y1="554" x2="792" y2="554"/>
+<line class="w" x1="720" y1="500" x2="720" y2="515"/>
+<rect class="p pf" x="714" y="515" width="12" height="30"/>
+<line class="w" x1="720" y1="545" x2="720" y2="560"/>
+<text class="tr" x="733" y="528" text-anchor="start">R10</text>
+<text class="tv" x="733" y="542" text-anchor="start">86k6</text>
+<polyline class="w" points="720,560 720,580"/>
+<circle class="dot" cx="720" cy="580" r="3.2"/>
+<polyline class="w" points="640,580 830,580 830,590"/>
+<text class="tl net" x="670" y="575" text-anchor="start">PRE_FBN</text>
+<line class="w" x1="830" y1="590" x2="830" y2="605"/>
+<rect class="p pf" x="824" y="605" width="12" height="30"/>
+<line class="w" x1="830" y1="635" x2="830" y2="650"/>
+<text class="tr" x="843" y="618" text-anchor="start">R11</text>
+<text class="tv" x="843" y="632" text-anchor="start">422k</text>
+<polyline class="w" points="830,650 830,660"/>
+<circle class="dot" cx="830" cy="660" r="3.2"/>
+<circle class="dot" cx="830" cy="580" r="3.2"/>
+<polyline class="w" points="830,580 900,580 900,600"/>
+<line class="w" x1="900" y1="600" x2="900" y2="617"/>
+<line class="pl" x1="891" y1="617" x2="909" y2="617"/>
+<line class="pl" x1="891" y1="623" x2="909" y2="623"/>
+<line class="w" x1="900" y1="623" x2="900" y2="640"/>
+<text class="tr" x="914" y="618" text-anchor="start">C13</text>
+<text class="tv" x="914" y="632" text-anchor="start">18p</text>
+<polyline class="w" points="900,640 900,660"/>
+<circle class="dot" cx="900" cy="660" r="3.2"/>
+<polyline class="w" points="640,660 1140,660"/>
+<polygon class="fl net" points="1140,660 1147,651 1218.6,651 1218.6,669 1147,669"/>
+<text class="ft net" x="1154" y="664" text-anchor="start">VNEG_PRE</text>
+<circle class="dot" cx="960" cy="660" r="3.2"/>
+<line class="w" x1="960" y1="660" x2="960" y2="677"/>
+<line class="pl" x1="951" y1="677" x2="969" y2="677"/>
+<line class="pl" x1="951" y1="683" x2="969" y2="683"/>
+<line class="w" x1="960" y1="683" x2="960" y2="700"/>
+<text class="tr" x="974" y="678" text-anchor="start">C14</text>
+<text class="tv" x="974" y="692" text-anchor="start">10u</text>
+<line class="w" x1="960" y1="700" x2="960" y2="706"/>
+<line class="g" x1="952" y1="706" x2="968" y2="706"/>
+<line class="g" x1="955" y1="710" x2="965" y2="710"/>
+<line class="g" x1="958" y1="714" x2="962" y2="714"/>
+<circle class="dot" cx="1020" cy="660" r="3.2"/>
+<line class="w" x1="1020" y1="660" x2="1020" y2="677"/>
+<line class="pl" x1="1011" y1="677" x2="1029" y2="677"/>
+<line class="pl" x1="1011" y1="683" x2="1029" y2="683"/>
+<line class="w" x1="1020" y1="683" x2="1020" y2="700"/>
+<text class="tr" x="1034" y="678" text-anchor="start">C15</text>
+<text class="tv" x="1034" y="692" text-anchor="start">10u</text>
+<line class="w" x1="1020" y1="700" x2="1020" y2="706"/>
+<line class="g" x1="1012" y1="706" x2="1028" y2="706"/>
+<line class="g" x1="1015" y1="710" x2="1025" y2="710"/>
+<line class="g" x1="1018" y1="714" x2="1022" y2="714"/>
+<polyline class="w" points="640,740 800,740"/>
+<polyline class="w" points="640,740 640,760"/>
+<circle class="dot" cx="640" cy="740" r="3.2"/>
+<text class="tl net" x="690" y="735" text-anchor="start">SW_N</text>
+<circle class="dot" cx="740" cy="740" r="3.2"/>
+<path class="p" d="M740,740 v10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 a5,5 0 0 1 0,10 v10"/>
+<text class="tr" x="757" y="768" text-anchor="start">L2</text>
+<text class="tv" x="757" y="782" text-anchor="start">3.3uH</text>
+<line class="w" x1="740" y1="800" x2="740" y2="806"/>
+<line class="g" x1="732" y1="806" x2="748" y2="806"/>
+<line class="g" x1="735" y1="810" x2="745" y2="810"/>
+<line class="g" x1="738" y1="814" x2="742" y2="814"/>
+<line class="w" x1="800" y1="740" x2="815" y2="740"/>
+<line class="w" x1="835" y1="740" x2="850" y2="740"/>
+<polygon class="p pf" points="835,732 835,748 815,740"/>
+<polyline class="p" points="811,735 811,732 815,732 815,748"/><polyline class="p" points="815,748 819,748 819,745"/>
+<text class="tr" x="825" y="726" text-anchor="middle">D2</text>
+<polyline class="w" points="850,740 1070,740 1070,660"/>
+<circle class="dot" cx="1070" cy="660" r="3.2"/>
+<circle class="dot" cx="900" cy="740" r="3.2"/>
+<polyline class="w" points="900,740 900,780"/>
+<line class="p" x1="900" y1="780" x2="920" y2="780"/>
+<circle class="p pf" cx="925" cy="780" r="5"/>
+<text class="tr" x="935" y="784" text-anchor="start">TP4</text>
+</svg>
