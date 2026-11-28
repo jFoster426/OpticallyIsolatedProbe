@@ -1,0 +1,21 @@
+Removed Pin From Net: NetName=REF Pin=C19-1
+Removed Pin From Net: NetName=NetC19_2 Pin=C19-2
+Removed Pin From Net: NetName=NetC19_2 Pin=C29-1
+Removed Pin From Net: NetName=NetC29_2 Pin=C29-2
+Removed Member From Class: ClassName=FE Member=C29
+Change Component Footprint: Designator=C19 Old Footprint=EWELECTRONICS_SGC3S New Footprint=CAPC1005X06N
+Change Component Comment : Designator=C19 Old Comment=8-30pF New Comment=Omit,0402
+Change Component Kind : Designator=C19 Old Kind=Standard New Kind=Standard (No BOM)
+Change component parameters: Designator = "C19" ("C19"); Footprint = "EWELECTRONICS_SGC3S"; UniqueID = "\KTELGOWL\RRBUXPNC" ("\KTELGOWL\RRBUXPNC")
+Change component parameters (AddParameter): Name = "CreatedBy"; Value = "Judd Foster"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "HelpURL"; Value = "N/A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer 1"; Value = "N/A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Manufacturer 1 Part Number"; Value = "N/A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Part Name"; Value = "CAP,Omit,0402"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Value"; Value = "Omit"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Vendor 1"; Value = "N/A"; VariantName = "[No Variations]"
+Change component parameters (AddParameter): Name = "Vendor 1 Part Number"; Value = "N/A"; VariantName = "[No Variations]"
+Added Pin To Net: NetName=NetC19_2 Pin=C19-1
+Added Pin To Net: NetName=NetC29_2 Pin=C19-2
+Change Net Name : Old Net Name=NetC19_2 New Net Name=NetC19_1
+Change Net Name : Old Net Name=NetC29_2 New Net Name=NetC19_2
