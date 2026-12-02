@@ -1,7 +1,0 @@
-Removed Pin From Net: NetName=NetC29_2 Pin=L1-2
-Removed Pin From Net: NetName=OFFSET Pin=R18-1
-Added Pin To Net: NetName=OFFSET Pin=L1-1
-Added Pin To Net: NetName=NetC29_2 Pin=R19-2
-Added Pin To Net: NetName=NetL1_2 Pin=L1-2
-Added Pin To Net: NetName=NetL1_2 Pin=R18-1
-Added Net: Name=NetL1_2
