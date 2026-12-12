@@ -1,0 +1,25 @@
+severity,check,sheet,item,detail
+issue,interface-gone,Amp Bias,+2V50REF,no net named 'pwr:+2V50REF' on the sheet now; its pins are now on: pwr:+3V00REF. A sheet window must not rename or remove an interface: decide it here
+info,interface-pins-changed,Amp Bias,COM,added: ; removed: U3.6; the black box's pins_here matches the sheet now
+issue,interface-added,Amp Bias,pwr:+3V00REF,a net with a port or power port that prep did not see: pins C2.2 R2.1 TP5.1 U1.2 U3.6
+issue,interface-gone,E-O Converter,+2V50REF,no net named 'pwr:+2V50REF' on the sheet now; its pins are now on: (unnamed C70.2) || pwr:+3V00REF. A sheet window must not rename or remove an interface: decide it here
+info,interface-pins-changed,E-O Converter,COM,added: C70.1; removed: ; the black box's pins_here matches the sheet now
+issue,interface-added,E-O Converter,pwr:+3V00REF,a net with a port or power port that prep did not see: pins R61.2 R63.2 R71.1 RT1.1
+issue,interface-gone,Front End,+2V50REF,no net named 'pwr:+2V50REF' on the sheet now; its pins are now on: pwr:+3V00REF. A sheet window must not rename or remove an interface: decide it here
+info,interface-pins-changed,Front End,+5V0AMP,added: C85.1 C87.1; removed: ; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Front End,-5V0AMP,added: C86.1 C87.2; removed: ; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Front End,COM,added: C85.2 C86.2 R66.1 R66.2; removed: R13.2; the black box's pins_here matches the sheet now
+issue,interface-added,Front End,pwr:+3V00REF,a net with a port or power port that prep did not see: pins R17.1
+info,interface-pins-changed,Connectors,FIBER_RX,added: R80.2; removed: L2.2; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Connectors,LD_BIAS_MON,added: R85.2; removed: L10.2; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Connectors,LD_K_MON,added: R84.2; removed: L9.2; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Connectors,LD_MON,added: R82.2; removed: L7.2; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Connectors,LD_TEMP,added: R83.2; removed: L8.2; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Connectors,OFFSET,added: R81.2; removed: L5.2; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Connectors,COM,added: C80.2 C81.2 C82.2 C83.2 C84.2; removed: ; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Digital Receiver,+5V0AMP,added: ; removed: R22.2; the black box's pins_here matches the sheet now
+issue,interface-gone,Calibration,+2V50REF,no net named 'pwr:+2V50REF' on the sheet now; its pins are now on: pwr:+3V00REF. A sheet window must not rename or remove an interface: decide it here
+info,interface-pins-changed,Calibration,+5V0AMP,added: ; removed: U10.6; the black box's pins_here matches the sheet now
+issue,interface-added,Calibration,pwr:+3V00REF,a net with a port or power port that prep did not see: pins R24.1 R90.2
+info,interface-pins-changed,Switch,+5V0AMP,added: C49.2; removed: ; the black box's pins_here matches the sheet now
+info,interface-pins-changed,Switch,COM,added: C49.1; removed: ; the black box's pins_here matches the sheet now

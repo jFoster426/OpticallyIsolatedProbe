@@ -1,0 +1,76 @@
+net,check,sheets,result,detail
+REF,window-works,Amp Bias; Front End,outside,"low: gives -2.81, works from -2.55, margin -0.26; high: gives 2.88, works to 2.55, margin -0.33"
+REF,window-survives,Amp Bias; Front End,inside,"low: gives -2.81, survives from -7.3, margin +4.49; high: gives 2.88, survives to 7.3, margin +4.42"
+REF,sum-current,Front End,by hand,nothing parsed; by hand: Front End (2 figures) | provider says: Amp Bias: sources/sinks: this sheet uses <=0.3 mA itself (R5); up to about +/-20 mA external load stays linear (LM7332 gives +/-60
+REF,sum-capacitance_on_net,Amp Bias; Front End,by hand,sum of the max figures: 100 nF = Front End 100 nF; by hand: Amp Bias (2 figures)
+I2C4_SCL,sum-current,Amp Bias; Connectors; Calibration,by hand,sum of the max figures: 3.001 mA = Amp Bias 1 µA + Connectors 3 mA; by hand: Calibration (2 figures)
+I2C4_SCL,sum-capacitance_on_net,Amp Bias; Connectors; Calibration,sum,sum of the max figures: 6 pF = Amp Bias 3 pF + Connectors 0 fF + Calibration 3 pF
+I2C4_SCL,unknown,Connectors,check,"left as ?: works_max, survives_min, survives_max"
+I2C4_SDA,sum-current,Amp Bias; Connectors; Calibration,by hand,"sum of the max figures: 3 mA = Connectors 3 mA; by hand: Amp Bias (2 figures), Calibration (3 figures)"
+I2C4_SDA,sum-capacitance_on_net,Amp Bias; Connectors; Calibration,sum,sum of the max figures: 6 pF = Amp Bias 3 pF + Connectors 0 fF + Calibration 3 pF
+I2C4_SDA,unknown,Connectors,check,"left as ?: works_max, survives_min, survives_max"
++2V50REF,window-works,Amp Bias; E-O Converter,inside,"low: gives 2.981, works from 2.5, margin +0.481; high: gives 3.017, works to 3.3, margin +0.283"
++2V50REF,window-survives,Amp Bias; E-O Converter,inside,"low: gives 2.981, survives from -0.3, margin +3.281; high: gives 3.017, survives to 15, margin +11.98 (annotated or partial cells: read them)"
++2V50REF,window-works,Amp Bias; Calibration,inside,"low: gives 2.981, works from 0.04, margin +2.941 (annotated or partial cells: read them)"
++2V50REF,window-survives,Amp Bias; Calibration,inside,"low: gives 2.981, survives from -0.7, margin +3.681 (annotated or partial cells: read them)"
++2V50REF,sum-current,E-O Converter; Front End; Calibration,by hand,"sum of the max figures: 300 µA = Calibration 300 µA; by hand: E-O Converter (3 figures), Front End (3 figures) | provider says: Amp Bias: sources up to 25 mA in total; this sheet draws 3.0 mA (R2) + U3 VREF input (buffered: high-Z; unbuffered: 14 uA), so <= "
++2V50REF,sum-capacitance_on_net,Amp Bias; E-O Converter; Front End; Calibration,by hand,"sum of the max figures: 100 nF = Front End 100 nF; by hand: Amp Bias (3 figures), E-O Converter (2 figures)"
++2V50REF,unknown,Amp Bias,check,left as ?: survives_max
++5V0AMP,no-provider,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration; Switch,check,"no sheet gives this net (no *-out role): the source is off the board (check the board-edge row and the requirements), or a role is wrong"
++5V0AMP,sum-current,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration; Switch,by hand,"nothing parsed; by hand: Amp Bias (2 figures), E-O Converter (2 figures), Front End (4 figures), Connectors (2 figures), Digital Receiver (2 figures), Calibration (3 figures), Switch (4 figures)"
++5V0AMP,sum-capacitance_on_net,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration; Switch,by hand,"sum of the max figures: 100 nF = Switch 100 nF; by hand: Amp Bias (6 figures), E-O Converter (3 figures), Front End (4 figures), Digital Receiver (3 figures), Calibration (3 figures)"
++5V0AMP,assumed,Digital Receiver,check,"source names an assumption: LMV7239 p.4, p.6; LM7332 p.5, p.6; calc; works_min 4.43 = TIA max 4.03 V + 0.40 V swing (LM7332 p.6); survives_min assumed"
+-5V0AMP,no-provider,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration,check,"no sheet gives this net (no *-out role): the source is off the board (check the board-edge row and the requirements), or a role is wrong"
+-5V0AMP,sum-current,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration,by hand,"nothing parsed; by hand: Amp Bias (2 figures), E-O Converter (2 figures), Front End (3 figures), Connectors (2 figures), Digital Receiver (4 figures), Calibration (2 figures)"
+-5V0AMP,sum-capacitance_on_net,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration,by hand,"nothing parsed; by hand: Amp Bias (3 figures), E-O Converter (4 figures), Front End (4 figures), Digital Receiver (3 figures), Calibration (3 figures)"
+-5V0AMP,assumed,Digital Receiver,check,"source names an assumption: LM7332 p.4-p.6 (33 V abs max, 32 V operating total supply with +5V0AMP); IF-D91B p.1 (V(BR) >= 40 V); survives_max assumed (D2 anode and U7 V- must not rise above COM)"
+COM,no-provider,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration; Switch,check,"no sheet gives this net (no *-out role): the source is off the board (check the board-edge row and the requirements), or a role is wrong"
+COM,sum-current,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration; Switch,by hand,"sum of the max figures: 250 µA = Amp Bias 250 µA; by hand: E-O Converter (2 figures), Front End (2 figures), Connectors (3 figures), Digital Receiver (2 figures), Switch (2 figures)"
+COM,sum-capacitance_on_net,Amp Bias; E-O Converter; Front End; Connectors; Digital Receiver; Calibration; Switch,by hand,sum of the max figures: 91.75 µF = Amp Bias 41 µF + Connectors 50 nF + Digital Receiver 30.3 µF + Calibration 20.3 µF + Switch 100 nF; by hand: Front End (3 figures)
+LD_BIAS_MON,window-works,E-O Converter; Connectors,inside,"low: gives 1.206, works from 0, margin +1.206; high: gives 1.241, works to 3.3, margin +2.059"
+LD_BIAS_MON,window-survives,E-O Converter; Connectors,inside,"low: gives 1.206, survives from -5.3, margin +6.506; high: gives 1.241, survives to 5.6, margin +4.359"
+LD_BIAS_MON,sum-current,Connectors,by hand,nothing parsed; by hand: Connectors (2 figures) | provider says: E-O Converter: -1.08 V state: <= 0.13 mA out of the MCU clamp
+LD_BIAS_MON,sum-capacitance_on_net,E-O Converter; Connectors,by hand,sum of the max figures: 100 nF = E-O Converter 100 nF; by hand: Connectors (2 figures)
+LD_BIAS_MON,assumed,Connectors,check,source names an assumption: calc (2-blackbox.md); BLM15PX471 removed; MCU numbers assumed; R/C from library rows C71623/C126526
+LD_K_MON,window-works,E-O Converter; Connectors,inside,"low: gives 0.75, works from 0, margin +0.75; high: gives 1.05, works to 3.3, margin +2.25 (annotated or partial cells: read them)"
+LD_K_MON,window-survives,E-O Converter; Connectors,inside,"low: gives 0.75, survives from -5.3, margin +6.05; high: gives 1.05, survives to 5.6, margin +4.55 (annotated or partial cells: read them)"
+LD_K_MON,sum-current,Connectors,by hand,nothing parsed; by hand: Connectors (2 figures) | provider says: E-O Converter: MCU unpowered: sources <= 0.15 mA; -0.55 V state: <= 0.08 mA out of the MCU clamp
+LD_K_MON,sum-capacitance_on_net,E-O Converter; Connectors,by hand,sum of the max figures: 100 nF = E-O Converter 100 nF; by hand: Connectors (2 figures)
+LD_K_MON,assumed,Connectors,check,source names an assumption: calc (2-blackbox.md); BLM15PX471 removed; MCU numbers assumed; R/C from library rows C71623/C126526
+LD_MON,window-works,E-O Converter; Connectors,inside,"low: gives 0, works from 0, margin +0; high: gives 2.7, works to 3.3, margin +0.6 (annotated or partial cells: read them)"
+LD_MON,window-survives,E-O Converter; Connectors,inside,"low: gives 0, survives from -5.3, margin +5.3; high: gives 2.7, survives to 5.6, margin +2.9 (annotated or partial cells: read them)"
+LD_MON,sum-current,Connectors,by hand,"nothing parsed; by hand: Connectors (2 figures) | provider says: E-O Converter: sources at most the photocurrent, <= 1.9 mA"
+LD_MON,sum-capacitance_on_net,E-O Converter; Connectors,by hand,"nothing parsed; by hand: E-O Converter (2 figures), Connectors (2 figures)"
+LD_MON,assumed,Connectors,check,source names an assumption: calc (2-blackbox.md); BLM15PX471 removed; MCU numbers assumed; R/C from library rows C71623/C126526
+LD_TEMP,window-works,E-O Converter; Connectors,inside,"low: gives 0.806, works from 0, margin +0.806; high: gives 2.118, works to 3.3, margin +1.182 (annotated or partial cells: read them)"
+LD_TEMP,window-survives,E-O Converter; Connectors,inside,"low: gives 0.806, survives from -5.3, margin +6.106; high: gives 2.118, survives to 5.6, margin +3.482 (annotated or partial cells: read them)"
+LD_TEMP,sum-current,Connectors,by hand,nothing parsed; by hand: Connectors (2 figures) | provider says: E-O Converter: MCU unpowered: sources <= 0.65 mA into its clamp
+LD_TEMP,sum-capacitance_on_net,E-O Converter; Connectors,by hand,sum of the max figures: 100 nF = E-O Converter 100 nF; by hand: Connectors (2 figures)
+LD_TEMP,assumed,Connectors,check,source names an assumption: calc (2-blackbox.md); BLM15PX471 removed; MCU numbers assumed; R/C from library rows C71623/C126526
+NetK1_6,window-works,Switch; E-O Converter,outside,"low: gives -220, works from -1.6, margin -218.4; high: gives 220, works to 1.6, margin -218.4"
+NetK1_6,window-survives,Switch; E-O Converter,outside,"low: gives -220, survives from -5, margin -215; high: gives 220, survives to 5, margin -215 (annotated or partial cells: read them)"
+NetK1_6,sum-current,E-O Converter,by hand,nothing parsed; by hand: E-O Converter (3 figures) | provider says: Switch: passes what IN (rest) or CAL (energised) can source/sink; contacts 2 A
+NetK1_6,sum-capacitance_on_net,E-O Converter; Switch,by hand,sum of the max figures: 1.3 pF = E-O Converter 1.3 pF; by hand: Switch (3 figures)
+OFFSET,window-works,Front End; Connectors,inside,"low: gives 0.82, works from 0, margin +0.82; high: gives 3.18, works to 3.3, margin +0.12"
+OFFSET,window-survives,Front End; Connectors,inside,"low: gives 0.82, survives from -5.3, margin +6.12; high: gives 3.18, survives to 5.6, margin +2.42"
+OFFSET,sum-current,Connectors,by hand,nothing parsed; by hand: Connectors (2 figures) | provider says: Front End: source impedance 667 ohm: about 3 mA into a short to COM
+OFFSET,sum-capacitance_on_net,Front End; Connectors,by hand,sum of the max figures: 100 nF = Front End 100 nF; by hand: Connectors (2 figures)
+OFFSET,assumed,Connectors,check,source names an assumption: calc (2-blackbox.md); BLM15PX471 removed; MCU numbers assumed; R/C from library rows C71623/C126526
+NetK1_7,window-works,Front End; Switch,inside,"low: gives -3.55, works from -220, margin +216.4; high: gives 3.55, works to 220, margin +216.4"
+NetK1_7,window-survives,Front End; Switch,inside,"low: gives -3.55, survives from -220, margin +216.4; high: gives 3.55, survives to 220, margin +216.4"
+NetK1_7,sum-capacitance_on_net,Front End; Switch,by hand,nothing parsed; by hand: Switch (3 figures)
+COIL,window-works,Connectors; Switch,outside,"low: gives 0, works from 2.04, margin -2.04; high: gives 3.3, works to 6.5, margin +3.2"
+COIL,window-survives,Connectors; Switch,inside,"low: gives 0, survives from -6.5, margin +6.5; high: gives 3.3, survives to 6.5, margin +3.2"
+COIL,sum-current,Switch,by hand,nothing parsed; by hand: Switch (2 figures) | provider says: Connectors: set by the MCU GPIO0 (assumed +-8 mA for spec levels); bead L6 rated 1 A
+COIL,sum-capacitance_on_net,Connectors; Switch,sum,sum of the max figures: 110 pF = Connectors 0 fF + Switch 110 pF
+COIL,assumed,Connectors,check,source names an assumption: BLM15PX471 p.3; MCU numbers assumed
+FIBER_RX,window-works,Digital Receiver; Connectors,inside,"low: gives 0, works from 0, margin +0; high: gives 3.23, works to 3.3, margin +0.07"
+FIBER_RX,window-survives,Digital Receiver; Connectors,inside,"low: gives 0, survives from -5.3, margin +5.3; high: gives 3.23, survives to 5.6, margin +2.37"
+FIBER_RX,sum-current,Connectors,by hand,nothing parsed; by hand: Connectors (3 figures) | provider says: Digital Receiver: sources <= 5.5 mA into a short (R32 limits); high = 0.6 x VOH behind 600 ohm; low = ~0 V behind 600 ohm
+FIBER_RX,sum-capacitance_on_net,Connectors; Digital Receiver,sum,sum of the max figures: 0 fF = Connectors 0 fF
+FIBER_RX,assumed,Connectors,check,source names an assumption: calc (2-blackbox.md); MCU levels assumed
+FIBER_RX,assumed,Digital Receiver,check,"source names an assumption: LMV7239 p.4, p.6; calc (1-internal.md ""Values now""); MCU side assumed; survives_min/max assumed (U8 output-clamp current not rated, <= 6 mA through R32)"
+CAL,window-works,Calibration; Switch,inside,"low: gives -1.09, works from -220, margin +218.9; high: gives 1.03, works to 220, margin +219"
+CAL,window-survives,Calibration; Switch,inside,"low: gives -1.09, survives from -220, margin +218.9; high: gives 1.03, survives to 220, margin +219"
+CAL,sum-current,Switch,sum,sum of the max figures: 2 A = Switch 2 A | provider says: Calibration: into a short at J10/TP8 <= 10 mA (1 V / R45 100 ohm); designed load >= 10 kohm
+CAL,sum-capacitance_on_net,Calibration; Switch,by hand,sum of the max figures: 2 pF = Calibration 2 pF; by hand: Switch (3 figures)

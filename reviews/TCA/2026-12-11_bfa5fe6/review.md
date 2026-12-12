@@ -25,9 +25,9 @@
 - [x] Prep (automatic): [00-top/prep-report.md](00-top/prep-report.md)
 - [x] Gate A: mechanical checks gone through with the user, all 22 datasheets in hand (2026-12-12; the library-link fixes stay open with the user, see notes)
 - [x] Requirements confirmed by the user on 2026-12-12: [00-top/requirements.md](00-top/requirements.md)
-- [ ] Sheet reviews: 1-internal and 2-blackbox for every sheet (one window per sheet)
-- [ ] Comparison of the black boxes: 00-top/3-comparison.md
-- [ ] Gate B: every finding in [findings.md](findings.md) decided by the user
+- [x] Sheet reviews: 1-internal and 2-blackbox for every sheet (one window per sheet)
+- [x] Comparison of the black boxes: [00-top/3-comparison.md](00-top/3-comparison.md) (2026-12-12)
+- [x] Gate B: every finding in [findings.md](findings.md) decided by the user (2026-12-12)
 - [ ] Fixes committed and re-checked; review closed
 
 ## Gate A notes
