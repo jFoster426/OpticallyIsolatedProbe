@@ -75,11 +75,13 @@ Job: drive the laser so its light follows the signal: U5 gain +2, about 10 mA pe
 Job: the 3.0 V board reference (net +2V50REF) and REF = 3.0 V − bias DAC (U3), which sets the zero.
 
 ### Calibration
-Job: a DAC-set calibration level, CAL = 0.332 × (3.0 V − calibration DAC (U10)); ±1 V at J10 is full scale.
+Job: a DAC-set calibration level, CAL = V_REF × (0.3333 − 0.6654 × code/4096) at R45 (open), with V_REF = 3.0 V on +2V50REF: +1.0 V at code 0 to −1.0 V at code 4095. At U5's input CAL is × R38/(R38 + R45) = 0.990 with the 10 k bleed R38. ±1 V at J10 is full scale.
 
 | ID | Requirement | Min | Typ | Max | Unit | Condition | Priority | From |
 |---|---|---|---|---|---|---|---|---|
-| CAL-01 | CAL level known to within | | | ±0.3 | % FS | 0–50 °C; the scope-end calibration trusts it | must | R-06 split, user 2026-12-12 |
+| CAL-01 | CAL level known to within | | | ±0.3 | % FS | 0–50 °C, after a one-time per-board measurement of CAL at TP8 with K1 switched to CAL, at every DAC code the calibration uses, stored in the head; the scope-end calibration uses the stored values | must | R-06 split, user 2026-12-12; measurement condition user 2026-12-12 (CA-02) |
+
+Amended 2026-12-12 by the user (Calibration review): job formula after the fixes (calibration DAC with VREF from +2V50REF, symmetric ±1 V, CA-01/CA-06) and the 0.990 load factor of R45 into R38 (CA-03); per-board measurement added to CAL-01 (CA-02).
 
 ### Digital Receiver
 Job: receive the data sent down the fibre to the head and hand it to the MCU on FIBER_RX.
