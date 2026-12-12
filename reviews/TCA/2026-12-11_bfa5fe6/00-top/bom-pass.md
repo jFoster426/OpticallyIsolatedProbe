@@ -1,0 +1,139 @@
+# TCA - BOM pass for JLC (review 2026-12-11_bfa5fe6, Gate B item F-015)
+
+Done 2026-12-12 on the design at 88b5d1d: 181 placed parts, 70 library rows. Covers F-015 and the BOM parts of CA-10, CN-05, FE-F17, FE-F12 and the low-TCR question from F-001.
+
+**How the numbers were found.** Every LCSC number here was read on its own lcsc.com or jlcpcb.com part page, which names the exact manufacturer part number (MPN). Stock is LCSC's figure on 2026-12-12. Every part checked is JLC "Extended" except C25105 (Basic).
+
+LCSC's search pages build their results in the browser, so parts were found by web search, LCSC's alternatives lists and neighbouring part pages. "Not found" therefore means not found by those routes; it does not prove LCSC lacks the part. Check those in JLC's BOM tool.
+
+**Done (ComponentLibrary 104e21a, experimental/300mhz-probe; no part number changed):**
+- Filled the empty LCSC cell of 23 rows whose exact MPN LCSC lists. The commit message has the list.
+- Corrected the NTE4153NT1G row: C383275 is LRC LSI1012XT1G; the onsemi part is C79836 (155 in stock). This row is shared with the power board's Q2, which is not fitted now.
+- **Altium step for you:** the placed parts keep the parameters they were placed with, so the LCSC numbers reach the sheets only after **Tools » Update Parameters From Database** on the TCA project.
+
+## Status by row
+
+OK = exact part, LCSC number in the library, in stock. The other statuses are explained in the sections below.
+
+| Part (designators) | Library MPN | LCSC | Stock | Status |
+|---|---|---|---|---|
+| 0.9 pF top divider caps (C38, C40) | GRM0335C2AR90WA01J | C1517582 | 0 | consign |
+| 100 nF decoupling (24 parts) | GRM155R71E104KE14J | C2168305 | 1,750 | OK (filled) |
+| 100 nF relay decoupling (C49) | GRM155R71H104KE14D | C77020 | yes | OK |
+| 100 pF compensation (C50, C51) | GCM1555C1H101JA16D | C126492 | 74,300 | OK (filled) |
+| 10 nF (C80–C84, C87) | GCM155R71E103KA37D | C126526 | 37,100 | OK |
+| 10 pF TIA feedback (C21) | TCC0402C0G100J500AT | C466222 | 1.06 M | OK (filled) |
+| 10 µF 0603 bulk (C85, C86) | GRM188Z71A106KA73D | C2959727 | 86,295 | OK (filled) |
+| 10 µF 1206 bulk (12 parts) | CL31A106MBHNNNE | C96600 | 10,175 | OK |
+| 1 µF reference input bypass (C1) | GRM155Z71A105KE01D | C528974 | 0 | substitute (B) |
+| 1 µF photodiode feed (C70) | CL05A105KA5NQNC | C52923 | 3.18 M | OK |
+| 2–6 pF trimmers (C39, C41) | SGC3S060NM (EW Electronics) | none | – | consign (C) |
+| bus headers (J2, J3) | HX PZ1.27-2x8P TP | C41376040 | 4,720 | OK |
+| bus sockets (J4, J5) | PM127-2-08-S-4.3 | C3975134 | 1,630 | OK (filled) |
+| U.FL taps (J6–J10) | U.FL-R-SMT-1(80) | C88374 | 360,615 | OK |
+| input clamps (D4, D5) | BAV99LT1G | C82480 | 877,500 | OK (filled) |
+| relay flyback (D3) | PMEG2010AEBF | C282563 | 6,185 | the number is PMEG2010AEB,115, the standard ordering code of the same part; exact PMEG2010AEBF is C552817 with 0 stock (B) |
+| laser reverse clamp (D7) | PMEG6002EB-QX | none | – | substitute (B) |
+| beads (L1, L3, L4, L6) | BLM15PX471SN1D | C333978 | 50,000 | OK (filled) |
+| laser driver amp (U5) | LMH6703MF/NOPB | C2057299 | **5** | reel variant (B) |
+| REF, TIA and calibration amps (U2, U7, U9) | LM7332MMX/NOPB | C1848183 | **0** | consign or replace (C) |
+| comparator (U8) | LMV7239M7X/NOPB | C94766 | 3,616 | OK (filled) |
+| bias DAC (U3) | MCP4726A0T-E/CH | C191581 | **0** | consign (C); the A1 version has a different address |
+| calibration DAC (U10) | MCP4726A1T-E/CH | C623442 | 85 | OK (thin) |
+| relay driver (Q1) | NTE4153NT1G | C79836 | 155 | OK (corrected) |
+| difference amp (U6) | OPA695IDBVR | C138301 | 5,673 | OK (filled) |
+| head followers (U11, U12) | OPA817DTKR | none | – | consign (C); no drop-in at LCSC |
+| 3.0 V reference (U1) | REF3030AIDBZR | C38423 | 127,645 | OK (filled) |
+| calibration relay (K1) | IM03GR | C2153100 | 782 | OK |
+| laser NTC (RT1) | NCP18XH103F03RB | C13564 | 292,860 | OK (filled) |
+| comp header (J11) | Würth 61300211121 | C2915055 | not shown | filled; check stock in JLC's tool |
+| input header (J1) | Würth 61300311121 | C2915006 | not shown | filled; 25 mating cycles (FE-F12, D) |
+| DC trimmer (R66) | Bourns TC33X-2-202E | C720647 | 3,185 | OK |
+| laser (D1), receiver (D2) | T13DA-RST2-A-I, IF D91B | – | – | hand-fitted (accepted) |
+
+**Resistors**
+
+| Part (designators) | Library MPN | LCSC | Stock | Status |
+|---|---|---|---|---|
+| 10 Ω (R41) | ERJ-2RKF10R0X | C413044 | 155,300 | OK (filled) |
+| 33 Ω (R70) | 0402WGF330JTCE | C25105 | 1.91 M | OK, Basic |
+| 1 k 0.1 % (R1, R2, R17, R18, R19, R22) | RT0402BRE071KL | C513664 | 3,260 | filled; **±50 ppm/°C**, worse than assumed (A) |
+| 1 k 1 % (R23, R30, R80–R85) | CRCW04021K00FKED | C71623 | 342,200 | OK |
+| 1k5 1 % (R33) | RC0402FR-071K5L | C114759 | 2.77 M | OK (filled) |
+| 3k16 0.1 % (R39) | RT0402BRD073K16L | C852759 | 17,650 | OK (filled) |
+| 499 Ω 0.1 % (R15, R51) | RT0402BRD07499RL | C852807 | 41,250 | OK (filled) |
+| 562 Ω 1 % (R35, R36) | RMCF0402FT562R | C4089908 | 8,100 | OK (filled) |
+| 330 Ω 1 % (R64) | RC0402FR-07330RL | C105875 | 4.28 M | OK (filled) |
+| 10 k 1 % (R31, R65) | CRCW040210K0FKED | C71617 | 1.22 M | OK |
+| 953 Ω 1 % (R55–R58) | RC0402FR-07953RL | C327322 | **0** (JLC 7) | substitute to find, or consign (C) |
+| 22R1 0.1 % 0603 (R46, R49) | RNCF0603BTE22R1 | C2492347 | **0** | substitute (A), Yageo has 80 |
+| 100 Ω 1 % (R71) | RMCF0402FT100R | C106232 | 14.76 M | the number is Yageo RC0402FR-07100RL (exact RMCF part C237740 has 0 stock) (B) |
+| 10 k 0.1 % (nine parts) | RNCF0402BTE10K0 | C190095 | 1.86 M | the number is Yageo RT0402BRD0710KL (exact RNCF part C346559 has 0 stock) (A) |
+| other RNCF 0.1 % rows | see A | none | – | substitute (A) |
+| 1 % / 5 % Stackpole rows | see B | none | – | substitute (B) |
+| 909 k 0.1 % 0603 (R12, R47) | RNCF0603BTE909K | none | – | consign (C) |
+| 101 k 0.1 % 0603 (R48) | ERA-3AEB1013V | **MPN does not exist** | – | new part needed (C) |
+| 249 k 1 % (R14), 3k32 1 % (R20) | RMCF0402FT249K, RMCF0402FT3K32 | not found | – | check JLC's tool for Yageo RC0402FR-07249KL / -073K32L, else consign (C) |
+
+## A. 0.1 % resistors: like-for-like Yageo RT, ±25 ppm/°C (needs your OK: part numbers)
+
+The library's Stackpole RNCF 0.1 % parts are ±25 ppm/°C: the "E" in RNCF0402BT**E**… is the TCR code (RNCF datasheet, How to Order, p.10). LCSC stocks almost none of them. Yageo RT…B**R**D… is the same tolerance and TCR: the D after the packing letter R means ±25 ppm (Yageo RT datasheet v16, p.2).
+
+| Row | Designators | Proposed MPN | LCSC | Stock |
+|---|---|---|---|---|
+| RES,100R,0.1%,0.063W,0402 | R45 | RT0402BRD07100RL | C705627 | 165,850 |
+| RES,100k,0.1%,0.1W,0603 | R13 | RT0603BRD07100KL | C122538 | 728,260 |
+| RES,10k,0.1%,0.1W,0603 | R38 | RT0603BRD0710KL | C95204 | 396,740 |
+| RES,10k,0.1%,0.063W,0402 | R3 R5 R8 R24 R52 R60 R61 R63 R90 | RT0402BRD0710KL (the row's C190095 already is this part) | C190095 | 1.86 M |
+| RES,10k2,0.1%,0.063W,0402 | R25 | RT0402BRD0710K2L | C852479 | 12,120 |
+| RES,22R1,0.1%,0.1W,0603 | R46 R49 | RT0603BRD0722R1L | C861237 | 80 |
+| RES,249R,0.1%,0.063W,0402 | R34 R50 | RT0402BRD07249RL | C852662 | 13,050 |
+| RES,33k2,0.1%,0.063W,0402 | R62 | RT0402BRD0733K2L | C852727 | 39,250 |
+| RES,3k4,0.1%,0.063W,0402 | R27 | RT0402BRD073K4L | C852765 | 800 |
+| RES,49R9,0.1%,0.1W,0603 | R16 | RT0603BRD0749R9L | C861434 | 11,900 |
+| RES,4k99,0.1%,0.063W,0402 | R7 | RT0402BRD074K99L | C852823 | 39,400 |
+| RES,5k11,0.1%,0.063W,0402 | R29 | RT0402BRD075K11L | C852855 | 3,650 |
+| RES,1k,0.1%,0.063W,0402 | R1 R2 R17 R18 R19 R22 | **RT0402BRD071KL** (±25 ppm, from RT0402BRE071KL ±50 ppm) | C852624 | 534,050 |
+
+**The 1 k row matters for drift.** The REF inverter's resistors (R1, R2) are on that row; so are the OFFSET divider (R17–R19) and R22. The Amp Bias black box assumed ±25 ppm/°C. At ±50 ppm, REF's worst-case drift at its zero rises from 22.5 to 30 mV.
+
+**Low-TCR question (F-001, R-07a).** R-07a allows ±6 mV at OUT for Front End plus REF drift, between user zeros. U6's own worst-case drift is 5.7 mV, so no resistor choice meets R-07a worst case.
+- REF at ±25 ppm: 22.5 mV worst. At ±10 ppm: 9 mV worst. A matched array: 2–3 mV.
+- The typical figure is met at ±25 ppm: REF about 1–3 mV, U6 about 1 mV.
+
+Recommendation: ±25 ppm everywhere (this table) and no low-TCR parts. Read R-07a as a typical figure, or repeat the user zero when the temperature moves.
+
+## B. Other substitutes (needs your OK: part numbers)
+
+| Row | Designators | Now | Proposed | LCSC | Stock | Difference |
+|---|---|---|---|---|---|---|
+| RES,10k,5%,0.063W,0402 | R26 R28 | RMCF0402JT10K0 | RC0402JR-0710KL | C60489 | 20.4 M | none (5 %, ±100 ppm) |
+| RES,1k,5%,0.063W,0402 | R32 | RMCF0402JT1K00 | RC0402JR-071KL | C105637 | 16.6 M | none |
+| RES,221R,1%,0.1W,0603 | R10 R53 | RMCF0603FT221R | RC0603FR-07221RL | C163427 | 2,500 | none (1 %, ±100 ppm) |
+| RES,34k8,1%,0.063W,0402 | R11 | RMCF0402FT34K8 | CRCW040234K8FKED | C2076772 | 27,600 | none |
+| RES,402R,1%,0.1W,0603 | R9 R54 | RMCF0603FT402R | RC0603FR-07402RL | C185331 | 14,900 | none |
+| RES,100R,1%,0.063W,0402 | R71 | RMCF0402FT100R | RC0402FR-07100RL (= the row's C106232) | C106232 | 14.76 M | none |
+| CAP,Cer,1uF,10%,10V,X7R,0402 | C1 | GRM155Z71A105KE01D | CL05A105KA5NQNC (the C70 row) | C52923 | 3.18 M | X5R 25 V instead of X7R 10 V; fine as REF3030 input bypass |
+| LMH6703MF | U5 | LMH6703MF/NOPB | LMH6703MFX/NOPB | C2877604 | 3,521 | same part, 3,000-piece reel |
+| DIODE,Schottky,60V,200mA,SOD523 | D7 | PMEG6002EB-QX | PMEG6002EB,115 | C426869 | 5,883 | same Nexperia part without the AEC-Q101 grade |
+| DIODE,Schottky,20V,1A,SOD523 | D3 | PMEG2010AEBF | PMEG2010AEB,115 (= the row's C282563) | C282563 | 6,185 | ordering code only |
+
+## C. No LCSC source: supply them to JLC, or redesign
+
+| Part (designators, qty per board) | MPN | Notes |
+|---|---|---|
+| head followers (U11, U12; 2) | OPA817DTKR | no drop-in at LCSC; distributors stock it (Mouser ≈ 2,700) |
+| REF, TIA and calibration amps (U2, U7, U9; 3) | LM7332MMX/NOPB | 0 at LCSC; TI names OPA2994IDGKR as the replacement (0 at LCSC today). OPA2197IDGKR (C2867268, 828) is in stock but weaker (10 MHz, 65 mA, no unlimited capacitive-load claim; U2B drives 10 µF), so it would need the Amp Bias, Digital Receiver and Calibration sheets re-checked |
+| bias DAC (U3; 1) | MCP4726A0T-E/CH | 0 at LCSC |
+| 0.9 pF caps (C38, C40; 2) | GRM0335C2AR90WA01J | 0 at LCSC |
+| trimmers (C39, C41; 2) | SGC3S060NM | EW Electronics, so FE-F17's maker question is settled: the library is right. Not at LCSC. SEHWA STC3MA06-T1 (C22468120, 7,398) has the same listed specs, but its land pattern is not yet compared with EWELECTRONICS_SGC3S |
+| 909 k 0.1 % 0603 (R12, R47; 2) | RNCF0603BTE909K | not found at LCSC at any TCR |
+| 101 k 0.1 % 0603 (R48; 1) | ERA-3AEB1013V | **no such MPN** (101 k is E192; Panasonic does not list it). Real parts, all 0 at LCSC: KOA RN73R1JTTD1013B25 (C2508137, ±25 ppm), KOA RN73H1JTTD1013B25 (C4027009), Vishay M55342E12B101BRT0. The library row needs a real MPN |
+| 953 Ω 1 % (R55–R58; 4) | RC0402FR-07953RL | 0 at LCSC (JLC 7); another 953 Ω 1 % 0402 to find |
+| 249 k 1 % (R14), 3k32 1 % (R20) | RMCF0402FT… | check JLC's tool for the Yageo RC0402FR-07… parts first |
+
+JLC can place these from parts you send ("consigned") or buy through its global sourcing.
+
+## D. J1 mating cycles (FE-F12)
+
+Both Würth headers are rated 25 mating cycles. If probe leads are plugged and unplugged at J1 in use, Samtec TSW-103-07-G-S (C3335811, 3,300 in stock) is rated 1,000 cycles with Samtec's SSW socket (TSW/SSW product spec Rev B, EIA-364-09C). It is the same 0.1" single-row footprint; check the pin length against the mating lead. If the leads stay fitted, no change.
