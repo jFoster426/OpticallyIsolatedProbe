@@ -17,7 +17,7 @@
 | [Front End](Front%20End/) | 39 | no | [x] | [x] |
 | [Connectors](Connectors/) | 17 | no | [ ] | [ ] |
 | [Digital Receiver](Digital%20Receiver/) | 20 | yes | [x] | [x] |
-| [Calibration](Calibration/) | 18 | yes | [ ] | [ ] |
+| [Calibration](Calibration/) | 18 | yes | [x] | [x] |
 | [Switch](Switch/) | 5 | no | [x] | [x] |
 
 ## Stages
