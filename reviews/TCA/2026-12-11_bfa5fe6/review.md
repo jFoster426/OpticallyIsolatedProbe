@@ -14,7 +14,7 @@
 |---|---|---|---|---|
 | [Amp Bias](Amp%20Bias/) | 22 | yes | [x] | [x] |
 | [E-O Converter](E-O%20Converter/) | 34 | no | [x] | [x] |
-| [Front End](Front%20End/) | 39 | no | [ ] | [ ] |
+| [Front End](Front%20End/) | 39 | no | [x] | [x] |
 | [Connectors](Connectors/) | 17 | no | [ ] | [ ] |
 | [Digital Receiver](Digital%20Receiver/) | 20 | yes | [x] | [x] |
 | [Calibration](Calibration/) | 18 | yes | [ ] | [ ] |
