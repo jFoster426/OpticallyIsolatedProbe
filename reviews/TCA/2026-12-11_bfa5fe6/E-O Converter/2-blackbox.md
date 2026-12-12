@@ -1,5 +1,7 @@
 # E-O Converter - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of be7bc15)
 
+**Updated at Gate B (F-012, d10cb00):** the power port +2V50REF is renamed +3V00REF on this sheet. The PCB keeps the old net name until Update PCB, so the CSV's `net` column and the text below still say +2V50REF.
+
 Worked out from this sheet's parts and datasheets only (see `1-internal.md` for the arithmetic: V-n refers to its "Values worked out again" table). Numbers assume +2V50REF = 3.0 V (the sheet's notes and the watch list name a REF3030; the net name says 2.50 V: EO-08), −5V0AMP = −5.00 V nominal, laser forward voltage 0.9–1.5 V and laser dynamic resistance 5 Ω (assumed; not in the datasheet). FS = ±10 mA of laser current = ±1.08 V at IN.
 
 **Pins moved by fixes** (the CSV's `pins_here` was pre-filled from the input pack, before the fixes, and is corrected):

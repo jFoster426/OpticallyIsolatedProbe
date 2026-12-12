@@ -1,5 +1,7 @@
 # Calibration - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of 836b184)
 
+**Updated at Gate B (F-012, d10cb00):** the power port +2V50REF is renamed +3V00REF on this sheet. The PCB keeps the old net name until Update PCB, so the CSV's `net` column and the text below still say +2V50REF.
+
 Written from this sheet's parts, its datasheets (LM7332 SNOSAV4C; MCP4726 DS22272C; Hirose U.FL; Stackpole RNCF), the requirements and the sheet's own notes. Other sheets were not read. The CSV beside this file has one row per net in `ports.csv`.
 
 **Pins changed by the fixes** (the CSV's `pins_here` is corrected for them):

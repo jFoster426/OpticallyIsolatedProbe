@@ -1,5 +1,9 @@
 # Front End - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of cef57e4)
 
+**Updated at Gate B (F-012, d10cb00):** the power port +2V50REF is renamed +3V00REF on this sheet. The PCB keeps the old net name until Update PCB, so the CSV's `net` column and the text below still say +2V50REF.
+
+**Updated at Gate B (F-044 / FE-F11, 88b5d1d):** C85 and C86 (10 µF X7R 0603, one per rail, about 4–5 µF at 5 V) and C87 (10 nF from +5V0AMP to −5V0AMP) are now on this sheet, so its rails have bulk. The rail rows of the CSV are updated; the 'no bulk' text below is superseded.
+
 The sheet as it is after the two review fixes:
 - 0ff011e: R48 101 kΩ, plus the 2 kΩ DC trimmer R66 in series with R13;
 - cef57e4: C38, C40 0.9 pF 100 V 0201.

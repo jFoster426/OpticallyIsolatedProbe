@@ -1,5 +1,7 @@
 # Amp Bias - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of 394ef56)
 
+**Updated at Gate B (F-012, d10cb00):** the power port +2V50REF is renamed +3V00REF on this sheet. The PCB keeps the old net name until Update PCB, so the CSV's `net` column and the text below still say +2V50REF.
+
 Written 2026-12-12 after the internal check and its fixes (afb1da3, 3f54146, f56beb4, 394ef56). It describes the sheet as it now is:
 - bias DAC (U3) MCP4726A0T-E/CH with VREF on +2V50REF;
 - summing resistors R3 = R5 = 10k, R7 = 4k99;
