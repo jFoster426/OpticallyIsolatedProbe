@@ -111,8 +111,8 @@ A DC calibration source. Over I2C (address 0x61), a 12-bit code sets
 
 | Requirement | What this sheet achieves | Margin |
 |---|---|---|
-| Calibration job: CAL = 0.332 × (3.0 V − DAC), ±1 V FS | Formula changed by the fixes to CAL = 3.0 V × (0.3333 − 0.6654 × code/4096), +1.000 / −0.996 V; × 0.990 at U5's input. The job text needs updating (CA-03, user) | ±1 V reached (symmetric to 0.4 %) |
-| CAL-01: CAL known to ±0.3 % FS (±3 mV), 0–50 °C | Not by design (64–101 mV worst, 3.3–4.2 mV typ untrimmed). After a per-board measurement: 1.3–1.7 mV typ drift, 4.9–6.3 mV worst, + V_REF drift | met typically if P4 is adopted and V_REF drifts ≤ ±0.25 %; not met worst case by spec |
+| Calibration job: CAL = 0.332 × (3.0 V − DAC), ±1 V FS | CAL = 3.0 V × (0.3333 − 0.6654 × code/4096), +1.000 / −0.996 V; × 0.990 at U5's input. The job text was amended to this (3c535ad) | ±1 V reached (symmetric to 0.4 %) |
+| CAL-01: CAL known to ±0.3 % FS (±3 mV), 0–50 °C | Not by design (64–101 mV worst, 3.3–4.2 mV typ untrimmed). After a per-board measurement: 1.3–1.7 mV typ drift, 4.9–6.3 mV worst, + V_REF drift | CAL-01 now has that measurement as its condition (3c535ad): met typically if V_REF drifts ≤ ±0.25 %; not met worst case by spec |
 | Interfaces: calibration DAC at I2C 0x61 | MCP4726A1T-E/CH = 0x61 | ✓ |
 | R-08 / States: laser safe in every state | CAL −1.09…+1.03 V steady at any code; between the rails while a rail is missing; relies on K1 at rest | depends on Switch and E-O |
 | R-10: battery runtime | 3.2–3.5 mA on +5V0AMP, 3.3–3.7 mA on −5V0AMP (was 5.9–7.9 and 8.7–10.7 before the fixes) | about 3 % and 5 % of the TCA's estimated rail currents |
