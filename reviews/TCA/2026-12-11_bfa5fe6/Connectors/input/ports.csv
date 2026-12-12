@@ -1,0 +1,15 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:COIL port:COIL,port,output,COIL,L6.2,Switch
+lbl:FIBER_RX port:DIG,port,input,FIBER_RX,L2.2,Digital Receiver
+lbl:I2C4_SCL,label,,I2C4_SCL,L4.2,Amp Bias; Calibration
+lbl:I2C4_SDA,label,,I2C4_SDA,L3.2,Amp Bias; Calibration
+lbl:LD_BIAS_MON port:LD_BIAS_MON,port,input,LD_BIAS_MON,L10.2,E-O Converter
+lbl:LD_K_MON port:LD_K_MON,port,input,LD_K_MON,L9.2,E-O Converter
+lbl:LD_MON port:LD_MON,port,input,LD_MON,L7.2,E-O Converter
+lbl:LD_TEMP port:LD_TEMP,port,input,LD_TEMP,L8.2,E-O Converter
+lbl:OFFSET port:OFFSET,port,input,OFFSET,L5.2 TP9.1,Front End
+port:I2C,port,harness I2C,,,
+pwr:+3V3,power,,+3V3,J2.10 J5.10,
+pwr:+5V0AMP,power,,+5V0AMP,J2.1 J2.3 J2.5 J5.1 J5.3 J5.5,Amp Bias; Calibration; Digital Receiver; E-O Converter; Front End; Switch
+pwr:-5V0AMP,power,,-5V0AMP,J2.2 J2.4 J2.6 J5.2 J5.4 J5.6,Amp Bias; Calibration; Digital Receiver; E-O Converter; Front End
+pwr:COM,power,,COM,J11.2 J2.16 J2.7 J2.8 J3.10 J3.16 J3.7 J4.10 J4.16 J4.7 J5.16 J5.7 J5.8 R65.1,Amp Bias; Calibration; Digital Receiver; E-O Converter; Front End; Switch

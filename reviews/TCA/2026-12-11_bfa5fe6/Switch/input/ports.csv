@@ -1,0 +1,7 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+port:CAL,port,input,CAL,K1.5,Calibration
+port:COIL,port,input,COIL,R30.1,Connectors
+port:IN,port,input,NetK1_7,K1.7,Front End
+port:OUT,port,output,NetK1_6,K1.6,E-O Converter
+pwr:+5V0AMP,power,,+5V0AMP,D3.1 K1.1,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter; Front End
+pwr:COM,power,,COM,Q1.2 R31.2,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter; Front End

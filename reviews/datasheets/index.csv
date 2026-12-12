@@ -1,0 +1,23 @@
+mpn,safe_name,source,fetched,sha256,pages,note,accepted
+61300211121,61300211121,"supplied by hand (user download from we-online.com, 2026-12-11)",2026-12-11,a054dde42f94b42e,6,library link failed (HTTP 403),
+61300311121,61300311121,"supplied by hand (user download from we-online.com, 2026-12-11)",2026-12-11,d8a8e70731d06c6a,6,library link failed (URLError),
+BAV99LT1G,BAV99LT1G,https://www.onsemi.com/pdf/datasheet/bav99lt1-d.pdf,2026-12-11,f7cea01fa1882595,7,,
+BLM15PX471SN1D,BLM15PX471SN1D,https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C333978,2026-12-11,72584e2b0fad42b4,11,library link failed (HTTP 500),
+HX PZ1.27-2x8P TP,HX_PZ1.27-2x8P_TP,LCSC C41376040: https://datasheet.lcsc.com/datasheet/pdf/4f0d11b07bb52da1b8b02ddc4ffed4ce.pdf?productCode=C41376040,2026-12-11,6499dd44699a8f09,1,library link failed (not a PDF (text/html)),Hanxia drawing titled HX PZ1.27-2x8P TP (scanned)
+IF D91B,IF_D91B,https://i-fiberoptics.com/pdf/ifd91b-1809.pdf,2026-12-11,f3ba2b95ea2d0eba,4,,
+IM03GR,IM03GR,https://datasheet.lcsc.com/datasheet/pdf/2663367a45929e0fe85f74f9cfb5d0d1.pdf?productCode=C2153100,2026-12-11,dedb8e089d721aa0,6,library link failed (HTTP 403),
+LM7332MMX/NOPB,LM7332MMX_NOPB,https://www.ti.com/lit/ds/symlink/lm7332.pdf?HQS=dis-dk-null-digikeymode-dsf-pf-null-wwe&ts=1730932081789&ref_url=https%253A%252F%252Fwww.ti.com%252Fgeneral%252Fdocs%252Fsuppproductinfo.tsp%253FdistId%253D10%2526gotoUrl%253Dhttps%253A%252F%252Fwww.ti.com%,2026-12-11,85f18a8dd330eb80,36,,
+LMH6703MF/NOPB,LMH6703MF_NOPB,https://www.ti.com/lit/ds/symlink/lmh6703.pdf,2026-12-11,d5e0c08cf3a36779,31,,
+LMV7239M7X/NOPB,LMV7239M7X_NOPB,https://www.ti.com/lit/ds/symlink/lmv7239.pdf,2026-12-11,2ac9f8cc1b541c81,32,library link failed (not a PDF (text/html)),
+MCP4725A0T-E/CH,MCP4725A0T-E_CH,LCSC C144198: https://datasheet.lcsc.com/datasheet/pdf/82dcbb797a2d481781fde27244bff361.pdf?productCode=C144198,2026-12-11,01ff8a0894e4573f,50,library link failed (not a PDF (text/html)),
+NCP18XH103F03RB,NCP18XH103F03RB,https://datasheet.lcsc.com/datasheet/pdf/d3311229bbd8423e9b8e18a78c95060b.pdf?productCode=C13564,2026-12-11,64c596ad024de462,44,library link failed (not a PDF (text/html)),
+NTE4153NT1G,NTE4153NT1G,https://www.onsemi.com/pdf/datasheet/nta4153n-d.pdf,2026-12-11,675e952771511c7a,8,,
+OPA695IDBVR,OPA695IDBVR,https://www.ti.com/lit/ds/symlink/opa695.pdf,2026-12-11,4a59b1c6dd3d4391,65,,
+OPA817DTKR,OPA817DTKR,https://www.ti.com/lit/ds/symlink/opa817.pdf,2026-12-11,aa60f6ea3239f650,30,,
+PM127-2-08-S-4.3,PM127-2-08-S-4.3,LCSC C3975134: https://datasheet.lcsc.com/datasheet/pdf/95a08f9156774ce5e4e999626673edea.pdf?productCode=C3975134,2026-12-11,dc4584be31961b7e,1,library link failed (not a PDF (text/html)),"family drawing PM127-2-N-S-4.3-XX, N = pins per row (08)"
+PMEG2010AEBF,PMEG2010AEBF,https://datasheet.lcsc.com/datasheet/pdf/8ee208a9811c2f215ced6ad97f689d1a.pdf?productCode=C282563,2026-12-11,95e32b812a3a4e66,8,library link failed (HTTP 403),
+PMEG6002EB-QX,PMEG6002EB-QX,https://datasheet.lcsc.com/datasheet/pdf/9f1d0304747870c32e792f935aeae607.pdf?productCode=C426869,2026-12-11,21d24d22898a12bd,8,library link failed (HTTP 403),
+REF3030AIDBZR,REF3030AIDBZR,LCSC C38423: https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C38423,2026-12-11,ffa7c37e7b71c282,17,library link failed (HTTP 404),
+SGC3S060NM,SGC3S060NM,https://media.digikey.com/pdf/Data%20Sheets/Sprague-Goodman%20PDFs/SGC3S%20Series.pdf,2026-12-11,c6c8ad2ebcd01cdc,1,,"Sprague-Goodman SGC3S series outline drawing (scanned); its table lists SGC3S060: 2.2-6.0 pF, N470, 500 VDC, SRF 1.5 GHz"
+T13DA-RST2-A-I,T13DA-RST2-A-I,https://lasermate.com/wp-content/uploads/2025/09/t13da-ryz-w-i_datasheet.pdf,2026-12-11,c735df2e5381df8f,3,,"T13DA family datasheet; its ordering key T13DA-R(Y)(Z)-W-I gives R receptacle, ST connector, 2 = >2 mW, A pinout, I isolator"
+U.FL-R-SMT-1(80),U.FL-R-SMT-1_80,LCSC C88374: https://datasheet.lcsc.com/datasheet/pdf/ade8681cf25347ad817fa65440db6a2c.pdf?productCode=C88374,2026-12-11,3e7b368a3ae11672,12,library link failed (not a PDF (text/html)),

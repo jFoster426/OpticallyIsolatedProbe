@@ -1,0 +1,8 @@
+symbol,sheet_file,entries
+CONN,Connectors.SchDoc,DIG; I2C (harness); COIL; OFFSET; LD_MON; LD_TEMP; LD_K_MON; LD_BIAS_MON
+AB,Amp Bias.SchDoc,REF; I2C (harness)
+FE,Front End.SchDoc,OUT; REF; OFFSET
+EO,E-O Converter.SchDoc,IN; LD_MON; LD_TEMP; LD_K_MON; LD_BIAS_MON
+DR,Digital Receiver.SchDoc,DIG
+SW,Switch.SchDoc,OUT; IN; CAL; COIL
+CAL,Calibration.SchDoc,CAL; I2C (harness)

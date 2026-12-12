@@ -1,0 +1,6 @@
+designator,value,part_number,manufacturer,description,omit,datasheet,lcsc,design_item_id
+K1,"RELAY,DPDT,5V,IM03GR",IM03GR,TE Connectivity,,,have,,"RELAY,DPDT,5V,IM03GR"
+Q1,NTE4153NT1G,NTE4153NT1G,onsemi,N-Channel 20 V 915mA (Ta) 300mW (Tj) Surface Mount SC-89-3,,have,,"MOSFET,N Ch,20V,915mA"
+R31,"10k,5%,0.063W,0402",RMCF0402JT10K0,Stackpole Electronics Inc,"10 kOhms ï¿½5% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thick Film",,no: generic resistor/capacitor,,"RES,10k,5%,0.063W,0402"
+R30,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+D3,PMEG2010AEBF,PMEG2010AEBF,Nexperia USA Inc.,Diode 20 V 1A Surface Mount SOD-523,,have,,"DIODE,Schottky,20V,1A,SOD523"

@@ -1,0 +1,21 @@
+designator,value,part_number,manufacturer,description,omit,datasheet,lcsc,design_item_id
+D2,IF D91B,IF D91B,Industrial Fiber Optics,Fiber Optic Receiver General Purpose 100Mbps,,have,,"RECEIVER,FIBER OPTIC,450-1050NM,IF-D91B"
+U7,LM7332MMX/NOPB,LM7332MMX/NOPB,Texas Instruments,General Purpose Amplifier 2 Circuit Rail-to-Rail 8-VSSOP,,have,,LM7332MMX_NOPB
+R20,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+C21,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+C22,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+R21,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+C23,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+C25,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+C24,"10u,20%,50V,X5R,1206",CL31A106MBHNNNE,Samsung Electro-Mechanics,10ï¿½F ï¿½20% 50V Ceramic Capacitor X5R 1206 (3216 Metric),,no: generic resistor/capacitor,,"CAP,Cer,10uF,50VDC,X5R,1206"
+C26,"10u,20%,50V,X5R,1206",CL31A106MBHNNNE,Samsung Electro-Mechanics,10ï¿½F ï¿½20% 50V Ceramic Capacitor X5R 1206 (3216 Metric),,no: generic resistor/capacitor,,"CAP,Cer,10uF,50VDC,X5R,1206"
+U8,LMV7239M7X/NOPB,LMV7239M7X/NOPB,Texas Instruments,Comparator General Purpose Push-Pull SC-70-5,,have,,LMV7239M7X/NOPB
+C27,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+C28,"10u,20%,50V,X5R,1206",CL31A106MBHNNNE,Samsung Electro-Mechanics,10ï¿½F ï¿½20% 50V Ceramic Capacitor X5R 1206 (3216 Metric),,no: generic resistor/capacitor,,"CAP,Cer,10uF,50VDC,X5R,1206"
+R22,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+R11,"10k,0.1%,0.063W,0402",RNCF0402BTE10K0,Stackpole Electronics Inc,"10 kOhms ï¿½0.1% 0.1W, 1/10W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thin Film",,no: generic resistor/capacitor,,"RES,10k,0.1%,0.063W,0402"
+R23,"10k,0.1%,0.063W,0402",RNCF0402BTE10K0,Stackpole Electronics Inc,"10 kOhms ï¿½0.1% 0.1W, 1/10W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thin Film",,no: generic resistor/capacitor,,"RES,10k,0.1%,0.063W,0402"
+R14,"omit,0402",N/A,N/A,Omit,yes,no: fitted as Omit/DNP,,"RES,Omit,0402"
+R33,"1k5,1%,0.063W,0402",RC0402FR-071K5L,Yageo,"1.5 kOhms ï¿½1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film",,no: generic resistor/capacitor,,"RES,1k5,1%,0.063W,0402"
+R32,"1k,5%,0.063W,0402",RMCF0402JT1K00,Stackpole Electronics Inc,"1 kOhms ï¿½5% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thick Film",,no: generic resistor/capacitor,,"RES,1k,5%,0.063W,0402"
+C9,"Omit,0402",N/A,N/A,Omit,yes,no: fitted as Omit/DNP,,"CAP,Omit,0402"

@@ -1,0 +1,12 @@
+sheet_net,pcb_net,pin_count,pins,leaves_sheet,other_sheets
+(unnamed D3.2),NetD3_2,3,D3.2 K1.8 Q1.3,,
+(unnamed K1.2),,1,K1.2,,
+(unnamed K1.3),,1,K1.3,,
+(unnamed K1.4),,1,K1.4,,
+(unnamed Q1.1),NetQ1_1,3,Q1.1 R30.2 R31.1,,
+port:CAL,CAL,1,K1.5,yes,Calibration
+port:COIL,COIL,1,R30.1,yes,Connectors
+port:IN,NetK1_7,1,K1.7,yes,Front End
+port:OUT,NetK1_6,1,K1.6,yes,E-O Converter
+pwr:+5V0AMP,+5V0AMP,2,D3.1 K1.1,yes,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter; Front End
+pwr:COM,COM,2,Q1.2 R31.2,yes,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter; Front End

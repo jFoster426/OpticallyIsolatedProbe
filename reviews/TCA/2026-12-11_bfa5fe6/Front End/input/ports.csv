@@ -1,0 +1,8 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:REF port:REF,port,input,REF,C18.1 R51.2,Amp Bias
+port:OFFSET,port,output,OFFSET,C20.1 R17.2 R18.1,Connectors
+port:OUT,port,output,NetK1_7,R16.2,Switch
+pwr:+2V50REF,power,,+2V50REF,R17.1,Amp Bias; Calibration; E-O Converter
+pwr:+5V0AMP,power,,+5V0AMP,C15.1 C42.1 C44.1 D4.2 D5.2 U11.1 U11.8 U12.1 U12.8 U6.5 U6.6,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter; Switch
+pwr:-5V0AMP,power,,-5V0AMP,C17.1 C43.1 C45.1 D4.1 D5.1 U11.5 U12.5 U6.2,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter
+pwr:COM,power,,COM,C15.2 C17.2 C18.2 C20.2 C39.2 C41.2 C42.2 C43.2 C44.2 C45.2 J1.2 J6.2 J7.2 J8.2 R13.2 R48.2 U11.9 U12.9,Amp Bias; Calibration; Connectors; Digital Receiver; E-O Converter; Switch

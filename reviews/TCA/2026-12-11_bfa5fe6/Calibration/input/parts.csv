@@ -1,0 +1,19 @@
+designator,value,part_number,manufacturer,description,omit,datasheet,lcsc,design_item_id
+U10,MCP4725A0T-E/CH,MCP4725A0T-E/CH,Microchip,6us 12 I2C 2.7V~5.5V SOT-23-6 Digital To Analog Converters (DACs) ROHS,,have,C144198,MCP4725A0T-E/CH
+C30,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+R26,"10k,5%,0.063W,0402",RMCF0402JT10K0,Stackpole Electronics Inc,"10 kOhms ï¿½5% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thick Film",,no: generic resistor/capacitor,,"RES,10k,5%,0.063W,0402"
+R28,"10k,5%,0.063W,0402",RMCF0402JT10K0,Stackpole Electronics Inc,"10 kOhms ï¿½5% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thick Film",,no: generic resistor/capacitor,,"RES,10k,5%,0.063W,0402"
+U9,LM7332MMX/NOPB,LM7332MMX/NOPB,Texas Instruments,General Purpose Amplifier 2 Circuit Rail-to-Rail 8-VSSOP,,have,,LM7332MMX_NOPB
+R29,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+R24,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+R8,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+R25,"1k,0.1%,0.063W,0402",RT0402BRE071KL,YAGEO,"1 kOhms Â±0.1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Thin Film",,no: generic resistor/capacitor,,"RES,1k,0.1%,0.063W,0402"
+C10,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+C32,"100n,10%,25V,X7R,0402",GRM155R71E104KE14J,Murata Electronics,0.1ï¿½F ï¿½10% 25V Ceramic Capacitor X7R 0402 (1005 Metric),,no: generic resistor/capacitor,,"CAP,Cer,100nF,10%,25V,X7R,0402"
+C16,"10u,20%,50V,X5R,1206",CL31A106MBHNNNE,Samsung Electro-Mechanics,10ï¿½F ï¿½20% 50V Ceramic Capacitor X5R 1206 (3216 Metric),,no: generic resistor/capacitor,,"CAP,Cer,10uF,50VDC,X5R,1206"
+C33,"10u,20%,50V,X5R,1206",CL31A106MBHNNNE,Samsung Electro-Mechanics,10ï¿½F ï¿½20% 50V Ceramic Capacitor X5R 1206 (3216 Metric),,no: generic resistor/capacitor,,"CAP,Cer,10uF,50VDC,X5R,1206"
+R45,"100R,0.1%,0.063W,0402",RNCF0402BTE100R,Stackpole Electronics Inc,"RES,100R,0.1%,0.063W,0402",,no: generic resistor/capacitor,,"RES,100R,0.1%,0.063W,0402"
+R27,"332R,0.1%,0.063W,0402",RNCF0402BTE332R,Stackpole Electronics Inc,"RES,332R,0.1%,0.063W,0402",,no: generic resistor/capacitor,,"RES,332R,0.1%,0.063W,0402"
+J10,U.FL-R-SMT-1(80),U.FL-R-SMT-1(80),Hirose Electric,"U.FL (UMCC) Connector Receptacle, Male Pin 50Ohm Surface Mount Solder, 1.25mm high",,have,C88374,"Conn,RF,U.FL,Rcpt,50R,SMD"
+R59,Omit,N/A,N/A,Omit,yes,no: fitted as Omit/DNP,,"RES,Omit,0402"
+TP8,"Testpoint,Pad,SMD,1mm,Round",N/A,N/A,PCB Testpoint 1mm Round,,no: test point / mechanical,,"Testpoint,Pad,SMD"

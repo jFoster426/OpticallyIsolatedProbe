@@ -1,0 +1,24 @@
+severity,check,sheet,parts,detail
+check,datasheet-link-failed,Amp Bias,U1,library datasheet link for REF3030AIDBZR did not give a PDF (HTTP 404); got it elsewhere: LCSC C38423: https://datasheet.lcsc.com/datasheet/pdf/83cb04ab27884d1fa99fa603d62ed3e3.pdf?productCode=C38423
+check,datasheet-link-failed,Amp Bias; Calibration,U10 U3,library datasheet link for MCP4725A0T-E/CH did not give a PDF (not a PDF (text/html)); got it elsewhere: LCSC C144198: https://datasheet.lcsc.com/datasheet/pdf/82dcbb797a2d481781fde27244bff361.pdf?productCode=C144198
+check,datasheet-link-failed,Calibration; E-O Converter; Front End,J10 J6 J7 J8 J9,library datasheet link for U.FL-R-SMT-1(80) did not give a PDF (not a PDF (text/html)); got it elsewhere: LCSC C88374: https://datasheet.lcsc.com/datasheet/pdf/ade8681cf25347ad817fa65440db6a2c.pdf?productCode=C88374
+check,datasheet-link-failed,Connectors,J11,"library datasheet link for 61300211121 did not give a PDF (HTTP 403); got it elsewhere: supplied by hand (user download from we-online.com, 2026-12-11)"
+check,datasheet-link-failed,Connectors,J2 J3,library datasheet link for HX PZ1.27-2x8P TP did not give a PDF (not a PDF (text/html)); got it elsewhere: LCSC C41376040: https://datasheet.lcsc.com/datasheet/pdf/4f0d11b07bb52da1b8b02ddc4ffed4ce.pdf?productCode=C41376040
+check,datasheet-link-failed,Connectors,J4 J5,library datasheet link for PM127-2-08-S-4.3 did not give a PDF (not a PDF (text/html)); got it elsewhere: LCSC C3975134: https://datasheet.lcsc.com/datasheet/pdf/95a08f9156774ce5e4e999626673edea.pdf?productCode=C3975134
+check,datasheet-link-failed,Connectors; Front End,L1 L10 L2 L3 L4 L5 L6 L7 L8 L9,library datasheet link for BLM15PX471SN1D did not give a PDF (HTTP 500); got it elsewhere: https://datasheet.lcsc.com/datasheet/pdf/f85b01b3a1a015a5ec4a9f03876e0063.pdf?productCode=C333978
+check,datasheet-link-failed,Digital Receiver,U8,library datasheet link for LMV7239M7X/NOPB did not give a PDF (not a PDF (text/html)); got it elsewhere: https://www.ti.com/lit/ds/symlink/lmv7239.pdf
+check,datasheet-link-failed,E-O Converter,D7,library datasheet link for PMEG6002EB-QX did not give a PDF (HTTP 403); got it elsewhere: https://datasheet.lcsc.com/datasheet/pdf/9f1d0304747870c32e792f935aeae607.pdf?productCode=C426869
+check,datasheet-link-failed,E-O Converter,RT1,library datasheet link for NCP18XH103F03RB did not give a PDF (not a PDF (text/html)); got it elsewhere: https://datasheet.lcsc.com/datasheet/pdf/d3311229bbd8423e9b8e18a78c95060b.pdf?productCode=C13564
+check,datasheet-link-failed,Front End,J1,"library datasheet link for 61300311121 did not give a PDF (URLError); got it elsewhere: supplied by hand (user download from we-online.com, 2026-12-11)"
+check,datasheet-link-failed,Switch,D3,library datasheet link for PMEG2010AEBF did not give a PDF (HTTP 403); got it elsewhere: https://datasheet.lcsc.com/datasheet/pdf/8ee208a9811c2f215ced6ad97f689d1a.pdf?productCode=C282563
+check,datasheet-link-failed,Switch,K1,library datasheet link for IM03GR did not give a PDF (HTTP 403); got it elsewhere: https://datasheet.lcsc.com/datasheet/pdf/2663367a45929e0fe85f74f9cfb5d0d1.pdf?productCode=C2153100
+check,unconnected-pin,Switch,K1.3,pin C (passive) is connected to nothing and not marked no-connect
+check,unconnected-pin,Switch,K1.4,pin NO (passive) is connected to nothing and not marked no-connect
+info,marked-no-connect,Front End,U11.6,"pin NC open, carries a no-ERC marker"
+info,marked-no-connect,Front End,U12.6,"pin NC open, carries a no-ERC marker"
+info,nc-pin-open,Switch,K1.2,pin named NC left open
+info,omit-part,Amp Bias,R4,fitted as Omit/DNP: Omit
+info,omit-part,Amp Bias,R6,fitted as Omit/DNP: Omit
+info,omit-part,Calibration,R59,fitted as Omit/DNP: Omit
+info,omit-part,Digital Receiver,C9,"fitted as Omit/DNP: Omit,0402"
+info,omit-part,Digital Receiver,R14,"fitted as Omit/DNP: omit,0402"

@@ -1,0 +1,9 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:CAL port:CAL,port,output,CAL,J10.1 R45.2 R59.2 TP8.1,Switch
+lbl:SCL,label,,I2C4_SCL,R28.1 U10.5,Amp Bias; Connectors
+lbl:SDA,label,,I2C4_SDA,R26.1 U10.4,Amp Bias; Connectors
+port:I2C,port,harness I2C,,,
+pwr:+2V50REF,power,,+2V50REF,R24.1,Amp Bias; E-O Converter; Front End
+pwr:+5V0AMP,power,,+5V0AMP,C10.2 C16.2 C30.2 R26.2 R28.2 U10.3 U10.6 U9.8,Amp Bias; Connectors; Digital Receiver; E-O Converter; Front End; Switch
+pwr:-5V0AMP,power,,-5V0AMP,C32.2 C33.2 U9.4,Amp Bias; Connectors; Digital Receiver; E-O Converter; Front End
+pwr:COM,power,,COM,C10.1 C16.1 C30.1 C32.1 C33.1 J10.2 R59.1 U10.2 U9.3 U9.5,Amp Bias; Connectors; Digital Receiver; E-O Converter; Front End; Switch
