@@ -11,6 +11,48 @@ LCSC's search pages build their results in the browser, so parts were found by w
 - Corrected the NTE4153NT1G row: C383275 is LRC LSI1012XT1G; the onsemi part is C79836 (155 in stock). This row is shared with the power board's Q2, which is not fitted now.
 - **Altium step for you:** the placed parts keep the parameters they were placed with, so the LCSC numbers reach the sheets only after **Tools » Update Parameters From Database** on the TCA project.
 
+## Outcome (user decisions 2026-12-12)
+
+The user decided:
+- Substitutes: edit the shared library rows in place.
+- LM7332: supply it to JLC.
+- Parts with no LCSC source: supply them to JLC, and give R48 and the 953 Ω row real part numbers.
+- J1: leads stay fitted, so no change (FE-F12 closed).
+
+| Commit | What |
+|---|---|
+| ComponentLibrary 104e21a | 23 LCSC numbers filled; NTE4153NT1G row's LCSC corrected to C79836 |
+| ComponentLibrary cc1c97b | 22 shared rows → in-stock like-for-like parts (sections A and B, all except C1) |
+| ComponentLibrary 11e28b9 | 953 Ω → Panasonic ERJ-2RKF9530X (C2076894); 249 k → Yageo RC0402FR-07249KL (C163476); 3k32 → UniOhm 0402WGF3321TCE (C60075); 0.9 pF → Murata GJM0335C2AR90WB01D (same spec, DigiKey stock) |
+| OpticallyIsolatedProbe 3933470 | C1 (Amp Bias) pointed at the existing 1 µF X5R 25 V row (CL05A105KA5NQNC, C52923). The shared X7R row is left alone so its name stays true |
+
+**Altium step:** run **Tools » Update Parameters From Database** on the TCA project, so the placed parts carry the new part numbers and LCSC numbers. The netlist does not change.
+
+**To supply to JLC** (DigiKey stock 2026-12-12; Mouser could not be read):
+
+| Part | Per board | DigiKey |
+|---|---|---|
+| OPA817DTKR (U11, U12) | 2 | 330 |
+| MCP4726A0T-E/CH (U3) | 1 | 22,506 |
+| GJM0335C2AR90WB01D 0.9 pF (C38, C40) | 2 | 12,766 |
+| SGC3S060NM trimmer (C39, C41) | 2 | 117 |
+| laser T13DA-RST2-A-I (D1), receiver IF D91B (D2) | 1 + 1 | hand-fitted (accepted) |
+
+**Blocked: needs a design decision** (findings F-080, F-081):
+- **LM7332MMX/NOPB (U2, U7, U9):** TI lists it as active, but it is out of stock. DigiKey is on backorder, with 3,500 expected 10 May 2027; LCSC has 0. So "supply it" is not possible now. The choices are:
+  - TI's named replacement OPA2994IDGKR (stock to check);
+  - OPA2197IDGKR (LCSC C2867268, 828 in stock), which is weaker: 10 MHz, 65 mA, and a capacitive-load limit that matters because U2B drives C8 (10 µF).
+
+  Either way the Amp Bias, Digital Receiver and Calibration sheets need a re-check (sheet windows).
+- **909 kΩ 0.1 % 0603 (R12, R47) and 101 kΩ 0.1 % 0603 (R48):** nothing is in stock at DigiKey or LCSC at any TCR.
+  - Exact parts exist only at long lead times and high minimums: Yageo RT0603BRD07909KL 23 weeks, MOQ 5,000; KOA RN73R1JTTD1013B25 8 weeks, MOQ 5,000; TE CPF0603B909KE1 28 weeks.
+  - Ways out, all Front End changes:
+    - 0805 parts if stocked there (footprint change only);
+    - series pairs of stocked 0.1 % values, e.g. 887 k + 22.1 k for 909 k, or 100 k + 1 k for 101 k;
+    - 0.5 % parts. These are not recommended: the worst-case mismatch (about 1.4 %) exceeds R66's ±0.89 % trim range.
+
+  R48 = 100 k + 1 k uses two rows that are already in stock (C122538, C852624).
+
 ## Status by row
 
 OK = exact part, LCSC number in the library, in stock. The other statuses are explained in the sections below.

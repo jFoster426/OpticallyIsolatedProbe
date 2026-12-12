@@ -479,7 +479,7 @@ Every finding in `findings.md` now has a decision. The proposals below were take
 The design check after the fixes: `compare/design-check.md` (8 issues, all the F-012 rename; 53 parts changed since prep, now including C85–C87). The net pack was rebuilt; only the Front End's rail capacitance cells changed.
 
 **Still to do before the review closes** (Status `confirmed`, decided but not yet done):
-- BOM pass: done ([bom-pass.md](bom-pass.md); library 104e21a). Waiting on your decisions: substitutes A and B, parts without an LCSC source C, J1 (FE-F12). FE-F17's maker is settled: the library is right; no low-TCR parts needed.
+- BOM pass: done ([bom-pass.md](bom-pass.md); library 104e21a, cc1c97b, 11e28b9; C1 3933470). Two blockers need a design decision: F-080 (LM7332 unobtainable until May 2027) and F-081 (909 k and 101 k 0.1 % 0603 not in stock anywhere). FE-F12 is closed (leads stay fitted).
 - Notes rewrite: FE-F15, with F-010's and F-013's text and the FE-F02 procedure.
 - FE-F04: the fully-differential-amp design study, then FE-F05 (lead capacitor), unless the study replaces U6.
 - CN-04: the user, in Altium, with a compile.
