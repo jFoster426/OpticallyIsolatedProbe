@@ -1,4 +1,4 @@
-# Digital Receiver - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of f001cd8)
+# Digital Receiver - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of f9c7154: circuit from f001cd8, plus a note in f9c7154)
 
 Written from this sheet's parts and datasheets (IF-D91B, LM7332 rev C, LMV7239 rev O) and from the user's description of the downlink transmitter (2026-12-12), without reading the other sheets. Numbers are worked in `1-internal.md`, section "The sheet after the fix". Assumed throughout: +5V0AMP 4.75–5.25 V (the requirements give no tolerance), 0–50 °C (R-11).
 
