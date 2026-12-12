@@ -18,7 +18,7 @@
 | [Connectors](Connectors/) | 17 | no | [ ] | [ ] |
 | [Digital Receiver](Digital%20Receiver/) | 20 | yes | [ ] | [ ] |
 | [Calibration](Calibration/) | 18 | yes | [ ] | [ ] |
-| [Switch](Switch/) | 5 | no | [ ] | [ ] |
+| [Switch](Switch/) | 5 | no | [x] | [x] |
 
 ## Stages
 
