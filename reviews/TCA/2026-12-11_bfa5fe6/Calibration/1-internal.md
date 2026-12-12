@@ -1,6 +1,6 @@
 # Calibration - internal review (TCA, review 2026-12-11_bfa5fe6)
 
-Reviewed: 2026-12-12 | Sheet as of commit bfa5fe6 (unchanged at HEAD f491712); after fixes: **ac967c1** (fixes fcbe1f2, 1353b91, ac967c1; library row ComponentLibrary bc8fbe5). The sections up to "Findings" describe the sheet as reviewed (bfa5fe6). "Sheet after the fixes" at the end describes it as it now is.
+Reviewed: 2026-12-12 | Sheet as of commit bfa5fe6 (unchanged at HEAD f491712); after fixes: **836b184** (fixes fcbe1f2, 1353b91, ac967c1, 836b184; library row ComponentLibrary bc8fbe5). The sections up to "Findings" describe the sheet as reviewed (bfa5fe6). "Sheet after the fixes" at the end describes it as it now is.
 Inputs used: input pack (`input/`), the full note text read from `Calibration.SchDoc` (the long note runs off the edge of `sheet.png`), datasheets: LM7332 (SNOSAV4C, rev. Aug 2026), MCP4725 (DS22039D), Hirose U.FL; requirements sections Board, Interfaces, States and safety, Calibration, Accepted compromises; the two watch-list rows that name Calibration.
 Not used: other sheets, `findings.md`, other black boxes, Gate A notes, `mechanical-checks.md`. **Notes from memory:** this window ran from another project, and that project's memory index was loaded into context automatically. The index carries one-line notes about earlier TCA work (part choices and changes). None of them was used here, and no memory topic file about TCA was opened. One tools note (how to render datasheet pages on this machine) was read for method only.
 
@@ -338,11 +338,11 @@ Total: three 0402 parts (about 5 mm² with courtyards) and one re-routed trace.
 
 | New part | Planned position (mm, board origin) | Min clearance | Connections |
 |---|---|---|---|
-| VREF series resistor, R66 (10k0) | top, (−0.95, 10.6), vertical, VREF end toward U10 pin 6 | 0.30 mm | VREF end: a 1.3 mm top stub to U10 pin 6. U10 pin 6's old stub and via to +5V0AMP at (−0.7, 7.85) go away; pin 3 keeps its own +5V0AMP via. +2V50REF end: one via, then an L3 run of about 12 mm along y ≈ 10.6 and down x ≈ 6.9 (0.26 mm from the I2C via at (6.29, 7.85)), joining the +2V50REF L3 trace at (6.9, 6.15). L1 and L32 are blocked between U10 and R24 by the I2C tracks (L32 y 8.75, L3 y 7.85) and two L1 tracks (y 7.2, 6.5); the area above U10 (y 9.3–12) is empty on all three layers |
+| VREF series resistor, R90 (10k0) | top, (−0.95, 10.6), vertical, VREF end toward U10 pin 6 | 0.30 mm | VREF end: a 1.3 mm top stub to U10 pin 6. U10 pin 6's old stub and via to +5V0AMP at (−0.7, 7.85) go away; pin 3 keeps its own +5V0AMP via. +2V50REF end: one via, then an L3 run of about 12 mm along y ≈ 10.6 and down x ≈ 6.9 (0.26 mm from the I2C via at (6.29, 7.85)), joining the +2V50REF L3 trace at (6.9, 6.15). L1 and L32 are blocked between U10 and R24 by the I2C tracks (L32 y 8.75, L3 y 7.85) and two L1 tracks (y 7.2, 6.5); the area above U10 (y 9.3–12) is empty on all three layers |
 | R8's compensation capacitor, C50 (100 pF C0G) | top, (4.40, 2.45), vertical, right of R8 | 0.23 mm | two short top tracks to R8's pads |
 | R27's compensation capacitor, C51 (100 pF C0G) | bottom, (−3.80, 2.70), vertical, under R27, in the 1.1 mm strip between the via column at x −4.5 and C16's pads and pours | 0.175 mm (the tightest) | via on NetR25_2 at (−3.63, 4.10), between R27 and R29 on their own net, clearance 0.255; via on NetR27_2 at (−3.55, 1.05), beside R27's output trace, clearance 0.175; short bottom tracks. Fallback: nudge the NetL1_1 / −5V0AMP vias at x −4.5 or C16 |
 
-Designators R66, C50 and C51 are free on the board (the highest in use are R65 and C48) and on every TCA sheet. C49 is already used on another sheet by a part not yet on the board, found by a count-only search of the sheets' designator texts. These positions are a plan for the post-review PCB update. The PCB was not changed.
+Designators R90, C50 and C51 are free on the board and on every TCA sheet. R66 was planned first and checked free, but a parallel Front End review window gave R66 to its 2k trimmer at 02:34 (0ff011e), three minutes before this window's 1353b91; the VREF resistor was renamed R90 (836b184). C49 is already used on another sheet by a part not yet on the board, found by a count-only search of the sheets' designator texts. These positions are a plan for the post-review PCB update. The PCB was not changed.
 
 **Risk:**
 
@@ -378,10 +378,11 @@ The user approved P1 (with both compensation capacitors), P2, P3 and P5 on 2026-
 | Finding | Change | Commit | Verified (netlist before/after) |
 |---|---|---|---|
 | CA-04, CA-05 | R24, R8 → 10k0; R25, R29 → 10k2; R27 332R → 3k40 (all Stackpole RNCF0402BTE, 0.1 %, ±25 ppm/°C). New C50 (across R8) and C51 (across R27), 100 pF C0G 0402. R25's labels moved to its left | fcbe1f2 | only C50.1/C50.2 and C51.1/C51.2 added, to the nets of R8's pins (U9.2, U9.1) and R27's pins (U9.6, U9.7); nothing else moved |
-| CA-01, CA-06 | U10 MCP4725A0T-E/CH → MCP4726A1T-E/CH (library row added: ComponentLibrary bc8fbe5); U10 pin 6 renamed A0 → VREF (the only symbol difference); pin 6 off +5V0AMP, through new R66 (10k0) to +2V50REF; R29 → 5k11 | 1353b91 | U10.6 left +5V0AMP; new net U10.6–R66.1; R66.2 on +2V50REF (with R24.1); nothing else |
+| CA-01, CA-06 | U10 MCP4725A0T-E/CH → MCP4726A1T-E/CH (library row added: ComponentLibrary bc8fbe5); U10 pin 6 renamed A0 → VREF (the only symbol difference); pin 6 off +5V0AMP, through new R90 (10k0) to +2V50REF; R29 → 5k11 | 1353b91 | U10.6 left +5V0AMP; new net U10.6–R90.1; R90.2 on +2V50REF (with R24.1); nothing else |
 | CA-07, CA-03 (text) | labels: −3.0 V, Iout(max) = 0.59 mA, "−1.0 V <= V(CAL) <= +1.0 V (rail bound ±5 V in a supply fault)"; notes rewritten for the new circuit: formula, 0.990 load factor with R38, TP8 measured with K1 in CAL, U10 EEPROM settings | ac967c1 | identical to 1353b91 |
+| CA-01 (designator) | VREF series resistor R66 → R90; R66 is the Front End trimmer (0ff011e) | 836b184 | identical apart from the name; project-wide designator scan: no duplicates except multi-part ICs |
 
-## Sheet after the fixes (ac967c1)
+## Sheet after the fixes (836b184)
 
 Datasheets used beyond the input pack: Microchip MCP4706/4716/4726 DS22272C and Stackpole RNCF (both downloaded 2026-12-12; not yet in `reviews/datasheets/`).
 
@@ -402,9 +403,9 @@ Datasheets used beyond the input pack: Microchip MCP4706/4716/4726 DS22272C and 
 | Part | Pin | Name | Net | Datasheet requires | OK | Ref |
 |---|---|---|---|---|---|---|
 | calibration DAC (U10, MCP4726A1T-E/CH) | 3 | VDD | +5V0AMP | 2.7–5.5 V, 6.5 V abs max (p.3–4); supply only now | ✓ | |
-| calibration DAC (U10) | 6 | VREF | (unnamed R66.1) | buffered input 0.01/0.04 V to VDD − 0.04 V (p.5, p.36); pin ≤ VDD + 0.3 V; 40 µA sunk; ±20 mA input clamp (p.3) | ✓ 3.0 V through 10 kΩ; with +5V0AMP off and the reference up, ≤ 0.27 mA | P2 |
+| calibration DAC (U10) | 6 | VREF | (unnamed R90.1) | buffered input 0.01/0.04 V to VDD − 0.04 V (p.5, p.36); pin ≤ VDD + 0.3 V; 40 µA sunk; ±20 mA input clamp (p.3) | ✓ 3.0 V through 10 kΩ; with +5V0AMP off and the reference up, ≤ 0.27 mA | P2 |
 | calibration DAC (U10) | – | address | – | A1 option = 1100001 = 0x61 (p.46); responds to General Call Reset and Wake-up (p.37, p.41) | ✓ 0x61 as required | |
-| VREF series resistor (R66, 10k0) | 1 / 2 | – | U10.6 / +2V50REF | – | ✓ | new |
+| VREF series resistor (R90, 10k0) | 1 / 2 | – | U10.6 / +2V50REF | – | ✓ | new |
 | R8's compensation capacitor (C50, 100 pF C0G) | 1 / 2 | – | U9.2 node / U9.1 node | C0G (value sets a frequency) | ✓ | new |
 | R27's compensation capacitor (C51, 100 pF C0G) | 1 / 2 | – | U9.6 node / U9.7 node | C0G | ✓ | new |
 
@@ -435,7 +436,7 @@ Datasheets used beyond the input pack: Microchip MCP4706/4716/4726 DS22272C and 
   - A factory-fresh part has VREF = VDD and code 0x000 (p.42–43), so CAL = +1.0 V until firmware configures it.
   - Once configured with code 0x800, CAL powers up at +0.002 V.
 - Range with both rails up, any code, all errors adverse, at V_REF = 3.000 V: −1.09 V to +1.03 V. It scales with V_REF. With a rail missing or floating, CAL is bounded by the rails as before.
-- Reference up while ±5V0AMP is off: 0.25 mA flows through R24 into U9A's input clamp and 0.27 mA through R66 into U10's VREF clamp. That is about 0.5 mA from `+2V50REF` into `+5V0AMP`, within both parts' ratings.
+- Reference up while ±5V0AMP is off: 0.25 mA flows through R24 into U9A's input clamp and 0.27 mA through R90 into U10's VREF clamp. That is about 0.5 mA from `+2V50REF` into `+5V0AMP`, within both parts' ratings.
 
 **Still open after the fixes.**
 - CA-02: P4 wording for CAL-01; the user's decision.

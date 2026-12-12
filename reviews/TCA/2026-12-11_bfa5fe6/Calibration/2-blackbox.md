@@ -1,11 +1,11 @@
-# Calibration - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of ac967c1)
+# Calibration - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of 836b184)
 
 Written from this sheet's parts, its datasheets (LM7332 SNOSAV4C; MCP4726 DS22272C; Hirose U.FL; Stackpole RNCF), the requirements and the sheet's own notes. Other sheets were not read. The CSV beside this file has one row per net in `ports.csv`.
 
 **Pins changed by the fixes** (the CSV's `pins_here` is corrected for them):
-- `+2V50REF` gains R66.2 (now R24.1, R66.2).
+- `+2V50REF` gains R90.2 (now R24.1, R90.2).
 - `+5V0AMP` loses U10.6 (U10's pin 6 is now VREF).
-- No other interface net changed. C50, C51 and R66's other end are internal.
+- No other interface net changed. C50, C51 and R90's other end are internal.
 
 ## What the sheet does, seen from outside
 
@@ -62,13 +62,13 @@ A DC calibration source. Over I2C (address 0x61), a 12-bit code sets
 
 ### +2V50REF (power port; from Amp Bias)
 - **Works with:** 0.04 V to (+5V0AMP − 0.04 V), U10's buffered-VREF range (p.5, p.36). CAL is sized for 3.000 V, the value in this sheet's notes; the net's name says 2.50 V (CA-08).
-- **Draws:** 0.30 mA = 3.000 V / 10.0 kΩ (R24 into U9A's virtual ground), constant over code. U10's VREF input (buffered CMOS, behind R66 10 kΩ) adds an unspecified, presumably nA-level, current. Input impedance: 10 kΩ to a virtual ground.
+- **Draws:** 0.30 mA = 3.000 V / 10.0 kΩ (R24 into U9A's virtual ground), constant over code. U10's VREF input (buffered CMOS, behind R90 10 kΩ) adds an unspecified, presumably nA-level, current. Input impedance: 10 kΩ to a virtual ground.
 - **Capacitance hung on it:** 0. No capacitor on this sheet touches it (watch list ✓).
 - **Sensitivity:** ∂CAL/∂V_REF = CAL/V_REF: 0.333 V/V at ±FS, 0 at CAL = 0.
   - 1 mV at CAL full scale = 3 mV on V_REF, from DC to about 470 kHz.
   - For CAL-01 after the per-board measurement, the typical budget leaves about ±7.5 mV (±0.25 %) for V_REF drift over 0–50 °C.
 - **Survives:** with `+5V0AMP` up, ≤ +5V0AMP + 0.7 V. That limit holds if U10's 40 µA VREF limit (p.3) covers its clamp; through 10 kΩ that is 0.4 V of overdrive. Otherwise the ±20 mA clamp rating applies.
-- **When this sheet is unpowered** (±5V0AMP at 0 V) and V_REF = 3.0 V: 0.25 mA through R24 into U9A's clamp plus 0.27 mA through R66 into U10's VREF clamp, both into `+5V0AMP`.
+- **When this sheet is unpowered** (±5V0AMP at 0 V) and V_REF = 3.0 V: 0.25 mA through R24 into U9A's clamp plus 0.27 mA through R90 into U10's VREF clamp, both into `+5V0AMP`.
 - **Assumes:** a low-impedance source; ≤ 1 Ω keeps the 0.30 mA load's error ≤ 0.3 mV.
 
 ### +5V0AMP (power port)
@@ -99,7 +99,7 @@ A DC calibration source. Over I2C (address 0x61), a 12-bit code sets
   - The calibration relay (K1) at rest keeps CAL off the laser path. In CAL position, CAL drives U5's input in parallel with the 10 kΩ bleed R38 (this sheet's note).
   - That load is fixed, and the per-board measurement at TP8 is taken with K1 switched to CAL.
   - The laser path tolerates −1.0 V to +1.0 V steady (±FS by definition) and, while a rail is missing, any level between the rails, unless K1 is guaranteed at rest then.
-- **Reference (`+2V50REF`):** 3.000 V, low impedance, drift ≤ about ±0.25 % over 0–50 °C. It does not rise above `+5V0AMP` + 0.3 V for long, or the 0.27 mA through R66 is acceptable.
+- **Reference (`+2V50REF`):** 3.000 V, low impedance, drift ≤ about ±0.25 % over 0–50 °C. It does not rise above `+5V0AMP` + 0.3 V for long, or the 0.27 mA through R90 is acceptable.
 - **I2C master (head MCU, via Connectors):**
   - open-drain, and tolerates 5 V on SDA/SCL;
   - no other device at 0x61;
