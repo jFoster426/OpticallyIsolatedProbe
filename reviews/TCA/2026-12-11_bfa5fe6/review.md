@@ -12,7 +12,7 @@
 
 | Sheet | Parts | Changed since previous review | 1-internal | 2-blackbox |
 |---|---|---|---|---|
-| [Amp Bias](Amp%20Bias/) | 22 | yes | [ ] | [ ] |
+| [Amp Bias](Amp%20Bias/) | 22 | yes | [x] | [x] |
 | [E-O Converter](E-O%20Converter/) | 34 | no | [ ] | [ ] |
 | [Front End](Front%20End/) | 39 | no | [ ] | [ ] |
 | [Connectors](Connectors/) | 17 | no | [ ] | [ ] |
