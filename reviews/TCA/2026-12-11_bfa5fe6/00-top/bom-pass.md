@@ -211,3 +211,38 @@ From public LCSC and DigiKey product pages, read 2026-12-12. Each part was seen 
 | Drawing | value and footprint change, netlist the same | new parts and nets on the Front End (a sheet window should check) |
 
 **Decision (user, 2026-12-12): 0805 parts from DigiKey.** Library rows RES,909k,0.1%,0.125W,0805 and RES,101k,0.1%,0.125W,0805 are in ComponentLibrary e930e1e. R12, R47 and R48 are re-pointed in 6f466cf: same values, footprint RESC2012X07N, netlist unchanged.
+
+## F. Replacement options for the LM7332 (F-080), 2026-12-12: options only, nothing changed
+
+Needs, from the black boxes. All non-inverting inputs sit at COM (mid-supply), so rail-to-rail input is not needed.
+- **U2B** drives REF straight into C8 (10 µF), ±3 V at up to ±9 mA. This relies on the LM7332's "unlimited capacitive load".
+- **U7A** is a 4.8 MHz TIA (3k32 ∥ 10 pF, photodiode ≤ 11 pF). Its output must reach about 4.0 V on a 4.75 V rail.
+- **U9** has two DC stages, the output through 100 Ω (short-circuit capable).
+- All: ±5 V supplies, offset ≤ about 4 mV.
+
+Datasheet pages and stock read 2026-12-12; the datasheets are in the session scratch.
+
+| Part | Package | GBW | Vos max | IB max | Capacitive load | Supply / amp | LCSC | DigiKey |
+|---|---|---|---|---|---|---|---|---|
+| OPA2994IDGKR (TI's named LM7332 replacement) | VSSOP-8, same pinout | 24 MHz | 2.3 mV | 1.5 µA | unlimited; 50° phase margin at 10 µF (p1, p8, p15) | ≈ LM7332 | C22399234: 0 | 0, 2,500 due 13 May 2027 |
+| **OPA2994IDR** | **SOIC-8**, same pinout | 24 MHz | 2.3 mV | 1.5 µA | unlimited | ≈ LM7332 | **C22453788: 2,617** | **1,705** |
+| OPA2156IDGKR | VSSOP-8 | 20 MHz | 0.2 mV | 80 pA | plotted to 1 nF only | **4.4 mA** (LM7332 1.35) | C2867809: 2,329 | 2,343 |
+| LM8272MMX/NOPB | VSSOP-8 | 11 MHz (table) | 5 mV | 2 µA | unlimited | – | C133246: 96 | 0 (MM obsolete) |
+| OPA2197IDGKR | VSSOP-8 | 10 MHz | 0.1 mV | 20 pA | 1 nF | – | C2867268: 828 | 3,724 |
+| LM7322MM/NOPB | VSSOP-8 | 24 MHz | 5 mV | 2 µA | unlimited | – | C181483: 0 | 0 (obsolete) |
+
+Others checked and set aside:
+- OPA2992: 10.6 MHz, 220 pF.
+- OPA2810: 35 pF, no DigiKey stock.
+- TLV9152: 4.5 MHz, not at LCSC.
+- ADA4084-2: −24/+17 mA, no stock.
+- LT1498: SOIC only, 10 nF, no stock.
+- TSB712: 100 pF, not stocked.
+
+**Options:**
+1. **OPA2994IDR (SOIC-8) for U2, U7 and U9.** Electrically the same as today's LM7332 (TI's current LM7332 datasheet carries the same figures), and in stock at LCSC, so JLC buys it with nothing to supply. The cost is a footprint change VSSOP-8 → SOIC-8 on three parts (about 6 × 4.9 mm instead of 3 × 4.9 mm) and re-placing them at Update PCB. No circuit change, so no sheet re-check beyond the footprint.
+2. **OPA2156IDGKR (VSSOP-8) for all three.** In stock, same footprint. Better for the TIA (pA bias current) and the calibration source (0.2 mV).
+   - U2B would need a circuit change: an isolation resistor, with feedback taken from the C8 side and a small capacitor from the output to −IN.
+   - It draws +6 mA per package, about +18 mA on each ±5 V rail. That would take −5V0AMP from 117 to about 135 mA against the regulator's 150 mA (F-002).
+3. **OPA2156 for U7 and U9, LM8272MMX for U2 unchanged** (unlimited capacitive load). LM8272 has 5 mV offset, only 96 at LCSC, and is rated −40 to 85 °C. About +12 mA per rail.
+4. **Wait for OPA2994IDGKR** (13 May 2027): the true drop-in, with no change at all.
