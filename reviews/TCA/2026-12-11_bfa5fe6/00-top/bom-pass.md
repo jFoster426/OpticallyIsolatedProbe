@@ -36,6 +36,8 @@ The user decided:
 | MCP4726A0T-E/CH (U3) | 1 | 22,506 |
 | GJM0335C2AR90WB01D 0.9 pF (C38, C40) | 2 | 12,766 |
 | SGC3S060NM trimmer (C39, C41) | 2 | 117 |
+| Yageo RT0805BRD07909KL 909 k 0805 (R12, R47) | 2 | 1,925 (F-081, user's choice) |
+| Yageo RT0805BRD07101KL 101 k 0805 (R48) | 1 | 2,467 (F-081, user's choice) |
 | laser T13DA-RST2-A-I (D1), receiver IF D91B (D2) | 1 + 1 | hand-fitted (accepted) |
 
 **Blocked: needs a design decision** (findings F-080, F-081):
@@ -207,3 +209,5 @@ From public LCSC and DigiKey product pages, read 2026-12-12. Each part was seen 
 | Sourcing | 3 more parts sent to JLC, with the OPA817, DAC, 0.9 pF and trimmers | JLC buys everything for these |
 | HF | 0805 adds ≈ 0.05–0.1 pF across the top resistor; the bottom trim covers it (2.3–4.7 pF needed against 2.2–6.0 pF) | a mid-node with ≈ 0.1–0.2 pF of pad, at the divider end; absorbed by the trim |
 | Drawing | value and footprint change, netlist the same | new parts and nets on the Front End (a sheet window should check) |
+
+**Decision (user, 2026-12-12): 0805 parts from DigiKey.** Library rows RES,909k,0.1%,0.125W,0805 and RES,101k,0.1%,0.125W,0805 are in ComponentLibrary e930e1e. R12, R47 and R48 are re-pointed in 6f466cf: same values, footprint RESC2012X07N, netlist unchanged.
