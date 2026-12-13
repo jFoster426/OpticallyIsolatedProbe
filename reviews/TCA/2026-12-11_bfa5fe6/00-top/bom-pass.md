@@ -179,3 +179,31 @@ JLC can place these from parts you send ("consigned") or buy through its global 
 ## D. J1 mating cycles (FE-F12)
 
 Both Würth headers are rated 25 mating cycles. If probe leads are plugged and unplugged at J1 in use, Samtec TSW-103-07-G-S (C3335811, 3,300 in stock) is rated 1,000 cycles with Samtec's SSW socket (TSW/SSW product spec Rev B, EIA-364-09C). It is the same 0.1" single-row footprint; check the pin length against the mating lead. If the leads stay fitted, no change.
+
+## E. Alternates for the divider resistors (F-081), 2026-12-12
+
+From public LCSC and DigiKey product pages, read 2026-12-12. Each part was seen on its own page.
+
+**Single parts.** LCSC has no 909 kΩ or 101 kΩ 0.1 % part in stock in any size (0603, 0805, 1206; about 40 part numbers checked). DigiKey has these 0805 and 1206 parts:
+
+| Value | Part | Size | TCR | Rating | DigiKey | Stock |
+|---|---|---|---|---|---|---|
+| 909 k | Yageo RT0805BRD07909KL | 0805 | ±25 ppm/°C | 150 V | YAG1992CT-ND | 1,925 |
+| 909 k | Cal-Chip RN10B9093CT5-25 | 0805 | ±25 | – | 4713-RN10B9093CT5-25CT-ND | 4,833 |
+| 909 k | TE RQ73C2B909KBTD | 1206 | ±10 | – | A140836CT-ND | 1,682 |
+| 909 k | Panasonic ERA-8AEB9093V | 1206 | ±25 | 150 V | P909KBCCT-ND | 950 |
+| 101 k | Yageo RT0805BRD07101KL | 0805 | ±25 | – | 13-RT0805BRD07101KLCT-ND | 2,467 |
+
+**Series pairs from LCSC stock (0603, 0.1 %, ±25 ppm/°C).**
+- **909 k = 887 k + 22.1 k** (909.1 k, +0.011 %): RESI PTFR0603B887KP9 (C2849090, 2,790, 100 V) plus Yageo RT0603BRD0722K1L (C723484, 4,260). The 887 k drops about 40 V of the 45 V at most, inside its rating.
+- **101 k = 100 k + 1 k**: the existing rows RT0603BRD07100KL (C122538) and RT0402BRD071KL (C852624).
+- Put the small part at the divider-node end, so the extra node's pad capacitance adds to the bottom leg, where the trimmer absorbs it, and not to the input. C38/C40 then span both parts.
+
+**The two routes:**
+
+| | 0805 singles from DigiKey | 0603 pairs from LCSC |
+|---|---|---|
+| Parts | R12, R47, R48 change footprint 0603 → 0805 | 3 more parts (one per resistor) |
+| Sourcing | 3 more parts sent to JLC, with the OPA817, DAC, 0.9 pF and trimmers | JLC buys everything for these |
+| HF | 0805 adds ≈ 0.05–0.1 pF across the top resistor; the bottom trim covers it (2.3–4.7 pF needed against 2.2–6.0 pF) | a mid-node with ≈ 0.1–0.2 pF of pad, at the divider end; absorbed by the trim |
+| Drawing | value and footprint change, netlist the same | new parts and nets on the Front End (a sheet window should check) |
