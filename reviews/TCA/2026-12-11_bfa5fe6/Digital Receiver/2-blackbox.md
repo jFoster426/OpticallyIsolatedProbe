@@ -1,5 +1,7 @@
 # Digital Receiver - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of f9c7154: circuit from f001cd8, plus a note in f9c7154)
 
+**Updated at Gate B (F-080, 8bd2100):** The receiver TIA (U7) is now the OPA2994IDR (SOIC-8), TI's replacement for the out-of-stock LM7332, with the same pin-out. The LM7332 figures used below (SNOSAV4C) are equal to the OPA2994's (SBOSAF2D) or more conservative: offset 2.3 mV max (4 mV used), bias current 1.5 µA max (2 µA used), 1.35 / 1.93 mA per amplifier, 24 MHz, gain ≥ 75 dB, unlimited capacitive load, continuous output short. Nothing in this black box changes.
+
 Written from this sheet's parts and datasheets (IF-D91B, LM7332 rev C, LMV7239 rev O) and from the user's description of the downlink transmitter (2026-12-12), without reading the other sheets. Numbers are worked in `1-internal.md`, section "The sheet after the fix". Assumed throughout: +5V0AMP 4.75–5.25 V (the requirements give no tolerance), 0–50 °C (R-11).
 
 **Pins moved by the fix (f001cd8).** `new_blackbox.py` copied `pins_here` from the input pack, which shows the sheet before the fix. The +5V0AMP row no longer lists R22.2: the series resistor (R22) now sits between the TIA output and the comparator input. COM still lists R21.1, but the former bias resistor (R21) is now Omit. FIBER_RX and −5V0AMP are unchanged.

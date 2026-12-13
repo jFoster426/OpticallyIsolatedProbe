@@ -1,5 +1,7 @@
 # Amp Bias - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of 394ef56)
 
+**Updated at Gate B (F-080, 8bd2100):** The REF amp (U2) is now the OPA2994IDR (SOIC-8), TI's replacement for the out-of-stock LM7332, with the same pin-out. The LM7332 figures used below (SNOSAV4C) are equal to the OPA2994's (SBOSAF2D) or more conservative: offset 2.3 mV max (4 mV used), bias current 1.5 µA max (2 µA used), 1.35 / 1.93 mA per amplifier, 24 MHz, gain ≥ 75 dB, unlimited capacitive load, continuous output short. Nothing in this black box changes.
+
 **Updated at Gate B (F-012, d10cb00):** the power port +2V50REF is renamed +3V00REF on this sheet. The PCB keeps the old net name until Update PCB, so the CSV's `net` column and the text below still say +2V50REF.
 
 Written 2026-12-12 after the internal check and its fixes (afb1da3, 3f54146, f56beb4, 394ef56). It describes the sheet as it now is:

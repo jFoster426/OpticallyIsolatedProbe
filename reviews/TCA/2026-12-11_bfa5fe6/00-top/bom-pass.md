@@ -246,3 +246,5 @@ Others checked and set aside:
    - It draws +6 mA per package, about +18 mA on each ±5 V rail. That would take −5V0AMP from 117 to about 135 mA against the regulator's 150 mA (F-002).
 3. **OPA2156 for U7 and U9, LM8272MMX for U2 unchanged** (unlimited capacitive load). LM8272 has 5 mV offset, only 96 at LCSC, and is rated −40 to 85 °C. About +12 mA per rail.
 4. **Wait for OPA2994IDGKR** (13 May 2027): the true drop-in, with no change at all.
+
+**Decision (user, 2026-12-12): option 1.** U2, U7 and U9 are now OPA2994IDR (ComponentLibrary dc07977, TCA 8bd2100). JLC buys them from LCSC (C22453788), so they are not on the supply list. The datasheet is filed as reviews/datasheets OPA2994IDR (SBOSAF2D). At Update PCB the three footprints change from VSSOP-8 to SOIC-8, so U2, U7 and U9 need re-placing.

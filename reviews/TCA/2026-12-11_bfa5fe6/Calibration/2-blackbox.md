@@ -1,5 +1,7 @@
 # Calibration - black box (TCA, review 2026-12-11_bfa5fe6, sheet as of 836b184)
 
+**Updated at Gate B (F-080, 8bd2100):** The calibration amp (U9) is now the OPA2994IDR (SOIC-8), TI's replacement for the out-of-stock LM7332, with the same pin-out. The LM7332 figures used below (SNOSAV4C) are equal to the OPA2994's (SBOSAF2D) or more conservative: offset 2.3 mV max (4 mV used), bias current 1.5 µA max (2 µA used), 1.35 / 1.93 mA per amplifier, 24 MHz, gain ≥ 75 dB, unlimited capacitive load, continuous output short. Nothing in this black box changes.
+
 **Updated at Gate B (F-012, d10cb00):** the power port +2V50REF is renamed +3V00REF on this sheet. The PCB keeps the old net name until Update PCB, so the CSV's `net` column and the text below still say +2V50REF.
 
 Written from this sheet's parts, its datasheets (LM7332 SNOSAV4C; MCP4726 DS22272C; Hirose U.FL; Stackpole RNCF), the requirements and the sheet's own notes. Other sheets were not read. The CSV beside this file has one row per net in `ports.csv`.
