@@ -1,0 +1,14 @@
+sheet_net,pcb_net,pin_count,pins,leaves_sheet,other_sheets
+(unnamed L3.1),NetL3_1,2,L3.1 U7.4,,
+(unnamed L3.2),NetL3_2,2,L3.2 U7.2,,
+(unnamed U6.4),,1,U6.4,,
+lbl:+3V3_FILT,+3V3_FILT,4,C33.1 FB3.2 R21.1 TP10.1,,
+lbl:U7_VINA,U7_VINA,3,C31.1 R22.2 U7.8,,
+lbl:V3V3_IN,V3V3_IN,8,C29.1 D7.1 R22.1 TP9.1 U6.5 U7.5 U7.6 U7.7,,
+lbl:V3V3_PRE,V3V3_PRE,5,C30.1 C32.1 FB3.1 U7.1 U7.10,,
+lbl:VBUS port:VBUS,VBUS,1,R20.1,yes,USB
+lbl:VBUS_R,VBUS_R,2,D7.2 R20.2,,
+port:+3V3,+3V3,1,R21.2,yes,Connectors
+port:PWR_ON,PWR_ON,1,U6.3,yes,Latch and Lockout; Post-regulator; Pre-regulator
+port:VBAT,VBAT,2,C28.1 U6.1,yes,Battery; Latch and Lockout; Pre-regulator
+pwr:GND,GND,10,C28.2 C29.2 C30.2 C31.2 C32.2 C33.2 U6.2 U7.11 U7.3 U7.9,yes,Battery; Connectors; Latch and Lockout; Post-regulator; Pre-regulator; USB

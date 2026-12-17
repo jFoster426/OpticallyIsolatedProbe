@@ -1,0 +1,10 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:+3V3 port:+3V3,port,input,+3V3,J2.10 R40.1,3V3
+lbl:+5V0AMP port:+5V0AMP,port,input,+5V0AMP,J2.1 J2.3 J2.5 R37.1,Post-regulator
+lbl:-5V0AMP port:-5V0AMP,port,input,-5V0AMP,J2.2 J2.4 J2.6 R38.1,Post-regulator
+lbl:CMN.AMP_EN port:CMN.AMP_EN,port,output,CMN.AMP_EN,J1.5 R28.1,Latch and Lockout
+lbl:CMN.GPIO1 port:CMN.GPIO1,port,output,CMN.GPIO1,J1.4 R27.1,Latch and Lockout
+lbl:CMN.USB_DM port:CMN.USB_DM,port,bidirectional,CMN.USB_DM,J1.14 R35.1,USB
+lbl:CMN.USB_DP port:CMN.USB_DP,port,bidirectional,CMN.USB_DP,J1.12 R33.1,USB
+lbl:CMN.VBAT1 port:CMN.VBAT1,port,input,CMN.VBAT1,J2.12 R42.1,Latch and Lockout
+lbl:GND pwr:GND,power,,GND,J1.10 J1.16 J1.7 J10.2 J11.2 J12.2 J13.2 J14.2 J15.2 J16.2 J17.2 J18.2 J19.2 J2.16 J2.7 J2.8 J20.2 J21.2 J22.2 J23.2 J24.2 J25.2 J26.2 J27.2 J6.2 J7.2 J8.2 J9.2 TP8.1,3V3; Battery; Latch and Lockout; Post-regulator; Pre-regulator; USB

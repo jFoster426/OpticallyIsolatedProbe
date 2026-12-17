@@ -1,0 +1,156 @@
+severity,check,sheet,parts,detail
+check,datasheet-link-failed,3V3,U6,library datasheet link for MAX40200AUK+T did not give a PDF (TimeoutError); got it elsewhere: https://static.chipdip.ru/lib/710/DOC047710566.pdf
+check,datasheet-link-failed,3V3; Post-regulator,FB1 FB2 FB3,library datasheet link for ERJ-2GE0R00X did not give a PDF (TimeoutError); got it elsewhere: LCSC C242160: https://datasheet.lcsc.com/datasheet/pdf/30ebc0a91f9a8c649a8e64cbcac5a89e.pdf?productCode=C242160
+check,datasheet-link-failed,3V3; Post-regulator; Pre-regulator,D1 D2 D3 D4 D5 D6 D7,library datasheet link for PMEG2010AEBF did not give a PDF (HTTP 403); got it elsewhere: LCSC C282563: https://datasheet.lcsc.com/datasheet/pdf/8ee208a9811c2f215ced6ad97f689d1a.pdf?productCode=C282563
+check,datasheet-link-failed,Connectors,J1 J2,library datasheet link for HX PZ1.27-2x8P TP did not give a PDF (not a PDF (text/html)); got it elsewhere: LCSC C41376040: https://datasheet.lcsc.com/datasheet/pdf/4f0d11b07bb52da1b8b02ddc4ffed4ce.pdf?productCode=C41376040
+check,datasheet-link-failed,Connectors,J10 J11 J12 J13 J14 J15 J16 J17 J18 J19 J20 J21 J22 J23 J24 J25 J26 J27 J6 J7 J8 J9,library datasheet link for U.FL-R-SMT-1(80) did not give a PDF (not a PDF (text/html)); got it elsewhere: LCSC C88374: https://datasheet.lcsc.com/datasheet/pdf/ade8681cf25347ad817fa65440db6a2c.pdf?productCode=C88374
+check,datasheet-link-failed,Latch and Lockout,SW1,library datasheet link for PTS525SM15SMTR2 LFS did not give a PDF (HTTP 403); got it elsewhere: LCSC C221856: https://datasheet.lcsc.com/datasheet/pdf/deda27f7a19c31466382485dd5202012.pdf?productCode=C221856
+check,datasheet-link-failed,Latch and Lockout,U1,library datasheet link for MAX16054AZT+T did not give a PDF (TimeoutError); got it elsewhere: supplied by hand
+check,lcsc-not-on-sheet,3V3,C28,library row has LCSC C528974 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,C29,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,C30,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,C32,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,C33,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,D7,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,FB3,library row has LCSC C242160 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,L3,library row has LCSC C89155 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,R20,library row has LCSC C2889363 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,R21,library row has LCSC C242160 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,R22,library row has LCSC C106232 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,U6,library row has LCSC C2649430 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,3V3,U7,library row has LCSC C28060 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Battery,BT1,library row has LCSC C2685232 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Battery,BT2,library row has LCSC C2685232 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Battery,C1,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Battery,F1,library row has LCSC C142805 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Battery,Q1,library row has LCSC C150470 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Battery,R1,library row has LCSC C71617 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R24,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R25,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R26,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R27,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R28,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R29,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R30,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R31,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R32,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R33,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R34,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R35,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R36,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R37,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R38,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R39,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R40,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R41,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R42,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R43,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R44,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Connectors,R45,library row has LCSC C2076894 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,C5,library row has LCSC C528974 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,Q2,library row has LCSC C79836 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,R2,library row has LCSC C60491 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,R23,library row has LCSC C242160 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,R3,library row has LCSC C60491 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,R4,library row has LCSC C71617 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,R6,library row has LCSC C60491 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,SW1,library row has LCSC C221856 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Latch and Lockout,U1,library row has LCSC C79401 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,C18,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,C20,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,C23,library row has LCSC C126526 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,C24,library row has LCSC C126526 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,C25,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,C26,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,D3,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,D4,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,D5,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,D6,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,FB1,library row has LCSC C242160 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,FB2,library row has LCSC C242160 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,R12,library row has LCSC C71617 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,R13,library row has LCSC C413103 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,R15,library row has LCSC C190095 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,R16,library row has LCSC C243032 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,R17,library row has LCSC C190095 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Post-regulator,U4,library row has LCSC C2685819 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C10,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C11,library row has LCSC C338135 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C12,library row has LCSC C77011 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C13,library row has LCSC C338135 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C14,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C15,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C16,library row has LCSC C126526 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C17,library row has LCSC C1518204 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C7,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C8,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,C9,library row has LCSC C96600 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,D1,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,D2,library row has LCSC C282563 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,R7,library row has LCSC C106232 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,R8,library row has LCSC C861359 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,R9,library row has LCSC C136979 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,Pre-regulator,U3,library row has LCSC C87663 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,USB,J5,library row has LCSC C5143397 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,USB,R18,library row has LCSC C274895 but the placed part does not carry it - Update Parameters from Database would add it
+check,lcsc-not-on-sheet,USB,R19,library row has LCSC C274895 but the placed part does not carry it - Update Parameters from Database would add it
+check,library-mismatch,3V3,D7,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,3V3,R22,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R24,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R25,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R26,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R27,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R28,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R29,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R30,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R31,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R32,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R33,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R34,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R35,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R36,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R37,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R38,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R39,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R40,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R41,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R42,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R43,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R44,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Connectors,R45,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Post-regulator,D3,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,Post-regulator,D4,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,Post-regulator,D5,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,Post-regulator,D6,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,Post-regulator,R15,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Post-regulator,R17,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Vendor 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Pre-regulator,D1,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,Pre-regulator,D2,"sheet parameters differ from the library row: Manufacturer 1 Part Number, Vendor 1 Part Number - Update Parameters from Database would refresh them"
+check,library-mismatch,Pre-regulator,R7,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number, Manufacturer 1 - Update Parameters from Database would refresh them"
+check,library-mismatch,Pre-regulator,R9,"sheet parameters differ from the library row: HelpURL, Manufacturer 1 Part Number - Update Parameters from Database would refresh them"
+info,marked-no-connect,3V3,U6.4,"pin NC open, carries a no-ERC marker"
+info,marked-no-connect,Latch and Lockout,U1.4,"pin O\U\T\ open, carries a no-ERC marker"
+info,marked-no-connect,Latch and Lockout,U2.5,"pin CT open, carries a no-ERC marker"
+info,marked-no-connect,Pre-regulator,U3.12,"pin NC open, carries a no-ERC marker"
+info,marked-no-connect,Pre-regulator,U3.20,"pin NC open, carries a no-ERC marker"
+info,marked-no-connect,Pre-regulator,U3.7,"pin BSW open, carries a no-ERC marker"
+info,marked-no-connect,USB,J5.A8,"pin SBU1 open, carries a no-ERC marker"
+info,marked-no-connect,USB,J5.B8,"pin SBU2 open, carries a no-ERC marker"
+info,marked-no-connect,USB,U5.3,"pin D2+ open, carries a no-ERC marker"
+info,marked-no-connect,USB,U5.4,"pin D2- open, carries a no-ERC marker"
+info,marked-no-connect,USB,U5.5,"pin NC open, carries a no-ERC marker"
+info,no-lcsc,3V3,TP10,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,3V3,TP9,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Battery,TP1,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Connectors,TP8,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Latch and Lockout,TP2,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Latch and Lockout,U2,no LCSC number on the sheet or in the library row 'TPS3840PH30DBVR'
+info,no-lcsc,Post-regulator,R14,"no LCSC number on the sheet or in the library row 'RES,32k4,0.1%,0.1W,0603'"
+info,no-lcsc,Post-regulator,TP5,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Post-regulator,TP6,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Pre-regulator,R10,"no LCSC number on the sheet or in the library row 'RES,86k6,0.1%,0.063W,0402'"
+info,no-lcsc,Pre-regulator,R11,"no LCSC number on the sheet or in the library row 'RES,422k,0.1%,0.063W,0402'"
+info,no-lcsc,Pre-regulator,TP3,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,Pre-regulator,TP4,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,no-lcsc,USB,TP7,"no LCSC number on the sheet or in the library row 'Testpoint,Pad,SMD'"
+info,omit-part,Latch and Lockout,R5,fitted as Omit/DNP: Omit

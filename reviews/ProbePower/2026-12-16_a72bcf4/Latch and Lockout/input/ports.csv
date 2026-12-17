@@ -1,0 +1,7 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:CMN.AMP_EN port:CMN.AMP_EN,port,input,CMN.AMP_EN,R23.1,Connectors
+lbl:CMN.GPIO1 port:CMN.GPIO1,port,input,CMN.GPIO1,R5.1,Connectors
+lbl:CMN.VBAT1 port:CMN.VBAT1,port,output,CMN.VBAT1,C4.1 R2.2 R3.1,Connectors
+lbl:PWR_ON port:PWR_ON,port,output,PWR_ON,R2.1 TP2.1 U1.5,3V3; Post-regulator; Pre-regulator
+lbl:VBAT port:VBAT,port,input,VBAT,C3.1 R4.1 U1.6,3V3; Battery; Pre-regulator
+pwr:GND,power,,GND,C3.2 C4.2 C5.2 Q2.2 R3.2 R6.2 SW1.1 SW1.2 U1.2 U2.3,3V3; Battery; Connectors; Post-regulator; Pre-regulator; USB

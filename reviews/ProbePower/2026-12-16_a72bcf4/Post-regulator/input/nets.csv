@@ -1,0 +1,14 @@
+sheet_net,pcb_net,pin_count,pins,leaves_sheet,other_sheets
+(unnamed C22.1),NetC22_1,2,C22.1 U4.3,,
+(unnamed R17.1),NetR17_1,2,R17.1 U4.8,,
+lbl:LDO_EN,LDO_EN,3,R12.2 R13.1 U4.2,,
+lbl:LDO_FBN,LDO_FBN,4,C24.1 R16.1 R17.2 U4.7,,
+lbl:LDO_FBP,LDO_FBP,4,C23.2 R14.2 R15.1 U4.9,,
+lbl:PWR_ON port:PWR_ON,PWR_ON,1,R12.1,yes,3V3; Latch and Lockout; Pre-regulator
+lbl:VNEG_F,VNEG_F,5,C20.1 C21.1 D4.2 FB2.2 U4.5,,
+lbl:VNEG_PRE port:VNEG_PRE,VNEG_PRE,1,FB2.1,yes,Pre-regulator
+lbl:VPOS_F,VPOS_F,5,C18.1 C19.1 D3.1 FB1.2 U4.1,,
+lbl:VPOS_PRE port:VPOS_PRE,VPOS_PRE,1,FB1.1,yes,Pre-regulator
+port:+5V0AMP,+5V0AMP,7,C23.1 C25.1 D3.2 D5.1 R14.1 TP5.1 U4.10,yes,Connectors
+port:-5V0AMP,-5V0AMP,7,C24.2 C26.1 D4.1 D6.2 R16.2 TP6.1 U4.6,yes,Connectors
+pwr:GND,GND,13,C18.2 C19.2 C20.2 C21.2 C22.2 C25.2 C26.2 D5.2 D6.1 R13.2 R15.2 U4.11 U4.4,yes,3V3; Battery; Connectors; Latch and Lockout; Pre-regulator; USB

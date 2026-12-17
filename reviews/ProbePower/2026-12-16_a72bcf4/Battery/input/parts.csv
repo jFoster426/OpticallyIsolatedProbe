@@ -1,0 +1,9 @@
+designator,value,part_number,manufacturer,description,omit,datasheet,lcsc,lcsc_source,design_item_id
+BT1,54,54,Keystone Electronics,"Battery Contact Clip 18650 1 Cell PC Pin, Through Hole - two per cell, front-leg rows 47.0 mm apart for a 65 mm cell",,have,C2685232,library,"Holder,Tab,Cell,18650,Thru,Keystone 54"
+BT2,54,54,Keystone Electronics,"Battery Contact Clip 18650 1 Cell PC Pin, Through Hole - two per cell, front-leg rows 47.0 mm apart for a 65 mm cell",,have,C2685232,library,"Holder,Tab,Cell,18650,Thru,Keystone 54"
+F1,1.5A,0ZCG0150FF2C,Bel Fuse Inc.,"Polymeric PTC Resettable Fuse 8V 1.5 A Ih 3 A It Surface Mount 1812 (4532 Metric), 40-110mOhm",,have,C142805,library,"PTC,8V,1.5A,1812"
+Q1,DMG2305UX-7,DMG2305UX-7,Diodes Incorporated,"P-Channel 20 V 4.2A (Ta) 1.4W (Ta) Surface Mount SOT-23-3, 52mOhm at -4.5V",,have,C150470,library,"MOSFET,P Ch,20V,4.2A,SOT23"
+R1,"10k,1%,0.063W,0402",CRCW040210K0FKED,Vishay Dale,RES 10K OHM 1% 1/16W 0402,,no: generic resistor/capacitor,C71617,library,"RES,10k,1%,0.063W,0402"
+C1,"10uF,20%,50V,X5R,1206",CL31A106MBHNNNE,Samsung Electro-Mechanics,10   F    20% 50V Ceramic Capacitor X5R 1206 (3216 Metric),,no: generic resistor/capacitor,C96600,library,"CAP,Cer,10uF,50VDC,X5R,1206"
+C2,"100nF,10%,50V,X7R,0402",GRM155R71H104KE14D,Murata,50V 100nF X7R   10% 0402 Ceramic Capacitors ROHS,,no: generic resistor/capacitor,C77020,sheet,"CAP,Cer,100nF,10%,50V,X7R,0402"
+TP1,"Testpoint,Pad,SMD,1mm,Round",N/A,N/A,PCB Testpoint 1mm Round,,no: test point / mechanical,,,"Testpoint,Pad,SMD"

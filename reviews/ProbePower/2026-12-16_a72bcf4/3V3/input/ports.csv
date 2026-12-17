@@ -1,0 +1,6 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:VBUS port:VBUS,port,input,VBUS,R20.1,USB
+port:+3V3,port,output,+3V3,R21.2,Connectors
+port:PWR_ON,port,input,PWR_ON,U6.3,Latch and Lockout; Post-regulator; Pre-regulator
+port:VBAT,port,input,VBAT,C28.1 U6.1,Battery; Latch and Lockout; Pre-regulator
+pwr:GND,power,,GND,C28.2 C29.2 C30.2 C31.2 C32.2 C33.2 U6.2 U7.11 U7.3 U7.9,Battery; Connectors; Latch and Lockout; Post-regulator; Pre-regulator; USB

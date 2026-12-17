@@ -1,0 +1,3 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:VBAT port:VBAT,port,output,VBAT,C1.1 C2.1 Q1.2 TP1.1,3V3; Latch and Lockout; Pre-regulator
+pwr:GND,power,,GND,BT2.1 C1.2 C2.2 R1.2,3V3; Connectors; Latch and Lockout; Post-regulator; Pre-regulator; USB

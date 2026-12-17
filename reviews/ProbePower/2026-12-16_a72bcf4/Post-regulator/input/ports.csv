@@ -1,0 +1,7 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:PWR_ON port:PWR_ON,port,input,PWR_ON,R12.1,3V3; Latch and Lockout; Pre-regulator
+lbl:VNEG_PRE port:VNEG_PRE,port,input,VNEG_PRE,FB2.1,Pre-regulator
+lbl:VPOS_PRE port:VPOS_PRE,port,input,VPOS_PRE,FB1.1,Pre-regulator
+port:+5V0AMP,port,output,+5V0AMP,C23.1 C25.1 D3.2 D5.1 R14.1 TP5.1 U4.10,Connectors
+port:-5V0AMP,port,output,-5V0AMP,C24.2 C26.1 D4.1 D6.2 R16.2 TP6.1 U4.6,Connectors
+pwr:GND,power,,GND,C18.2 C19.2 C20.2 C21.2 C22.2 C25.2 C26.2 D5.2 D6.1 R13.2 R15.2 U4.11 U4.4,3V3; Battery; Connectors; Latch and Lockout; Pre-regulator; USB

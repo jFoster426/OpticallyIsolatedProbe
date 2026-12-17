@@ -1,0 +1,27 @@
+designator,part_number,pin,pin_name,pin_type,sheet_net,pcb_net,no_erc_marker
+J5,USB4110-GF-A,A1/B12,GND,passive,pwr:GND,GND,
+J5,USB4110-GF-A,A9/B4,VBUS,passive,lbl:VBUS port:VBUS,VBUS,
+J5,USB4110-GF-A,A5,CC1,passive,lbl:CC1,CC1,
+J5,USB4110-GF-A,A6,DP1,passive,lbl:CMN.USB_DP port:CMN.USB_DP,CMN.USB_DP,
+J5,USB4110-GF-A,A7,DN1,passive,lbl:CMN.USB_DM port:CMN.USB_DM,CMN.USB_DM,
+J5,USB4110-GF-A,A8,SBU1,passive,(unnamed J5.A8),(no net),all
+J5,USB4110-GF-A,A4/B9,VBUS,passive,lbl:VBUS port:VBUS,VBUS,
+J5,USB4110-GF-A,A12/B1,GND,passive,pwr:GND,GND,
+J5,USB4110-GF-A,B8,SBU2,passive,(unnamed J5.B8),(no net),all
+J5,USB4110-GF-A,B7,DN2,passive,lbl:CMN.USB_DM port:CMN.USB_DM,CMN.USB_DM,
+J5,USB4110-GF-A,B6,DP2,passive,lbl:CMN.USB_DP port:CMN.USB_DP,CMN.USB_DP,
+J5,USB4110-GF-A,B5,CC2,passive,(unnamed J5.B5),NetJ5_B5,
+J5,USB4110-GF-A,0,SH,passive,pwr:GND,GND,
+U5,TPD4E1U06DBVR,1,D1+,passive,lbl:CMN.USB_DM port:CMN.USB_DM,CMN.USB_DM,
+U5,TPD4E1U06DBVR,6,D1-,passive,lbl:CMN.USB_DP port:CMN.USB_DP,CMN.USB_DP,
+U5,TPD4E1U06DBVR,2,GND,power,pwr:GND,GND,
+U5,TPD4E1U06DBVR,3,D2+,passive,(unnamed U5.3),(no net),all
+U5,TPD4E1U06DBVR,4,D2-,passive,(unnamed U5.4),(no net),all
+U5,TPD4E1U06DBVR,5,NC,passive,(unnamed U5.5),(no net),all
+C27,GRM155R71H104KE14D,1,1,passive,lbl:VBUS port:VBUS,VBUS,
+C27,GRM155R71H104KE14D,2,2,passive,pwr:GND,GND,
+TP7,N/A,1,TP,passive,lbl:VBUS port:VBUS,VBUS,
+R18,AC0402FR-075K11L,2,2,passive,pwr:GND,GND,
+R18,AC0402FR-075K11L,1,1,passive,lbl:CC1,CC1,
+R19,AC0402FR-075K11L,2,2,passive,pwr:GND,GND,
+R19,AC0402FR-075K11L,1,1,passive,(unnamed J5.B5),NetJ5_B5,

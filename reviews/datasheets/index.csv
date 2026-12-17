@@ -22,3 +22,18 @@ SGC3S060NM,SGC3S060NM,https://media.digikey.com/pdf/Data%20Sheets/Sprague-Goodma
 T13DA-RST2-A-I,T13DA-RST2-A-I,https://lasermate.com/wp-content/uploads/2025/09/t13da-ryz-w-i_datasheet.pdf,2026-12-11,c735df2e5381df8f,3,,"T13DA family datasheet; its ordering key T13DA-R(Y)(Z)-W-I gives R receptacle, ST connector, 2 = >2 mW, A pinout, I isolator"
 U.FL-R-SMT-1(80),U.FL-R-SMT-1_80,LCSC C88374: https://datasheet.lcsc.com/datasheet/pdf/ade8681cf25347ad817fa65440db6a2c.pdf?productCode=C88374,2026-12-11,3e7b368a3ae11672,12,library link failed (not a PDF (text/html)),
 OPA2994IDR,OPA2994IDR,https://www.ti.com/lit/ds/symlink/opa2994.pdf,2026-12-12,979123939a7861f7,51,"SBOSAF2D (Nov 2024); fetched for the LM7332 replacement, TCA review F-080",
+0ZCG0150FF2C,0ZCG0150FF2C,https://www.belfuse.com/media/datasheets/products/circuit-protection/ds-cp-0zcg-series.pdf,2026-12-16,5b79f6fb7e37207f,4,,
+54,54,https://www.keyelco.com/userAssets/file/M65p11.pdf,2026-12-16,2000078aa828fad0,1,,"Keystone catalogue page M65p11 (PC battery clips): its table lists cat. no. 54 for 17-19 mm cells, 18650 named in the footnote"
+CKNR4018Z-3R3MC,CKNR4018Z-3R3MC,https://datasheet.lcsc.com/datasheet/pdf/8e8f0a26c8f8e2709c51c1b27f234538.pdf?productCode=C55454128,2026-12-16,0c971b1ffeeaedb2,24,,
+DMG2305UX-7,DMG2305UX-7,https://www.diodes.com/assets/Datasheets/DMG2305UX.pdf,2026-12-16,7421a75157a2e700,6,,
+ERJ-2GE0R00X,ERJ-2GE0R00X,LCSC C242160: https://datasheet.lcsc.com/datasheet/pdf/30ebc0a91f9a8c649a8e64cbcac5a89e.pdf?productCode=C242160,2026-12-16,e2162597ea2f2a24,5,library link failed (TimeoutError),"Panasonic ERJ thick-film chip resistor family datasheet (Chinese edition): covers ERJ2GE (0402), jumper coded R00, jumper rated current table on p.3"
+MAX16054AZT+T,MAX16054AZT_T,supplied by hand,2026-12-16,7dfb9962d107623f,9,library link failed (TimeoutError),
+MAX40200AUK+T,MAX40200AUK_T,https://static.chipdip.ru/lib/710/DOC047710566.pdf,2026-12-16,fa736d1d6d52a81f,14,library link failed (TimeoutError),
+NR4018T2R2M,NR4018T2R2M,LCSC C89155: https://datasheet.lcsc.com/datasheet/pdf/782451fc95bf4a02ba595b59647375a0.pdf?productCode=C89155,2026-12-16,32d64c7911db2511,96,,
+PTS525SM15SMTR2 LFS,PTS525SM15SMTR2_LFS,LCSC C221856: https://datasheet.lcsc.com/datasheet/pdf/deda27f7a19c31466382485dd5202012.pdf?productCode=C221856,2026-12-16,b2905eb55e03623b,4,library link failed (HTTP 403),
+TPD4E1U06DBVR,TPD4E1U06DBVR,https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf,2026-12-16,660abb5e6cedbf35,27,,
+TPS3840PH30DBVR,TPS3840PH30DBVR,https://www.ti.com/lit/ds/symlink/tps3840.pdf,2026-12-16,052f98de1256ff23,51,,
+TPS63001DRCR,TPS63001DRCR,https://www.ti.com/lit/ds/symlink/tps63001.pdf,2026-12-16,9cac9b7c360f493f,26,,
+TPS65131RGER,TPS65131RGER,https://www.ti.com/lit/ds/symlink/tps65131.pdf,2026-12-16,e8360b9509047317,39,,
+TPS7A3901DSCR,TPS7A3901DSCR,https://www.ti.com/lit/ds/symlink/tps7a39.pdf?HQS=dis-dk-null-digikeymode-dsf-pf-null-wwe&ts=1737244835193&ref_url=https%253A%252F%252Fwww.ti.com%252Fgeneral%252Fdocs%252Fsuppproductinfo.tsp%253FdistId%253D10%2526gotoUrl%253Dhttps%253A%252F%252Fwww.ti.com%252Flit%252Fgpn%252Ftps7a39,2026-12-16,022994253620f012,53,,
+USB4110-GF-A,USB4110-GF-A,https://gct.co/files/drawings/usb4110.pdf,2026-12-16,b083cd7825c1d58d,2,,

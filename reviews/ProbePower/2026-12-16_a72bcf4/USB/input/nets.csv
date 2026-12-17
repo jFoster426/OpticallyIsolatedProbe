@@ -1,0 +1,13 @@
+sheet_net,pcb_net,pin_count,pins,leaves_sheet,other_sheets
+(unnamed J5.A8),,1,J5.A8,,
+(unnamed J5.B5),NetJ5_B5,2,J5.B5 R19.1,,
+(unnamed J5.B8),,1,J5.B8,,
+(unnamed U5.3),,1,U5.3,,
+(unnamed U5.4),,1,U5.4,,
+(unnamed U5.5),,1,U5.5,,
+lbl:CC1,CC1,2,J5.A5 R18.1,,
+lbl:CC2,,0,,,
+lbl:CMN.USB_DM port:CMN.USB_DM,CMN.USB_DM,3,J5.A7 J5.B7 U5.1,yes,Connectors
+lbl:CMN.USB_DP port:CMN.USB_DP,CMN.USB_DP,3,J5.A6 J5.B6 U5.6,yes,Connectors
+lbl:VBUS port:VBUS,VBUS,4,C27.1 J5.A4/B9 J5.A9/B4 TP7.1,yes,3V3
+pwr:GND,GND,7,C27.2 J5.0 J5.A1/B12 J5.A12/B1 R18.2 R19.2 U5.2,yes,3V3; Battery; Connectors; Latch and Lockout; Post-regulator; Pre-regulator

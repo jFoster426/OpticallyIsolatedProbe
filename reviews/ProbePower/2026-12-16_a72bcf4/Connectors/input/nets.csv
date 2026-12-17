@@ -1,0 +1,46 @@
+sheet_net,pcb_net,pin_count,pins,leaves_sheet,other_sheets
+(unnamed J10.1),NetJ10_1,2,J10.1 R28.2,,
+(unnamed J11.1),NetJ11_1,2,J11.1 R29.2,,
+(unnamed J12.1),NetJ12_1,2,J12.1 R30.2,,
+(unnamed J13.1),NetJ13_1,2,J13.1 R31.2,,
+(unnamed J14.1),NetJ14_1,2,J14.1 R32.2,,
+(unnamed J15.1),NetJ15_1,2,J15.1 R33.2,,
+(unnamed J16.1),NetJ16_1,2,J16.1 R34.2,,
+(unnamed J17.1),NetJ17_1,2,J17.1 R35.2,,
+(unnamed J18.1),NetJ18_1,2,J18.1 R36.2,,
+(unnamed J19.1),NetJ19_1,2,J19.1 R37.2,,
+(unnamed J20.1),NetJ20_1,2,J20.1 R38.2,,
+(unnamed J21.1),NetJ21_1,2,J21.1 R39.2,,
+(unnamed J22.1),NetJ22_1,2,J22.1 R40.2,,
+(unnamed J23.1),NetJ23_1,2,J23.1 R41.2,,
+(unnamed J24.1),NetJ24_1,2,J24.1 R42.2,,
+(unnamed J25.1),NetJ25_1,2,J25.1 R43.2,,
+(unnamed J26.1),NetJ26_1,2,J26.1 R44.2,,
+(unnamed J27.1),NetJ27_1,2,J27.1 R45.2,,
+(unnamed J6.1),NetJ6_1,2,J6.1 R24.2,,
+(unnamed J7.1),NetJ7_1,2,J7.1 R25.2,,
+(unnamed J8.1),NetJ8_1,2,J8.1 R26.2,,
+(unnamed J9.1),NetJ9_1,2,J9.1 R27.2,,
+lbl:+3V3 port:+3V3,+3V3,2,J2.10 R40.1,yes,3V3
+lbl:+5V0AMP port:+5V0AMP,+5V0AMP,4,J2.1 J2.3 J2.5 R37.1,yes,Post-regulator
+lbl:-5V0AMP port:-5V0AMP,-5V0AMP,4,J2.2 J2.4 J2.6 R38.1,yes,Post-regulator
+lbl:CMN.ADC1_SPR,CMN.ADC1_SPR,2,J2.14 R44.1,,
+lbl:CMN.AMP_EN port:CMN.AMP_EN,CMN.AMP_EN,2,J1.5 R28.1,yes,Latch and Lockout
+lbl:CMN.AN0,CMN.AN0,2,J2.9 R39.1,,
+lbl:CMN.AN1,CMN.AN1,2,J2.11 R41.1,,
+lbl:CMN.AN2,CMN.AN2,2,J2.13 R43.1,,
+lbl:CMN.AN3,CMN.AN3,2,J2.15 R45.1,,
+lbl:CMN.FIBER_RX,CMN.FIBER_RX,2,J1.1 R24.1,,
+lbl:CMN.FIBER_TX,CMN.FIBER_TX,2,J1.3 R26.1,,
+lbl:CMN.GPIO0,CMN.GPIO0,2,J1.2 R25.1,,
+lbl:CMN.GPIO1 port:CMN.GPIO1,CMN.GPIO1,2,J1.4 R27.1,yes,Latch and Lockout
+lbl:CMN.I2C4_SCL,CMN.I2C4_SCL,2,J1.6 R29.1,,
+lbl:CMN.I2C4_SDA,CMN.I2C4_SDA,2,J1.8 R30.1,,
+lbl:CMN.SPI1_CS1,CMN.SPI1_CS1,2,J1.9 R31.1,,
+lbl:CMN.SPI1_MISO,CMN.SPI1_MISO,2,J1.11 R32.1,,
+lbl:CMN.SPI1_MOSI,CMN.SPI1_MOSI,2,J1.13 R34.1,,
+lbl:CMN.SPI1_SCK,CMN.SPI1_SCK,2,J1.15 R36.1,,
+lbl:CMN.USB_DM port:CMN.USB_DM,CMN.USB_DM,2,J1.14 R35.1,yes,USB
+lbl:CMN.USB_DP port:CMN.USB_DP,CMN.USB_DP,2,J1.12 R33.1,yes,USB
+lbl:CMN.VBAT1 port:CMN.VBAT1,CMN.VBAT1,2,J2.12 R42.1,yes,Latch and Lockout
+lbl:GND pwr:GND,GND,29,J1.10 J1.16 J1.7 J10.2 J11.2 J12.2 J13.2 J14.2 J15.2 J16.2 J17.2 J18.2 J19.2 J2.16 J2.7 J2.8 J20.2 J21.2 J22.2 J23.2 J24.2 J25.2 J26.2 J27.2 J6.2 J7.2 J8.2 J9.2 TP8.1,yes,3V3; Battery; Latch and Lockout; Post-regulator; Pre-regulator; USB

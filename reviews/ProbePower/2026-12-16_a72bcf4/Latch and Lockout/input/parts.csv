@@ -1,0 +1,15 @@
+designator,value,part_number,manufacturer,description,omit,datasheet,lcsc,lcsc_source,design_item_id
+U1,MAX16054AZT+T,MAX16054AZT+T,Analog Devices Inc./Maxim Integrated,Pushbutton On/Off Controller with Debounce Latched Output 2.7V to 5.5V 6-Thin SOT23,,have,C79401,library,MAX16054AZT+T
+C3,"100nF,10%,50V,X7R,0402",GRM155R71H104KE14D,Murata,50V 100nF X7R   10% 0402 Ceramic Capacitors ROHS,,no: generic resistor/capacitor,C77020,sheet,"CAP,Cer,100nF,10%,50V,X7R,0402"
+SW1,PTS525SM15SMTR2 LFS,PTS525SM15SMTR2 LFS,C&K,Tactile Switch SPST-NO Top Actuated Surface Mount,,have,C221856,library,"Switch,Tactile,SPST-NO,SMD,H1.5"
+TP2,"Testpoint,Pad,SMD,1mm,Round",N/A,N/A,PCB Testpoint 1mm Round,,no: test point / mechanical,,,"Testpoint,Pad,SMD"
+R2,"100k,1%,0.063W,0402",RC0402FR-07100KL,YAGEO,"100 kOhms   1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film",,no: generic resistor/capacitor,C60491,library,"RES,100k,1%,0.063W,0402"
+R3,"100k,1%,0.063W,0402",RC0402FR-07100KL,YAGEO,"100 kOhms   1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film",,no: generic resistor/capacitor,C60491,library,"RES,100k,1%,0.063W,0402"
+C4,"100nF,10%,50V,X7R,0402",GRM155R71H104KE14D,Murata,50V 100nF X7R   10% 0402 Ceramic Capacitors ROHS,,no: generic resistor/capacitor,C77020,sheet,"CAP,Cer,100nF,10%,50V,X7R,0402"
+U2,TPS3840PH30DBVR,TPS3840PH30DBVR,Texas Instruments,Supervisor Push-Pull Active-High 3.0V Threshold 1 Channel SOT-23-5,,have,,,TPS3840PH30DBVR
+R4,"10k,1%,0.063W,0402",CRCW040210K0FKED,Vishay Dale,RES 10K OHM 1% 1/16W 0402,,no: generic resistor/capacitor,C71617,library,"RES,10k,1%,0.063W,0402"
+C5,"1uF,10%,10V,X7R,0402",GRM155Z71A105KE01D,Murata,10V 1uF X7R   10% 0402 Ceramic Capacitors ROHS,,no: generic resistor/capacitor,C528974,library,"CAP,Cer,1uF,10%,10V,X7R,0402"
+Q2,NTE4153NT1G,NTE4153NT1G,onsemi,N-Channel 20 V 915mA (Ta) 300mW (Tj) Surface Mount SC-89-3,,have,C79836,library,"MOSFET,N Ch,20V,915mA"
+R6,"100k,1%,0.063W,0402",RC0402FR-07100KL,YAGEO,"100 kOhms   1% 0.063W, 1/16W Chip Resistor 0402 (1005 Metric) Moisture Resistant Thick Film",,no: generic resistor/capacitor,C60491,library,"RES,100k,1%,0.063W,0402"
+R5,Omit,N/A,N/A,Omit,yes,no: fitted as Omit/DNP,,,"RES,Omit,0402"
+R23,"0R0,0402",ERJ-2GE0R00X,Panasonic Electronic Components,"0 Ohms Jumper 0.1W, 1/10W Chip Resistor 0402 (1005 Metric) Automotive AEC-Q200 Thick Film",,no: generic resistor/capacitor,C242160,library,"RES,0R0,0402"

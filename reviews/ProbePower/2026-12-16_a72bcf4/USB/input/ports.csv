@@ -1,0 +1,5 @@
+sheet_net,kind,port_direction,pcb_net,pins_here,other_sheets
+lbl:CMN.USB_DM port:CMN.USB_DM,port,bidirectional,CMN.USB_DM,J5.A7 J5.B7 U5.1,Connectors
+lbl:CMN.USB_DP port:CMN.USB_DP,port,bidirectional,CMN.USB_DP,J5.A6 J5.B6 U5.6,Connectors
+lbl:VBUS port:VBUS,port,output,VBUS,C27.1 J5.A4/B9 J5.A9/B4 TP7.1,3V3
+pwr:GND,power,,GND,C27.2 J5.0 J5.A1/B12 J5.A12/B1 R18.2 R19.2 U5.2,3V3; Battery; Connectors; Latch and Lockout; Post-regulator; Pre-regulator

@@ -1,0 +1,14 @@
+sheet_net,pcb_net,pin_count,pins,leaves_sheet,other_sheets
+(unnamed Q2.1),NetQ2_1,3,Q2.1 R5.2 R6.1,,
+(unnamed U1.4),,1,U1.4,,
+(unnamed U2.5),,1,U2.5,,
+lbl:BTN_N,BTN_N,4,R23.2 SW1.3 SW1.4 U1.1,,
+lbl:CMN.AMP_EN port:CMN.AMP_EN,CMN.AMP_EN,1,R23.1,yes,Connectors
+lbl:CMN.GPIO1 port:CMN.GPIO1,CMN.GPIO1,1,R5.1,yes,Connectors
+lbl:CMN.VBAT1 port:CMN.VBAT1,CMN.VBAT1,3,C4.1 R2.2 R3.1,yes,Connectors
+lbl:KILL_N,KILL_N,2,Q2.3 U2.4,,
+lbl:PWR_ON port:PWR_ON,PWR_ON,3,R2.1 TP2.1 U1.5,yes,3V3; Post-regulator; Pre-regulator
+lbl:UVLO,UVLO,2,U1.3 U2.1,,
+lbl:VBAT port:VBAT,VBAT,3,C3.1 R4.1 U1.6,yes,3V3; Battery; Pre-regulator
+lbl:VBAT_SNS,VBAT_SNS,3,C5.1 R4.2 U2.2,,
+pwr:GND,GND,10,C3.2 C4.2 C5.2 Q2.2 R3.2 R6.2 SW1.1 SW1.2 U1.2 U2.3,yes,3V3; Battery; Connectors; Post-regulator; Pre-regulator; USB
