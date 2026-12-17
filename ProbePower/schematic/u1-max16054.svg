@@ -39,7 +39,12 @@
 <line class="g" x1="392" y1="286" x2="408" y2="286"/>
 <line class="g" x1="395" y1="290" x2="405" y2="290"/>
 <line class="g" x1="398" y1="294" x2="402" y2="294"/>
-<polyline class="w" points="300,180 110,180"/>
+<polyline class="w" points="300,180 155,180"/>
+<polyline class="w" points="125,180 110,180"/>
+<rect class="p pf" x="125" y="174" width="30" height="12"/>
+<text class="tr" x="140" y="168" text-anchor="middle">R23</text>
+<text class="tv" x="140" y="200" text-anchor="middle">0R</text>
+<text class="tl" x="245" y="174" text-anchor="middle">BTN_N</text>
 <polygon class="fl bus" points="110,180 103,171 17,171 17,189 103,189"/>
 <text class="ft bus" x="96" y="184" text-anchor="end">CMN.AMP_EN</text>
 <g class="opt">

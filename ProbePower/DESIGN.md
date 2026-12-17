@@ -1,6 +1,6 @@
 # Probe Power Board — design
 
-Status: proposal, revised 2026-11-22 (ground net renamed from COM to GND and supply rails moved onto sheet ports; FB1 and FB2 changed to 0 Ω links and an optional filter added on +3V3; the cell holder replaced by two Keystone 54 clips and a first part placement written, §6.1; 3.3 V rail restored on 2026-11-21 after being removed on 2026-11-17). Nothing here has been built or simulated. Datasheet values were read from the current TI / ADI / Diodes / Bel / Keystone PDFs; load currents are estimates from the TCA and ProbeControl schematics (§1.4) and should be replaced with measurements.
+Status: proposal, revised 2026-12-12 (load budget and runtime for the 300 MHz TCA, §1.4 and §4.8; firmware power-off not fitted because CMN.GPIO1 is the TCA's probe-comp output, §5.3; both from the TCA schematic review), revised 2026-11-22 (ground net renamed from COM to GND and supply rails moved onto sheet ports; FB1 and FB2 changed to 0 Ω links and an optional filter added on +3V3; the cell holder replaced by two Keystone 54 clips and a first part placement written, §6.1; 3.3 V rail restored on 2026-11-21 after being removed on 2026-11-17). Nothing here has been built or simulated. Datasheet values were read from the current TI / ADI / Diodes / Bel / Keystone PDFs; load currents are estimates from the TCA and ProbeControl schematics (§1.4) and should be replaced with measurements.
 
 Single 18650 in, `+5V0AMP` / `-5V0AMP` / `+3V3` out, USB-C data passed to the MCU, USB power feeding only the 3.3 V rail. The 3.3 V parts came back with new designators (U6, U7, L3, D7, R20–R22, C28–C32, TP9, TP10); no existing designator changed. `+3V3` comes from a buck-boost converter so that it holds 3.3 V until the board switches off.
 
@@ -28,7 +28,7 @@ Single 18650 in, `+5V0AMP` / `-5V0AMP` / `+3V3` out, USB-C data passed to the MC
 | State | +3V3 | ±5V0AMP | Battery drain |
 |---|---|---|---|
 | Off (battery in, no USB) | off | off | ≈ 20 µA |
-| On, battery only | 3.3 V from the cell | on | ≈ 0.25 A (≈ 13 h) |
+| On, battery only | 3.3 V from the cell | on | ≈ 0.48 A (≈ 6.7 h with the 300 MHz TCA, §4.8) |
 | USB plugged, latch off or no battery | 3.3 V from VBUS | off | none |
 | USB plugged, latch on | 3.3 V from VBUS, unless the cell is higher | on, from the cell | ±5 V only |
 
@@ -52,7 +52,7 @@ Both boards carry two 2×8, 1.27 mm connector pairs: an SMD header on top (HX PZ
 |---|---|---|---|
 | Digital (ProbeControl J1/J3, x = 46.5 mm) | 5 | CMN.AMP_EN | power button input, active-low → U1 |
 | | 12, 14 | CMN.USB_DP, CMN.USB_DM | from USB-C |
-| | 4 | CMN.GPIO1 (MCU PB3) | optional power-off input |
+| | 4 | CMN.GPIO1 (MCU PB3) | TCA probe-comp output (1 kHz); not used here (R5 Omit, §5.3) |
 | | 7, 10, 16 | COM | ground, named `GND` on this board |
 | Power/analog (ProbeControl J2/J4, x = 21.5 mm) | 1, 3, 5 | +5V0AMP | output |
 | | 2, 4, 6 | −5V0AMP | output |
@@ -70,20 +70,30 @@ Every other pin is pass-through, which only matters if you fit both header and s
 
 ### 1.4 Load budget
 
+Updated 2026-12-12 for the 300 MHz TCA (1310 nm laser, OPA817/OPA695 front end). The TCA figures are the rail budget of the TCA schematic review (OpticallyIsolatedProbe `reviews/TCA/2026-12-11_bfa5fe6/00-top/3-comparison.md`), built from each sheet's black box. "Peak" takes every part at its maximum together, with the relay energised and REF at an input extreme. The earlier budget was for the AD8130-based TCA: 51 / 100 mA on `+5V0AMP` and 47 / 65 mA on `−5V0AMP`.
+
 | Rail | Consumer | Typ (mA) | Peak (mA) | Basis |
 |---|---|---|---|---|
-| +5V0AMP | AD8130 front end (TCA U6) | 11 | 13 | supply current |
-| | LMH6609 E-O driver (TCA U5) | 7 | 8.5 | TCA note "8.5 mA" |
-| | Fibre LED through U5 | 20 | 28 | (Vin + 5 V)/R10 with R10 → 249 Ω per TCA note |
-| | 3 × LM7332 | 6 | 9 | supply current |
-| | dividers, DACs, reference, comparator, op-amp loads | 6 | 10 | TCA notes "Iout(max) = 3.75 mA", 1k/1k divider |
-| | calibration relay K1 | 0 | 28 | 5 V coil, only while calibrating |
-| | ProbeControl +5V0 (level shifter, pull-ups) | 1 | 3 | |
-| | **total** | **51** | **100** | |
-| −5V0AMP | AD8130, LMH6609, LED return, 3 × LM7332, misc | **47** | **65** | same parts; LED current returns to −5 V |
+| +5V0AMP | TCA front end: difference amp U6 (OPA695), followers U11, U12 (OPA817) | 61 | 75 | 95 with an input overloaded |
+| | TCA laser driver U5 (LMH6703) and its output current | 16.5 | 34 | |
+| | TCA bias DAC, REF amp and 3.0 V reference, with REF's load | 6.8 | 17.1 | |
+| | other users of the TCA's 3.0 V reference (through U1) | 2.2 | 5.2 | |
+| | TCA digital receiver | 3.2 | 6.9 | |
+| | TCA calibration source, with its I2C pull-ups | 3.4 | 6.5 | |
+| | TCA calibration relay K1 | 0 | 38.4 | 28.2 typ, only while calibrating |
+| | ProbeControl +5V0 (level shifter) | 1 | 3 | |
+| | **total** | **94** | **186** | 122 typ while calibrating |
+| −5V0AMP | TCA front end (U6, U11, U12) | 61 | 75 | 95 with an input overloaded |
+| | TCA laser driver U5 and the laser bias (≈ 32 mA) | 43 | 51.8 | 70 with an input overloaded |
+| | TCA REF amp, with REF's load | 6.5 | 16.7 | |
+| | TCA digital receiver | 3.0 | 5.7 | |
+| | TCA calibration source | 3.5 | 5.5 | |
+| | **total** | **117** | **155** | 193 with an input overloaded |
 | +3V3 | STM32G473 at 170 MHz 28, OLED 15, oscillator 4, LEDs and pull-ups 3 | **50** | **100** | datasheet-typical figures |
 
-Bus power is about 0.66 W typical. If R10 on the TCA stays at 499 Ω the LED current halves and both ±5 V rails drop by 10 mA.
+Bus power is about 1.06 W typical (5.04 V × 94 mA + 5.02 V × 117 mA).
+
+**Against U4's rating (TCA review finding F-002).** U4 (TPS7A3901) is rated 150 mA per rail, with a current limit of 200 mA minimum. Typical use is 63 % (+) and 78 % (−) of that. Every maximum together puts `−5V0AMP` at 155 mA, about 103 % of the rating, where TI does not specify dropout or accuracy. With an input overloaded it reaches 193 mA, close to the current limit. Decision (2026-12-12): keep the TPS7A3901 for the first build and measure both rail currents at bring-up. LT3045 + LT3094 (§2) is the fallback.
 
 If ProbeControl keeps its own 3.3 V buck (R21 not fitted), that buck adds 3.3 V × 50 mA / (85 % × 5.03 V) = 39 mA typical and 77 mA peak to `+5V0AMP`: 90 mA typical, 177 mA peak.
 
@@ -96,8 +106,8 @@ If ProbeControl keeps its own 3.3 V buck (R21 not fitted), that buck adds 3.3 V 
 
    With R21 left out the power board still works with an unmodified ProbeControl: ±5 V and USB data are fine, but USB cannot power the MCU, the buck's switching current stays on the amplifier rail, and `+5V0AMP` carries about 90 mA typical and 177 mA with every load peaking, above the TPS7A3901's 150 mA rating (its current limit is 200 mA minimum). Never fit R21 on an unmodified ProbeControl: it would put 3.3 V on MCU pin PA1, also while the MCU is unpowered.
 2. **On USB alone the MCU runs while ±5 V is off.** Firmware can tell, because `CMN.VBAT0` reads 0 V while the latch is off, and should leave the analog-side pins idle in that state. Check that ProbeControl's 5 V level shifter tolerates one side unpowered.
-3. **ProbeControl R14 (10 kΩ) must not be populated.** The enable button SW4 shorts the node to COM, but R14 already ties that node to COM, so `CMN.AMP_EN` sits at 11 kΩ to COM when released and 1 kΩ when pressed. A pull-up strong enough to tell those apart would draw about 0.3 mA from the cell all the time, and the latch's internal 63 kΩ pull-up reads 11 kΩ as "pressed". With R14 out the line is open/1 kΩ and the internal pull-up works.
-4. `CMN.AMP_EN` is the raw button; the MCU is not connected to it and has no power-hold output in the routed schematic (`MCUPinout.csv`/`.ioc` still show `PWR_5V_EN` on PA10 and `BTN_Enable` on PC13, the schematic has PA10 = SPI2.MISO and PC13 unconnected). The power board therefore owns on/off completely. If firmware auto-off is wanted, CMN.GPIO1 can drive the optional kill input (§5.3).
+3. **ProbeControl R12 (10 kΩ; it was R14 before ProbeControl's 22 Nov update) must not be populated.** The enable button SW4 shorts the node to COM, but that resistor already ties the node to COM, so `CMN.AMP_EN` sits at 11 kΩ to COM when released and 1 kΩ when pressed. A pull-up strong enough to tell those apart would draw about 0.3 mA from the cell all the time, and the latch's internal 63 kΩ pull-up reads 11 kΩ as "pressed". With it out the line is open/1 kΩ and the internal pull-up works. Since 2026-12-04 the 0 Ω link R23 on this board (§5.2) can be left out to cut the bus line off from the latch, so the board can be switched from SW1 against a ProbeControl that still has the resistor.
+4. `CMN.AMP_EN` is the raw button; the MCU is not connected to it and has no power-hold output in the routed schematic (`MCUPinout.csv`/`.ioc` still show `PWR_5V_EN` on PA10 and `BTN_Enable` on PC13, the schematic has PA10 = SPI2.MISO and PC13 unconnected). The power board therefore owns on/off completely. CMN.GPIO1 cannot serve as a firmware power-off: it carries the TCA's 1 kHz probe-compensation output, so the kill input is not fitted (§5.3, TCA review finding F-004, 2026-12-12).
 5. VBAT0 goes to an MCU ADC pin through a ferrite only, so the power board scales it: VBAT0 = VBAT/2. The second sense line, VBAT1 on J2/J4-12, is the pin this design takes for +3V3.
 6. The 470 Ω ferrites L20/L21 in series with USB D+/D− on ProbeControl should be 0 Ω (the sheet already carries a note doubting them).
 7. **+3V3 comes from a switching converter** (§4.9), as it does today from ProbeControl's own buck. It holds 3.3 V down to the cut-off, with a few millivolts of 1.25–1.5 MHz ripple. VREF+ is on this rail, so keep ProbeControl's ferrites and bypassing on it.
@@ -121,7 +131,7 @@ If ProbeControl keeps its own 3.3 V buck (R21 not fitted), that buck adds 3.3 V 
 | VBAT/VBUS OR-ing | **MAX40200AUK+T** + Schottky | Ideal diode with enable: it is the rail's on/off switch, drops 32 mV at 100 mA (a Schottky would cost 0.3 V, about 8 % of this rail's power), blocks both ways when disabled, 0.7 µA disabled. | TPS2121 (in the library): 2.8 V minimum, more pins to program, higher Iq. Two Schottkys: dropout. Back-to-back FETs: no reverse blocking, would charge the cell from VBUS. |
 | Power latch | **MAX16054AZT+T** | Push-on/push-off with built-in debounce, 7 µA, 2.7–5.5 V, ±15 kV ESD on the button pin (it leaves the board), no MCU involvement, CLEAR input for the UVLO. | MCU-held latch as on the old head: needs an MCU pin the control board no longer has, and had the "D1 enables the unit unintentionally" bug. Slide switch: the button is already on ProbeControl. |
 | Over-discharge lockout | **TPS3840PH30DBVR** | 0.3 µA, 3.0 V ±1.5 %, active-high push-pull output drives CLEAR directly, MR pin gives a free firmware kill input. Needed because the TPS65131's own UVLO is 2.35 V, below what an unprotected cell should see. | Relying on firmware: a hung MCU would flatten the cell. |
-| USB ESD | **TPD4E05U06DQAR** | Already in the library; four 0.5 pF channels cover D+, D−, CC1, CC2. | |
+| USB ESD | **TPD4E1U06DBVR** | Four 0.8 pF channels cover D+, D−, CC1, CC2. SOT-23-6, chosen on 2026-12-04 over the 0.5 mm pitch leadless TPD4E05U06DQAR so it can be reworked by hand. | |
 
 ## 4. Design math
 
@@ -147,11 +157,13 @@ TPS7A39 dropout, max: 300 mV at 50 mA and 500 mV at 150 mA (positive), 250 mV an
 
 With 0.1 % feedback resistors (R8–R11, R14–R17, all in the library) both rails stay above maximum dropout with every tolerance stacked the wrong way: about 0.30 V is needed on the + rail at 51 mA and about 0.40 V at the 100 mA peak (a straight line between TI's 50 mA and 150 mA figures). At 150 mA the + rail has no margin left (0.51 V against 0.50 V), which is where it ends up if ProbeControl keeps its buck on this rail. With 1 % resistors the same stack leaves 0.33–0.39 V, which does not cover the 100 mA peak. Cost: LDO efficiency 5.04/5.86 = 86 %.
 
+With the 300 MHz TCA (§1.4, 2026-12-12) the same straight line gives about 0.39 V on the + rail at 94 mA typical and about 0.35 V on the − rail at 117 mA, both inside the 0.54 V worst-case headroom. The − rail's 155 mA peak needs about 0.42 V, still inside, but it is past TI's 150 mA figure. The + rail's 186 mA peak, which includes the relay, is past it too.
+
 ### 4.3 LDO outputs (TPS7A39, VFBP = 1.188 V, VBUF = 1.19 V)
 
 - +5V0AMP = 1.188 × (1 + R14/R15) = 1.188 × (1 + 32.4k/10k) = 5.04 V; −5V0AMP = −1.19 × R16/R17 = −1.19 × 42.2k/10k = −5.02 V. These are the resistor pairs in TI's Tables 7-1 and 7-2.
-- Dissipation: 0.82 V × 51 mA + 0.89 V × 47 mA = 84 mW typical, 0.14 W at 100 mA / 65 mA → 6 °C rise at 44 °C/W.
-- Soft-start with C22 = 100 nF: t = 350 kΩ × 100 nF × ln((1.19 + 1.785)/1.785) = **18 ms**. The rails ramp at 0.28 V/ms, so charging the ≈ 80 µF on the + rail (this board, TCA, ProbeControl) takes 22 mA, far below the 200 mA limit, and both rails rise together. With the datasheet-minimum 10 nF the ramp would be 1.8 ms and the charging current about 220 mA, i.e. into current limit.
+- Dissipation, with the 300 MHz TCA (§1.4): 0.82 V × 94 mA + 0.89 V × 117 mA = 181 mW typical, 0.29 W at the 186 / 155 mA peaks → 13 °C rise at 44 °C/W.
+- Soft-start with C22 = 100 nF: t = 350 kΩ × 100 nF × ln((1.19 + 1.785)/1.785) = **18 ms**. The rails ramp at 0.28 V/ms, so charging the ≈ 90 µF on the + rail (this board, TCA, ProbeControl) takes 25 mA, far below the 200 mA limit, and both rails rise together. With the datasheet-minimum 10 nF the ramp would be 1.8 ms and the charging current about 220 mA, i.e. into current limit.
 - Pre-regulator capability at VBAT = 3.0 V, from TI's peak-current equations with the 1.8 A minimum switch limit: 0.59 A on the boost and 0.39 A on the inverter. The 150 mA LDO is the limit, not the switcher.
 
 ### 4.4 Inductors (L1 = L2 = 3.3 µH, Isat 3.7 A, 70 mΩ, already in the library)
@@ -187,13 +199,13 @@ Pre-regulator efficiency read from TI's TPS65131 curves at 50 mA: boost ≈ 87 %
 
 | | Power at battery |
 |---|---|
-| + rail: 5.86 V × 51.3 mA / 0.87 | 0.345 W |
-| − rail: 5.91 V × 47.3 mA / 0.80 | 0.350 W |
+| + rail: 5.86 V × 94 mA / 0.87 | 0.633 W |
+| − rail: 5.91 V × 117 mA / 0.80 | 0.864 W |
 | +3V3: 3.3 V × 50 mA / 0.85 (U7, assumed) plus U6 | 0.196 W |
-| F1, Q1, contacts (≈ 1.3 %) | 0.012 W |
-| **Total** | **0.90 W** (0.25 A at 3.6 V), **73 %** overall |
+| F1, Q1, contacts (≈ 1.3 %) | 0.022 W |
+| **Total** | **1.72 W** (0.48 A at 3.6 V), **71 %** overall |
 
-- 3350 mAh NCR18650GA (≈ 11.5 Wh above 3.0 V): **≈ 13 h**. 3000 mAh 30Q: ≈ 11.5 h. With the TCA's LED resistor left at 499 Ω: ≈ 15 h.
+- 3350 mAh NCR18650GA (≈ 11.5 Wh above 3.0 V): **≈ 6.7 h**. 3000 mAh 30Q (≈ 10.35 Wh): ≈ 6.0 h, only just the TCA requirement R-10 (≥ 6 h); use the 3350 mAh class (TCA review, 2026-12-12). The inverter's efficiency is read at 50 mA; at 117 mA it may be a few points lower. Before the 300 MHz TCA (0.90 W) this was ≈ 13 h.
 - Each extra 10 mA costs about 70 mW on a ±5 V rail and 39 mW on +3V3.
 - U7's 85 % is an assumption: TI's Fig. 3 plots efficiency only with power-save enabled, and this design runs it at fixed frequency. Each 5 points on U7 is worth about 1 % of runtime.
 - If ProbeControl keeps its own buck (R21 not fitted): 0.97 W, about 12 h, and the `+5V0AMP` figures of §1.4's last paragraph apply.
@@ -248,7 +260,7 @@ Push-on / push-off latch. Turns the board on and off from the button on ProbeCon
 
 | Pin | Name | Net | Connects to |
 |---|---|---|---|
-| 1 | IN | `CMN.AMP_EN` | Button line from bus J1/J3 pin 5. Internal 63 kΩ pull-up, no external resistor. |
+| 1 | IN | `BTN_N` | Button node: SW1, and the bus button line `CMN.AMP_EN` (J1 pin 5) through the 0 Ω link R23. Internal 63 kΩ pull-up, no external resistor. |
 | 2 | GND | `GND` |  |
 | 3 | CLEAR | `UVLO` | From U2 pin 1. High forces the latch off. |
 | 4 | /OUT | n.c. | No ERC marker. |
@@ -262,13 +274,15 @@ Push-on / push-off latch. Turns the board on and off from the button on ProbeCon
 | R2 | 100 kΩ | `RES,100k,1%,0.063W,0402` | `PWR_ON` → `CMN.VBAT0` |
 | R3 | 100 kΩ | `RES,100k,1%,0.063W,0402` | `CMN.VBAT0` → `GND` |
 | C4 | 100 nF | `CAP,Cer,100nF,10%,50V,X7R,0402` | `CMN.VBAT0` → `GND` |
-| SW1 | tactile switch, optional | `Switch,Tactile,SPST-NO,SMD,H1.5` | pins 3, 4 `CMN.AMP_EN` · pins 1, 2 `GND` |
+| SW1 | tactile switch, optional | `Switch,Tactile,SPST-NO,SMD,H1.5` | pins 3, 4 `BTN_N` · pins 1, 2 `GND` |
+| R23 | 0 Ω link | `RES,0R0,0402` | pin 1 `CMN.AMP_EN` · pin 2 `BTN_N` |
 | TP2 | test point | `Testpoint,Pad,SMD` | on `PWR_ON` |
 
 - Each button press toggles PWR_ON. The latch powers up off.
 - CMN.VBAT0 reads VBAT/2 while the board is on and 0 V while it is off.
-- ProbeControl R14 (10 kΩ, button node to GND) must not be fitted, otherwise this line never rises.
-- SW1 only lets you switch the board on with nothing plugged into the bus.
+- ProbeControl's 10 kΩ from the button node to ground (R12 in its board file of 2026-11-23, R14 before that) must not be fitted, otherwise the bus line never rises: it rests at about 15 % of VBAT against U1's pull-up.
+- R23 (added 2026-12-04) joins the bus button line to the latch. Fitted, ProbeControl's button and SW1 both work. Left out, the latch ignores the bus line and only SW1 switches the board, which is how to run it against a ProbeControl that still has that 10 kΩ.
+- SW1 is on `BTN_N`, so it works with or without R23. In the stack it sits under ProbeControl; an edge-mounted switch is needed if it is to be the working button.
 
 ### 5.3 U2 · TPS3840PH30DBVR
 
@@ -281,7 +295,7 @@ Forces the latch off when the cell falls below 3.0 V. Releases at 3.1 V.
 | 1 | RESET | `UVLO` | To U1 pin 3. High when VBAT is under 3.0 V or MR is low. |
 | 2 | VDD | `VBAT_SNS` | VBAT through R4, C5 to GND. |
 | 3 | GND | `GND` |  |
-| 4 | MR | `KILL_N` | Q2 drain if fitted. Otherwise leave open: the pin has its own 100 kΩ pull-up. |
+| 4 | MR | `KILL_N` | Q2 drain (Q2 not fitted, see below), so open: the pin has its own 100 kΩ pull-up. |
 | 5 | CT | n.c. | No ERC marker. |
 
 | Ref | Value | Library part | Connects |
@@ -289,12 +303,12 @@ Forces the latch off when the cell falls below 3.0 V. Releases at 3.1 V.
 | U2 | TPS3840PH30DBVR | `TPS3840PH30DBVR` | see pins |
 | R4 | 10 kΩ | `RES,10k,1%,0.063W,0402` | `VBAT` → `VBAT_SNS` |
 | C5 | 1 µF | `CAP,Cer,1uF,10%,10V,X7R,0402` | `VBAT_SNS` → `GND` |
-| Q2 | N-FET NTE4153NT1G, optional | `MOSFET,N Ch,20V,915mA` | pin 3 D `KILL_N` · pin 2 S `GND` · pin 1 G to R5 and R6 |
-| R5 | 1 kΩ, optional | `RES,1k,1%,0.063W,0402` | `CMN.GPIO1` → Q2 gate |
-| R6 | 100 kΩ, optional | `RES,100k,1%,0.063W,0402` | Q2 gate → `GND` |
+| Q2 | N-FET NTE4153NT1G, not fitted | `MOSFET,N Ch,20V,915mA` | pin 3 D `KILL_N` · pin 2 S `GND` · pin 1 G to R5 and R6 |
+| R5 | Omit | `RES,Omit,0402` (was `RES,1k,1%,0.063W,0402`) | `CMN.GPIO1` → Q2 gate |
+| R6 | 100 kΩ, not fitted | `RES,100k,1%,0.063W,0402` | Q2 gate → `GND` |
 
 - R4 and C5 are a 10 ms filter so start-up dips do not trip the lockout.
-- With Q2 fitted, firmware switches the board off by driving CMN.GPIO1 (PB3) high.
+- **The firmware power-off is not fitted (2026-12-12).** CMN.GPIO1 is the TCA's 1 kHz probe-compensation output (TCA R64 to J11), so with Q2 and R5 fitted the head would switch itself off as soon as the compensation signal runs. Found in the TCA schematic review (2026-12-11_bfa5fe6, finding F-004). R5 is Omit on the sheet; Q2 and R6 are left unfitted (the library has no Omit row for the FET). Without R5, Q2's gate sits on R6 to GND, so fitting Q2 by mistake does nothing. A firmware power-off would need another bus line.
 
 ### 5.4 U3 · TPS65131RGER
 
@@ -461,32 +475,32 @@ Makes +3V3 for ProbeControl and holds it at 3.3 V down to the cutoff, from the c
 - L3 uses the same 4 × 4 mm footprint as L1 and L2.
 - FB3 and C33 are an optional output filter. As drawn FB3 is a 0 Ω link and C33 is not fitted, so +3V3 is U7's output directly. To filter further, fit a 0402 ferrite at FB3 and 10 µF at C33. U7 regulates ahead of FB3, so a ferrite's resistance then lowers +3V3 by its drop: about 20 mV at 100 mA for a 0.2 Ω part.
 
-### 5.7 J5 · U5 · USB-C and TPD4E05U06DQAR
+### 5.7 J5 · U5 · USB-C and TPD4E1U06DBVR
 
-USB 2.0 data from the receptacle to the bus, with ESD clamps on D+, D− and CC. VBUS goes to the 3.3 V sheet.
+USB 2.0 data from the receptacle to the bus, with ESD clamps on D+, D− and CC. VBUS goes to the 3.3 V sheet. U5's four channels are identical, so the nets may be swapped between pins 1, 3, 4 and 6 to suit the routing.
 
-![J5 USB-C receptacle and U5 TPD4E05U06 ESD array](schematic/usb-j5-u5.svg)
+![J5 USB-C receptacle and U5 TPD4E1U06 ESD array](schematic/usb-j5-u5.svg)
 
 | Pin | Name | Net | Connects to |
 |---|---|---|---|
 | J5 A4, A9, B4, B9 | VBUS | `VBUS` | C27, TP7, and R20 on the 3.3 V sheet. |
 | J5 A6, B6 | D+ | `CMN.USB_DP` | To U5 pin 1 and bus J1/J3 pin 12. |
-| J5 A7, B7 | D− | `CMN.USB_DM` | To U5 pin 2 and bus J1/J3 pin 14. |
-| J5 A5 | CC1 | `CC1` | R18 to GND, U5 pin 4. |
-| J5 B5 | CC2 | `CC2` | R19 to GND, U5 pin 5. |
+| J5 A7, B7 | D− | `CMN.USB_DM` | To U5 pin 6 and bus J1/J3 pin 14. |
+| J5 A5 | CC1 | `CC1` | R18 to GND, U5 pin 3. |
+| J5 B5 | CC2 | `CC2` | R19 to GND, U5 pin 4. |
 | J5 A8, B8 | SBU | n.c. | No ERC markers. |
 | J5 A1, A12, B1, B12, shell | GND | `GND` |  |
 | U5 1 | D1+ | `CMN.USB_DP` |  |
-| U5 2 | D1− | `CMN.USB_DM` |  |
-| U5 4 | D2+ | `CC1` |  |
-| U5 5 | D2− | `CC2` |  |
-| U5 3, 8 | GND | `GND` |  |
-| U5 6, 7, 9, 10 | NC | n.c. | No ERC markers. |
+| U5 6 | D1− | `CMN.USB_DM` |  |
+| U5 3 | D2+ | `CC1` |  |
+| U5 4 | D2− | `CC2` |  |
+| U5 2 | GND | `GND` |  |
+| U5 5 | NC | n.c. | No ERC marker. |
 
 | Ref | Value | Library part | Connects |
 |---|---|---|---|
 | J5 | USB-C receptacle USB4110-GF-A | `Conn,USB-C,SMD` | see pins |
-| U5 | ESD array TPD4E05U06DQAR | `TPD4E05U06DQAR` | see pins |
+| U5 | ESD array TPD4E1U06DBVR (SOT-23-6) | `TPD4E1U06DBVR` | see pins |
 | R18 | 5.11 kΩ | `RES,5k11,1%,0.063W,0402` | `CC1` → `GND` |
 | R19 | 5.11 kΩ | `RES,5k11,1%,0.063W,0402` | `CC2` → `GND` |
 | C27 | 100 nF | `CAP,Cer,100nF,10%,50V,X7R,0402` | `VBUS` → `GND` |
@@ -504,10 +518,10 @@ The two 2×8, 1.27 mm bus connector pairs shared with ProbeControl and TCA.
 
 | Pin | Name | Net | Connects to |
 |---|---|---|---|
-| J1/J3 pin 5 |  | `CMN.AMP_EN` | To U1 pin 1. |
+| J1/J3 pin 5 |  | `CMN.AMP_EN` | To R23, then `BTN_N` to U1 pin 1 and SW1. |
 | J1/J3 pin 12 |  | `CMN.USB_DP` | From J5 D+. |
 | J1/J3 pin 14 |  | `CMN.USB_DM` | From J5 D−. |
-| J1/J3 pin 4 |  | `CMN.GPIO1` | To R5, only if the optional power-off is fitted. |
+| J1/J3 pin 4 |  | `CMN.GPIO1` | To R5, which is Omit (§5.3): the TCA uses this line for its probe-comp output. |
 | J1/J3 pins 7, 10, 16 |  | `GND` |  |
 | J2/J4 pins 1, 3, 5 |  | `+5V0AMP` | From U4 pin 10. |
 | J2/J4 pins 2, 4, 6 |  | `-5V0AMP` | From U4 pin 6. |
@@ -525,6 +539,39 @@ The two 2×8, 1.27 mm bus connector pairs shared with ProbeControl and TCA.
 - At the end of the stack, fit only the side that mates.
 - Bus pin J2/J4-12 keeps its bus name CMN.VBAT1 but carries +3V3 once R21 is fitted. ProbeControl has to connect that pin to its 3.3 V rail.
 
+#### Test taps on the bus (added 2026-12-05)
+
+Every non-ground net of J1 and J2 has an optional tap on the Connectors sheet: a 953 Ω resistor (`RES,953R,1%,0.063W,0402`) to a U.FL receptacle (`Conn,RF,U.FL,Rcpt,50R,SMD`, Hirose U.FL-R-SMT-1(80), LCSC C88374, shell on `GND`). Into a 50 Ω scope input that is a 20:1 divider (1003 Ω total). Intended layout: U.FL and resistor both on the battery side, the resistor directly behind its connector pin through a via, the U.FL on a long board edge. Leave a resistor out and its trace and U.FL are off the net.
+
+| Pin | Net | Resistor | U.FL |
+|---|---|---|---|
+| J1-1 | `CMN.FIBER_RX` | R24 | J6 |
+| J1-2 | `CMN.GPIO0` | R25 | J7 |
+| J1-3 | `CMN.FIBER_TX` | R26 | J8 |
+| J1-4 | `CMN.GPIO1` | R27 | J9 |
+| J1-5 | `CMN.AMP_EN` | R28 | J10 |
+| J1-6 | `CMN.I2C4_SCL` | R29 | J11 |
+| J1-8 | `CMN.I2C4_SDA` | R30 | J12 |
+| J1-9 | `CMN.SPI1_CS1` | R31 | J13 |
+| J1-11 | `CMN.SPI1_MISO` | R32 | J14 |
+| J1-12 | `CMN.USB_DP` | R33 | J15 |
+| J1-13 | `CMN.SPI1_MOSI` | R34 | J16 |
+| J1-14 | `CMN.USB_DM` | R35 | J17 |
+| J1-15 | `CMN.SPI1_SCK` | R36 | J18 |
+| J2-1, 3, 5 | `+5V0AMP` | R37 | J19 |
+| J2-2, 4, 6 | `-5V0AMP` | R38 | J20 |
+| J2-9 | `CMN.AN0` | R39 | J21 |
+| J2-10 | `+3V3` | R40 | J22 |
+| J2-11 | `CMN.AN1` | R41 | J23 |
+| J2-12 | `CMN.VBAT1` | R42 | J24 |
+| J2-13 | `CMN.AN2` | R43 | J25 |
+| J2-14 | `CMN.ADC1_SPR` | R44 | J26 |
+| J2-15 | `CMN.AN3` | R45 | J27 |
+
+- With a 50 Ω input connected, a tap loads its net with 1 kΩ to ground. That is fine on the rails (5 mA) and on driven logic lines. It pulls down lines that are only pulled up (`CMN.I2C4_SCL`, `CMN.I2C4_SDA`, `CMN.AMP_EN` against U1's 63 kΩ, USB D+ at idle) and loads the analog lines. On those use a 1 MΩ input: the tap is then 953 Ω in series with the cable, about 1.7 MHz of bandwidth with 1 m of cable.
+- Pin nets in this table are read from the sheet on 2026-12-05 (J2 pin 10 is `+3V3`, pin 12 is `CMN.VBAT1`; the pin table above predates that swap).
+- On the PCB since 2026-12-05, all on the battery side: 19 taps are placed (resistor behind or right beside its pin with a via at the pad, U.FL on a long edge, signal pad inwards); the resistor-to-U.FL runs and the U.FL ground pads are not routed yet. Three taps are parked above the outline: R39/J21 (`CMN.AN0`) and R40/J22 (`+3V3`), because the bottom-layer VBUS pour covers the row behind J2 pins 9 and 10, and R44/J26 (`CMN.ADC1_SPR`), because the long edges hold 19 U.FLs with the VBAT and −5V0AMP pours where they are. R24, R25, R27, R41 and R42 sit up to 0.5 mm off their pin's row to clear the VBUS pour; R34 and R36 sit just outside J1 because the USB pair runs behind pins 13 and 15.
+
 ### 5.9 Nets that cross sheets
 
 | Net | From | To |
@@ -538,13 +585,13 @@ The two 2×8, 1.27 mm bus connector pairs shared with ProbeControl and TCA.
 | `VNEG_PRE` | D2 anode, U3 pin 15 | FB2 |
 | `+5V0AMP` | U4 pin 10 | J2/J4 pins 1, 3, 5 |
 | `-5V0AMP` | U4 pin 6 | J2/J4 pins 2, 4, 6 |
-| `CMN.AMP_EN` | J1/J3 pin 5 | U1 pin 1 |
+| `CMN.AMP_EN` | J1/J3 pin 5 | R23 pin 1 (R23 pin 2 is `BTN_N`: U1 pin 1, SW1) |
 | `CMN.VBAT0` | R2 / R3 | J2/J4 pin 10 |
 | `CMN.USB_DP` | J5 A6, B6 | U5 pin 1, J1/J3 pin 12 |
-| `CMN.USB_DM` | J5 A7, B7 | U5 pin 2, J1/J3 pin 14 |
-| `CMN.GPIO1` | J1/J3 pin 4 | R5 (optional) |
+| `CMN.USB_DM` | J5 A7, B7 | U5 pin 6, J1/J3 pin 14 |
+| `CMN.GPIO1` | J1/J3 pin 4 | R5 (Omit) |
 
-Totals: 7 ICs, 2 FETs, 7 Schottkys, 3 inductors, 15 × 10 µF (C33 not fitted), about 50 small passives including the three 0 Ω links in the ferrite positions (FB1 to FB3). 96 parts including test points. The sheets in `Altium/` hold 94: J3 and J4 were deleted from the Connectors sheet by hand on 2026-11-22.
+Totals: 7 ICs, 2 FETs, 7 Schottkys, 3 inductors, 15 × 10 µF (C33 not fitted), about 50 small passives including the three 0 Ω links in the ferrite positions (FB1 to FB3). 97 parts including test points, with the link R23 added on 2026-12-04. The sheets in `Altium/` hold 95: J3 and J4 were deleted from the Connectors sheet by hand on 2026-11-22.
 
 ## 6. Layout notes
 
@@ -616,7 +663,7 @@ To check on real parts:
 - **Contact.** Measure the cells that will be used. With 65.0 mm flat-top cells the contact pressure at 47.0 mm is light; 46.5 mm gives about 0.4 mm per end.
 - **Polarity marks.** The footprint has none. Add + by BT1 and − by BT2 on the bottom overlay.
 
-The footprint has no 3D body; Keystone's STEP model can be added in the footprint editor. `KEYSTONE_1043` and its row are still in the working copy, unused.
+Since 2026-12-04 the footprint carries Keystone's STEP model as its 3D body (`54.STEP` from Keystone, kept in the library as `3D Models/KEYSTONE_54.STEP`): turned 90° about X, with the model's origin (the middle of the clip on its mounting face) at (4.719, 0) and no height offset, so the base plate sits on the board and the three legs pass through the pads and end 3.05 mm below the mounting face. Keystone draws the clip with an 18 mm cell seated: it stands 18.3 mm off the board and the spring arms are 18.1 mm across. BT1 and BT2 in `PCB1.PcbDoc` have the same body. `KEYSTONE_1043` and its row are still in the working copy, unused.
 
 ### 7.2 Steps in Altium
 

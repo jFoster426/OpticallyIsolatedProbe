@@ -1,0 +1,44 @@
+﻿Part Name,Manufacturer,Manufacturer Part Number,Qty,Designators,LCSC Part Number,Match,LCSC part (if equivalent),Note
+"RES,32k4,0.1%,0.1W,0603",Stackpole Electronics Inc,RNCF0603BTE32K4,1,R14,,none,,"no 32.4 k 0.1% 0603 found at LCSC/JLC: global sourcing (Yageo RT0603BRD0732K4L, Panasonic ERA-3AEB3242V) or consign"
+"RES,422k,0.1%,0.063W,0402",Stackpole Electronics Inc,RNCF0402BTE422K,1,R11,,none,,no 422 k 0.1% 0402 at LCSC/JLC: global sourcing or consign. 1% fallback Yageo RC0402FR-07422KL C477738
+"RES,86k6,0.1%,0.063W,0402",Stackpole Electronics Inc,RNCF0402BTE86K6,1,R10,,none,,no 86.6 k 0.1% 0402 at LCSC/JLC: global sourcing or consign. 1% fallback Vishay CRCW040286K6FKED C843908; 0.1% only in 0603 (RT0603BRC0786K6L C861037)
+TPS3840PH30DBVR,Texas Instruments,TPS3840PH30DBVR,1,U2,,none,,"PH30 not stocked at LCSC/JLC: global sourcing or consign. Same chip at 2.7 V is TPS3840PH27DBVR C2866252, but TPS65131 needs 2.7 V minimum in, so keep 3.0 V. Do not use PL30 C2066767 (active-low)"
+"CAP,Cer,18pF,5%,25VDC,C0G,0402",Walsin Technology Corporation,0402N180J250CT,2,C11 C13,C338135,equivalent,Walsin 0402N180J500CT,"18 pF C0G 0402, 50 V instead of 25 V; the 25 V part is not listed"
+"CAP,Cer,4.7nF,5%,50V,C0G,0402",TDK,C1005C0G1H472J050BA,1,C17,C1518204,equivalent,Murata GRM1555C1H472JE01D,4.7 nF C0G 5% 50 V 0402 (JLCPCB part)
+"DIODE,Schottky,20V,1A,SOD523",Nexperia USA Inc.,PMEG2010AEBF,7,D1 D2 D3 D4 D5 D6 D7,C282563,equivalent,"Nexperia PMEG2010AEB,115","same die and SOD-523, listed out of stock; in-stock option B5819WT C5310950 (40 V, 1 A, Vf 0.61 V)"
+"MOSFET,N Ch,20V,915mA",onsemi,NTE4153NT1G,1,Q2,C383275,equivalent,LRC LSI1012XT1G,"SC-89 N-ch 20 V 0.5 A, Si1012X clone, pins 1 G / 2 S / 3 D as NTE4153N: check the datasheet; alt ROHM RE1C002UNTCL C509959 (SC-89, 0.2 A)"
+"PTC,8V,1.5A,1812",Bel Fuse Inc.,0ZCG0150FF2C,1,F1,C142805,equivalent,Littelfuse 1812L150/24MR,"1812 PTC, 1.5 A hold, 24 V instead of 8 V"
+"RES,100R,1%,0.063W,0402",Stackpole Electronics Inc,RMCF0402FT100R,2,R7 R22,C106232,equivalent,Yageo RC0402FR-07100RL,100 R 1% 0402
+"RES,10k,0.1%,0.063W,0402",Stackpole Electronics Inc,RNCF0402BTE10K0,2,R15 R17,C190095,equivalent,Yageo RT0402BRD0710KL,10 k 0.1% 25 ppm thin film 0402
+"RES,2R2,5%,0.063W,0402",TE Connectivity Passive Product,CRGCQ0402J2R2,1,R20,C2889363,equivalent,VO 0402 5% 2R2,"2.2 R 5% 0402, listed out of stock when checked"
+"RES,383k,0.1%,0.1W,0603",Stackpole Electronics Inc,RNCF0603BTE383K,1,R8,C861359,equivalent,Yageo RT0603BRD07383KL,383 k 0.1% 25 ppm 0603 (JLCPCB part)
+"RES,42k2,0.1%,0.1W,0603",Stackpole Electronics Inc,RNCF0603BTE42K2,1,R16,C243032,equivalent,Multicomp MCWF06R4222BTL,"42.2 k 0.1% 0603, listed out of stock; Yageo RT0603BRD0742K2L shown in stock as its alternative"
+"RES,5k11,1%,0.063W,0402",Yageo,AC0402FR-075K11L,2,R18 R19,C274895,equivalent,Yageo RC0402FR-075K11L,"5.11 k 1% 0402, non-automotive"
+"CAP,Cer,100nF,10%,50V,X7R,0402",Murata,GRM155R71H104KE14D,9,C2 C3 C4 C6 C19 C21 C22 C27 C31,C77020,exact,,
+"CAP,Cer,10nF,10%,25V,X7R,0402",Murata Electronics,GCM155R71E103KA37D,3,C16 C23 C24,C126526,exact,,
+"CAP,Cer,10uF,50VDC,X5R,1206",Samsung Electro-Mechanics,CL31A106MBHNNNE,15,C1 C7 C8 C9 C10 C14 C15 C18 C20 C25 C26 C29 C30 C32 C33,C96600,exact,,
+"CAP,Cer,1uF,10%,10V,X7R,0402",Murata,GRM155Z71A105KE01D,2,C5 C28,C528974,exact,,
+"CAP,Cer,220nF,10%,16V,X7R,0402",Murata,GRM155R71C224KA12D,1,C12,C77011,exact,,
+"CONN,Hdr,2x8 Pin,1.27mm,SMD",hanxia,HX PZ1.27-2x8P TP,2,J1 J2,C41376040,exact,,
+"Conn,RF,U.FL,Rcpt,50R,SMD",Hirose Electric,U.FL-R-SMT-1(80),22,J6 J7 J8 J9 J10 J11 J12 J13 J14 J15 J16 J17 J18 J19 J20 J21 J22 J23 J24 J25 J26 J27,C88374,exact,,
+"Conn,USB-C,SMD",GCT,USB4110-GF-A,1,J5,C5143397,exact,,listed out of stock when checked
+"Holder,Tab,Cell,18650,Thru,Keystone 54",Keystone Electronics,54,2,BT1 BT2,C2685232,exact,,
+"IND,2.2uH,2.7A,60mR,NR4018T2R2M,4x4mm",Taiyo Yuden,NR4018T2R2M,1,L3,C89155,exact,,listed out of stock; Bourns SRN4018-2R2M C913207 is in stock (check land pattern)
+"IND,3.3uH,2.5A,70mR,CKNR4018Z-3R3MC,4x4mm",CHK,CKNR4018Z-3R3MC,2,L1 L2,C55454128,exact,,
+MAX16054AZT+T,Analog Devices Inc./Maxim Integrated,MAX16054AZT+T,1,U1,C79401,exact,,
+MAX40200AUK+T,Analog Devices Inc./Maxim Integrated,MAX40200AUK+T,1,U6,C2649430,exact,,
+"MOSFET,P Ch,20V,4.2A,SOT23",Diodes Incorporated,DMG2305UX-7,1,Q1,C150470,exact,,
+"RES,0R0,0402",Panasonic Electronic Components,ERJ-2GE0R00X,5,FB1 FB2 FB3 R21 R23,C242160,exact,,
+"RES,100k,0.1%,0.063W,0402",YAGEO,RT0402BRE07100KL,1,R9,C136979,exact,,
+"RES,100k,0.1%,0.063W,0402",YAGEO,RT0402BRD07100KL,1,R9,C852472,exact,,
+"RES,100k,1%,0.063W,0402",YAGEO,RC0402FR-07100KL,3,R2 R3 R6,C60491,exact,,
+"RES,10k,1%,0.063W,0402",Vishay Dale,CRCW040210K0FKED,3,R1 R4 R12,C71617,exact,,
+"RES,1k,1%,0.063W,0402",Vishay Dale,CRCW04021K00FKED,1,R5,C71623,exact,,
+"RES,47k,1%,0.1W,0402",Panasonic Electronic Components,ERJ-2RKF4702X,1,R13,C413103,exact,,
+"RES,953R,1%,0.063W,0402",YAGEO,RC0402FR-07953RL,22,R24 R25 R26 R27 R28 R29 R30 R31 R32 R33 R34 R35 R36 R37 R38 R39 R40 R41 R42 R43 R44 R45,C327322,exact,,JLCPCB part
+"Switch,Tactile,SPST-NO,SMD,H1.5",C&K,PTS525SM15SMTR2 LFS,1,SW1,C221856,exact,,
+TPD4E1U06DBVR,Texas Instruments,TPD4E1U06DBVR,1,U5,C124691,exact,,
+TPS63001DRCR,Texas Instruments,TPS63001DRCR,1,U7,C28060,exact,,
+TPS65131RGER,Texas Instruments,TPS65131RGER,1,U3,C87663,exact,,
+TPS7A3901DSCR,Texas Instruments,TPS7A3901DSCR,1,U4,C2685819,exact,,
+"Testpoint,Pad,SMD",N/A,N/A,10,TP1 TP2 TP3 TP4 TP5 TP6 TP7 TP8 TP9 TP10,,pad,,"test point pad, nothing to buy"
