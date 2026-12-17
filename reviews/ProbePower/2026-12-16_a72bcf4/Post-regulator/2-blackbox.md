@@ -2,7 +2,7 @@
 
 Written in the first pass, for the sheet as it stands (no fixes made). The numbers are in `2-blackbox.csv`, one row per net of `ports.csv`; this file shows where they come from. Every number was worked out from this sheet's parts and datasheets first; the `required` column was filled afterwards. Nothing here comes from another sheet: what the pre-regulated rails and PWR_ON actually do is not known to this document.
 
-Datasheets: TPS7A39 (U4), PMEG2010AEB (D3 to D6), ERJ-2GE0R00X (FB1, FB2). Pages are those of the text extracts.
+Datasheets: TPS7A39 (U4), PMEG2010AEB (D3 to D6), ERJ-2GE0R00X (FB1, FB2). Pages are those of the text extracts. PMEG6002EB is used only in the section on the fix part of PO-01.
 
 ## What the sheet does, seen from outside
 
@@ -124,6 +124,22 @@ The return of both rails and of every capacitor on the sheet. The regulator's gr
 | POST-06: survives shorts for any time | current limit and thermal shutdown; links and diodes inside their ratings; restarts by itself. The junction runs above its limits meanwhile (PO-04) | not shown from the datasheet |
 | POST-07: nothing on the outputs while PWR_ON is low | 0 V with both pre-rails at 0 V; up to about 0.6 V on +5V0AMP if VPOS_PRE is live (PO-01) | depends on the pre-rails |
 | R-11: off-state drain (this sheet's part) | 0 with both pre-rails at 0 V; otherwise about 0.15 mA typical at 25 °C through D3 (PO-01) | depends on the pre-rails |
+
+## What the fix part of PO-01 would change (not fitted)
+
+Added 2026-12-17, after the PMEG6002EB datasheet came into the store. The CSV and everything above describe the sheet as it stands, with PMEG2010AEB as D3 and D4. If D3 and D4 became PMEG6002EB, these entries would change (pages of the PMEG6002EB extract; the arithmetic is in `1-internal.md`):
+
+| Net | Entry | Now | With PMEG6002EB |
+|---|---|---|---|
+| VPOS_PRE | draw while PWR_ON is low, net at 4 V | 3.75 µA + 0.17 mA typ at 25 °C; about 4 times the diode's part at 50 °C | 5 µA typ at 25 °C, 12 µA typ at 50 °C; worst case 13 µA at 25 °C and about 47 µA at 50 °C (p.3, Fig. 2) |
+| VNEG_PRE | draw while PWR_ON is low, net not at 0 V | 2.25 µA + the same diode leakage | 2.25 µA typ + the same new diode leakage |
+| +5V0AMP | level while PWR_ON is low and VPOS_PRE is live | up to about 0.6 V | 1.3 µA × 42.4 kΩ = 55 mV typ at 25 °C or less |
+| +5V0AMP, −5V0AMP | least load to stay at the set point | 2 mA | none: at most 27 µA of leakage at 50 °C against 119 µA in the feedback resistors |
+| +5V0AMP, −5V0AMP | survives: how far past its input before the regulator's 0.3 V limit is passed | to about 100 mA of reverse current (0.29 V max, 25 °C) | to about 10 mA (0.30 V max at 10 mA; 0.47 V max at 100 mA, p.3) |
+| VPOS_PRE, VNEG_PRE | survives | ±20 V (diode) | ±36 V (U4; the diode is rated 60 V, p.2) |
+| +5V0AMP, −5V0AMP | pulse the diode carries when an input collapses | 1 A, 6 A for 8 ms | 0.2 A, 2.5 A for 8 ms (p.2) |
+
+Nothing else in the black box depends on D3 and D4.
 
 ## Unknowns
 
