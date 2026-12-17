@@ -2,12 +2,13 @@
 
 | | |
 |---|---|
-| Project | Altium/ProbePower.PrjPcb |
-| Branch / commit reviewed | main / a72bcf4 |
+| Project | ProbePower/Altium/ProbePower.PrjPcb |
+| Branch / commit reviewed | experimental/300mhz-probe / a72bcf4 |
 | Previous review | none |
 | Review skills version | 5fabbc89cd |
 | Prepared | 2026-12-16 22:57 |
 | Review mode | one window with subagents (schematic-review-onewindow) |
+| Moved | 2026-12-17, from a private repo of the board into this repo: see "Move into the team repo" below |
 
 ## Sheets
 
@@ -59,6 +60,27 @@ Gone through with the user on 2026-12-16. 0 issue, 129 check, 26 info.
 | duplicate library rows (seen while checking the mismatches; not a script check) | 3 part names | Finding F-003. |
 | datasheet-part-not-found, datasheet-scanned | 2, 1 | Checked and accepted, see the datasheet table. |
 | marked-no-connect, no-lcsc, omit-part (info) | 11, 14, 1 | For the sheet reviews; no decision. |
+
+## Move into the team repo (2026-12-17)
+
+This review was started in a private repo of the board (Probe_Power_Board, branch `main`). On 2026-12-17, with the sheet reviews written and their findings not yet decided, the board and this review were moved into this repo so that the team can see them. The review carries on here.
+
+**Where things went.** The private repo's content is under `ProbePower/`, with its folders as they were: `Altium/`, `calculations/`, `library/`, `schematic/` and `DESIGN.md`. The review is under `reviews/ProbePower/`, and its datasheet index rows were added to `reviews/datasheets/index.csv`. A path such as `Altium/Battery.SchDoc` or `library/LCSC_parts.csv` in a document written before the move is relative to `ProbePower/`.
+
+**Commit IDs.** The six commits were replayed here one by one, so each has a new ID. The IDs written in the review documents were translated to the new ones, and this folder was renamed with them. Nothing else in the documents was changed.
+
+| Commit | Private repo | This repo |
+|---|---|---|
+| Added Altium project for probe power board | 01986af | d225bc6 |
+| prelim layout | 4e5508a | 3ea237c |
+| Power board: test taps, reworkable USB ESD, routing and release fixes (the commit reviewed) | 7bea902 | a72bcf4 |
+| Review: prep, Gate A, requirements | db7d5ae | 6701191 |
+| Review: sheet reviews, first pass | 675c4c2 | e5c0c54 |
+| Review: sheet reviews, replacement-part datasheets | a43ff9d | 4aa0b91 |
+
+**Datasheet store.** Four of the board's parts were already in this repo's store. For the kill transistor (Q2), NTE4153NT1G, this repo's copy was kept: it is the same onsemi datasheet as the private repo's copy apart from one status line.
+
+**Not moved.** The fifteen untracked "before X" backup copies named under "Design state" above, and Altium's own History, Project Logs and Project Outputs folders, stayed in the private repo's folder.
 
 ## Lessons noted during prep (for the close)
 
