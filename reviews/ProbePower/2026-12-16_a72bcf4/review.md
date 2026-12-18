@@ -82,6 +82,8 @@ This review was started in a private repo of the board (Probe_Power_Board, branc
 
 **Not moved.** The fifteen untracked "before X" backup copies named under "Design state" above, and Altium's own History, Project Logs and Project Outputs folders, stayed in the private repo's folder.
 
+**Also on `main`.** On 2026-12-17 the board folder `ProbePower/` was put on `main` as well, as three commits (9605101, 3e3eb93, 27cbefc), without this review and without anything else from this branch. The user's decision of the same day: every fix this review makes to the board is applied to `main` too, so that the two copies of `ProbePower/` stay identical. The review itself stays on this branch.
+
 ## Lessons noted during prep (for the close)
 
 About the review tooling, not about the design. To be shown to the user with the other lessons when the review closes; skill edits need the user's approval.
