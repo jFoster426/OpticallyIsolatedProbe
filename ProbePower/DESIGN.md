@@ -1,6 +1,6 @@
 # Probe Power Board — design
 
-Status: proposal, revised 2026-12-12 (load budget and runtime for the 300 MHz TCA, §1.4 and §4.8; firmware power-off not fitted because CMN.GPIO1 is the TCA's probe-comp output, §5.3; both from the TCA schematic review), revised 2026-11-22 (ground net renamed from COM to GND and supply rails moved onto sheet ports; FB1 and FB2 changed to 0 Ω links and an optional filter added on +3V3; the cell holder replaced by two Keystone 54 clips and a first part placement written, §6.1; 3.3 V rail restored on 2026-11-21 after being removed on 2026-11-17). Nothing here has been built or simulated. Datasheet values were read from the current TI / ADI / Diodes / Bel / Keystone PDFs; load currents are estimates from the TCA and ProbeControl schematics (§1.4) and should be replaced with measurements.
+Status: proposal, revised 2026-12-28 (±5 V post-regulator changed to TPS7A49 + TPS7A30 because the TPS7A3901 is out of stock; **read §0.1 first**, the sections after it still describe the TPS7A3901), revised 2026-12-12 (load budget and runtime for the 300 MHz TCA, §1.4 and §4.8; firmware power-off not fitted because CMN.GPIO1 is the TCA's probe-comp output, §5.3; both from the TCA schematic review), revised 2026-11-22 (ground net renamed from COM to GND and supply rails moved onto sheet ports; FB1 and FB2 changed to 0 Ω links and an optional filter added on +3V3; the cell holder replaced by two Keystone 54 clips and a first part placement written, §6.1; 3.3 V rail restored on 2026-11-21 after being removed on 2026-11-17). Nothing here has been built or simulated. Datasheet values were read from the current TI / ADI / Diodes / Bel / Keystone PDFs; load currents are estimates from the TCA and ProbeControl schematics (§1.4) and should be replaced with measurements.
 
 Single 18650 in, `+5V0AMP` / `-5V0AMP` / `+3V3` out, USB-C data passed to the MCU, USB power feeding only the 3.3 V rail. The 3.3 V parts came back with new designators (U6, U7, L3, D7, R20–R22, C28–C32, TP9, TP10); no existing designator changed. `+3V3` comes from a buck-boost converter so that it holds 3.3 V until the board switches off.
 
@@ -33,6 +33,31 @@ Single 18650 in, `+5V0AMP` / `-5V0AMP` / `+3V3` out, USB-C data passed to the MC
 | USB plugged, latch on | 3.3 V from VBUS, unless the cell is higher | on, from the cell | ±5 V only |
 
 Never plug USB while the probe is connected to a live or floating DUT: USB ground is `GND`, so the probe is no longer isolated.
+
+## 0.1 Change of 2026-12-28: new ±5 V post-regulator
+
+The TPS7A3901 (U4) is out of stock at DigiKey, LCSC and TI, expected back about May 2027. The schematic sheets now carry the parts below. **The PCB does not yet**: it still has the old U4, so do not order boards until the layout has been updated. Where a later section disagrees with this one, this one holds. The drawings in `schematic/` and the workbook in `calculations/` have not been redone.
+
+| Part | Was | Is now | Why |
+|---|---|---|---|
+| +5 V regulator (U4) | TPS7A3901DSCR, both rails | TPS7A4901DGNR | in stock; leaded package |
+| −5 V regulator (U8, new) | | TPS7A3001DGNR | in stock at LCSC; rated 200 mA |
+| pre-regulator feedback (R9, R10) | 100k, 86.6k | 93.1k 1 %, 82.5k 0.1 % | pre-rails to +6.20 V and −6.20 V for the larger dropout |
+| +5 V and −5 V feedback (R14, R16) | 32.4k, 42.2k | 33.2k, 33.2k | +5.12 V and −5.08 V, so that ±2.5 % accuracy still meets the minimums |
+| −5 V feedback, lower resistor (R17) | to the reference output BUF | to GND | the TPS7A30 has no BUF pin |
+| soft-start capacitors (C22, C34 new) | 100 nF, shared | 10 nF (+5 V), 15 nF (−5 V) | 14 ms and 13.5 ms |
+| input filters (FB1, FB2) | 0 Ω links | BLM15PX471SN1D ferrites | less ripple rejection above 1 MHz |
+| pre-regulator rectifiers (D1, D2) | PMEG2010AEBF, SOD-523 | PMEG4010CEH, SOD-123F | review finding PR-01: thermal runaway at 50 °C |
+| 3.3 V converter inductor (L3) | NR4018T2R2M, obsolete | NRS4018T2R2MDGJ | same body and lands, 3 A saturation |
+
+- **Outputs.** +5V0AMP = 1.185 × (1 + 33.2k/10k) = 5.12 V, 4.98 to 5.26 V. −5V0AMP = −1.176 × (1 + 33.2k/10k) = −5.08 V, 4.94 to 5.22 V in magnitude. Limits are ±2.5 % for the IC and 0.1 % resistors; the requirements are 4.96 V and 4.87 V minimum. TI specifies ±2.5 % with 1 V of headroom.
+- **Pre-rails.** VPOS = 1.213 × (1 + 383k/93.1k) = 6.20 V, 6.00 to 6.41 V. VNEG = −1.213 × 422k/82.5k = −6.20 V, 5.95 to 6.45 V in magnitude.
+- **Headroom.** Worst case 0.74 V on + and 0.73 V on −, less a few tens of millivolts in the ferrites. Maximum dropout is 0.60 V at 150 mA (TPS7A49) and 0.60 V at 200 mA (TPS7A30).
+- **Load.** The TPS7A49 is rated 150 mA, like the part it replaces, so the 186 mA peak on +5V0AMP is still above the rating (accepted 2026-12-12). The −5V0AMP peak of 155 mA is now inside the rating.
+- **Ripple rejection at 1.4 MHz**, read from TI's curves: about 32 dB (+) and 37 dB (−), against 55 dB and 45 dB before. Scope both rails at bring-up.
+- **Runtime** falls from about 6.7 h to 6.4 h (estimate, same method as §4.8), against the 6 h requirement.
+- **Lost with the TPS7A39:** each regulator now starts on its own input, so one rail can be up while the other pre-rail is missing. D5 and D6 still clamp a dead rail. There is no active output discharge.
+- **Still to check:** the other boards' maximum supply against 5.26 V and −5.22 V.
 
 ## 1. What the probe repo requires
 
