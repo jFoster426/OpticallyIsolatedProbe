@@ -36,7 +36,7 @@ Never plug USB while the probe is connected to a live or floating DUT: USB groun
 
 ## 0.1 Change of 2026-12-28: new ±5 V post-regulator
 
-The TPS7A3901 (U4) is out of stock at DigiKey, LCSC and TI, expected back about May 2027. The schematic sheets now carry the parts below. **The PCB does not yet**: it still has the old U4, so do not order boards until the layout has been updated. Where a later section disagrees with this one, this one holds. The drawings in `schematic/` and the workbook in `calculations/` have not been redone.
+The TPS7A3901 (U4) is out of stock at DigiKey, LCSC and TI, expected back about May 2027. The schematic sheets carry the parts below and they are **placed on the PCB but not routed**, so do not order boards yet. Still to do on the PCB: redraw the outlines of the +5V0AMP, −5V0AMP, VPOS_F, VNEG_F, VPOS_PRE, VNEG_PRE, SW_P and SW_N pours for the new positions, route the block, put the ground vias back, repour and run the DRC. Where a later section disagrees with this one, this one holds. The drawings in `schematic/` and the workbook in `calculations/` have not been redone.
 
 | Part | Was | Is now | Why |
 |---|---|---|---|
