@@ -84,6 +84,12 @@ This review was started in a private repo of the board (Probe_Power_Board, branc
 
 **Also on `main`.** On 2026-12-17 the board folder `ProbePower/` was put on `main` as well, as three commits (9605101, 3e3eb93, 27cbefc), without this review and without anything else from this branch. The user's decision of the same day: every fix this review makes to the board is applied to `main` too, so that the two copies of `ProbePower/` stay identical. The review itself stays on this branch.
 
+## Sheet gate (open since 2026-12-17)
+
+All seven sheets have their internal check and their black box (first pass). The findings were presented to the user on 2026-12-17, and none has a decision yet. The coordinator's record of the gate, with the questions waiting for the user, is [sheet-gate.md](sheet-gate.md). **It is for the user and the coordinator only: a sheet agent or the comparison agent does not open it.**
+
+**Sheets redrawn since the black boxes.** Commit 2096794 (2026-12-18) rewrote all seven sheets so that pin names are drawn on the parts. It is not a review fix. On 2026-12-28 the nets and the parts of every sheet were compared with the reviewed commit a72bcf4 and are identical, so a `sheet-changed-after-blackbox` that names this commit is a change to the drawing only.
+
 ## Lessons noted during prep (for the close)
 
 About the review tooling, not about the design. To be shown to the user with the other lessons when the review closes; skill edits need the user's approval.
