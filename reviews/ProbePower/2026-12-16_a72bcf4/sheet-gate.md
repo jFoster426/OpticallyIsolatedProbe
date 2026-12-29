@@ -692,7 +692,7 @@ Read from git on 2026-12-28.
   - **Checked on 2026-12-28:** the nets and the parts of every sheet at HEAD were compared with the reviewed commit a72bcf4 (netlist and parts list of each SchDoc, read with the altium-files toolkit). All seven are identical, line for line.
   - **What follows:** the design check will report `sheet-changed-after-blackbox` for all seven sheets. It is a change to the drawing only. The black boxes still say "sheet as of 6701191".
 - **The PCB changed.** Commit 8aad964 (2026-12-28, "signal names on test connector silk") changed `PCB1.PcbDoc` only. The review does not read the PCB's copper or silk.
-- **`main` is behind.** `ProbePower/` on `main` is still the reviewed commit (27cbefc there). It lacks both commits above, so the two copies differ in the seven sheets and the PCB. The user's rule (section 2) speaks of review fixes; these two are not review fixes, so nothing was broken, but the first review fix applied to both branches will meet sheets that differ. Settle this before that fix: put the two commits on `main` as well, or drop the rule.
+- **`main` has both changes.** Commit b818867 on `main` (2026-12-28) carries the redrawn sheets and the silk change in one commit, which touches only `ProbePower/`. The folder is identical on `main` and on `experimental/300mhz-probe`: the same tree, checked on 2026-12-28. (Corrected the same evening: this file first said `main` was behind. That was read from git a few minutes before b818867 was pushed.)
 - **Nothing is uncommitted** in this repo, and the branch is level with GitHub.
 - **The private repo's copy of this review** (`reviews/ProbePower/2026-12-16_7bea902/` there) is the state of 2026-12-17 before the move. It is not carried on.
 
@@ -700,6 +700,6 @@ Read from git on 2026-12-28.
 
 1. **Where.** In the clean window on the empty folder, not in a window opened on a folder that has notes about this board. Resume that window's session, or start a new one there with the `schematic-review-onewindow` skill and "carry on the ProbePower review in" this repo's path. `review.md` puts a new session at the sheet gate (step 3 of the skill), and this file gives it what was presented.
 2. **The user answers** the eight questions and decides the 44 findings, or says "as suggested" with changes. Each decision goes into the Decision cell of the sheet's own findings table as soon as it is given.
-3. **Before any fix:** Altium closed; the `main` question of section 8 settled; the library branch (question 8) settled for any part swap.
+3. **Before any fix:** Altium closed; `ProbePower/` still identical on `main` and on this branch (it was on 2026-12-28, section 8); the library branch (question 8) settled for any part swap.
 4. **Fixes, one sheet at a time.** The agents of 2026-12-17 belong to that window's session. If they cannot be reached, a fresh agent per sheet is started with the launch prompt and the decisions block, as the skill's step 4 says, with this repo's paths. It reads its sheet's documents and carries on from them.
 5. **Then** the ticks in `review.md`, the commit of the sheet documents after the fix commits, the design check, and the comparison agent. The comparison agent is given nothing from this file.
