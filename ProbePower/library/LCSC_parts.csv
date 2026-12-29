@@ -5,7 +5,7 @@ TPS3840PH30DBVR,Texas Instruments,TPS3840PH30DBVR,1,U2,,none,,"PH30 not stocked 
 "CAP,Cer,4.7nF,5%,50V,C0G,0402",TDK,C1005C0G1H472J050BA,1,C17,C1518204,equivalent,Murata GRM1555C1H472JE01D,4.7 nF C0G 5% 50 V 0402 (JLCPCB part)
 "DIODE,Schottky,20V,1A,SOD523",Nexperia USA Inc.,PMEG2010AEBF,5,D3 D4 D5 D6 D7,C282563,equivalent,"Nexperia PMEG2010AEB,115","same die and SOD-523, listed out of stock; in-stock option B5819WT C5310950 (40 V, 1 A, Vf 0.61 V)"
 "MOSFET,N Ch,20V,915mA",onsemi,NTE4153NT1G,1,Q2,C383275,equivalent,LRC LSI1012XT1G,"SC-89 N-ch 20 V 0.5 A, Si1012X clone, pins 1 G / 2 S / 3 D as NTE4153N: check the datasheet; alt ROHM RE1C002UNTCL C509959 (SC-89, 0.2 A)"
-"PTC,8V,1.5A,1812",Bel Fuse Inc.,0ZCG0150FF2C,1,F1,C142805,equivalent,Littelfuse 1812L150/24MR,"1812 PTC, 1.5 A hold, 24 V instead of 8 V"
+"PTC,8V,1.5A,1812",Bel Fuse Inc.,0ZCG0150FF2C,1,F1,C207070,equivalent,Littelfuse 1812L150/16DR,"1812 PTC, 1.5 A hold, 100 A fault rating and 8 A trip in 0.5 s like the original, trips at 2.8 A, 16 V instead of 8 V"
 "RES,100R,1%,0.063W,0402",Stackpole Electronics Inc,RMCF0402FT100R,2,R7 R22,C106232,equivalent,Yageo RC0402FR-07100RL,100 R 1% 0402
 "RES,10k,0.1%,0.063W,0402",Stackpole Electronics Inc,RNCF0402BTE10K0,2,R15 R17,C190095,equivalent,Yageo RT0402BRD0710KL,10 k 0.1% 25 ppm thin film 0402
 "RES,2R2,5%,0.063W,0402",TE Connectivity Passive Product,CRGCQ0402J2R2,1,R20,C2889363,equivalent,VO 0402 5% 2R2,"2.2 R 5% 0402, listed out of stock when checked"
